@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "nb2lite-agent": {
+      "command": "python3",
+      "args": [
+        "/Users/xbill/nb2lite-claude/server.py"
+      ],
+      "disabled": false,
+      "env": {
+        "GEMINI_API_KEY": "",
+        "GOOGLE_API_KEY": ""
+      }
+    },
+    "aws-mcp": {
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws==1.6.0",
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--metadata",
+        "AWS_REGION=us-east-1"
+      ],
+      "disabled": false
+    }
+  }
+}
