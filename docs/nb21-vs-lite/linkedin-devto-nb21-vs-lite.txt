@@ -1,0 +1,15 @@
+Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast
+
+At 1K with minimal thinking, Nano Banana 2.1 and Nano Banana 2 Lite both bill $0.0336 per image. Lite returns in a median 4.15 seconds against 9.27. 2.1 printed only the requested text in 10 of 20 posters and maps, Lite in 1 of 20.
+
+What is in it:
+
+- 🟢 Same price per 1K image on both: 1,120 tokens, $0.0336.
+- 🟢 Lite was faster: a median 4.15 seconds against 9.27, a median paired ratio of 2.23 (Holm-corrected p = 0.000774).
+- 🟢 Both printed every requested phrase in 20 of 20 posters and maps.
+- ⚠️ 2.1 printed only the requested text in 10 of 20, Lite in 1 of 20 (p = 0.0117, Holm-corrected 0.070).
+
+dev.to (Google Developer Experts): https://dev.to/gde/nano-banana-21-or-nano-banana-2-lite-same-price-per-image-lite-twice-as-fast-8a0
+Medium: https://xbill999.medium.com/nano-banana-2-1-or-nano-banana-2-lite-same-price-per-image-lite-twice-as-fast-491ed952112b
+Substack: https://xbill9.substack.com/p/nano-banana-21-or-nano-banana-2-lite
+GitHub: https://github.com/xbill9/nb2lite-claude
