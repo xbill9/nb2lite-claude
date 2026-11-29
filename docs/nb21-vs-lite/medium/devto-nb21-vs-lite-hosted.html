@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast</title>
+  <meta name="description" content="At 1K with minimal thinking, Nano Banana 2.1 and Nano Banana 2 Lite both bill $0.0336 per image. Lite returns in a median 4.15 seconds against 9.27. 2.1 printed only the requested text in 10 of 20 posters and maps, Lite in 1 of 20." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>At 1K with minimal thinking, Nano Banana 2.1 and Nano Banana 2 Lite
+bill the same $0.0336 per image: 1,120 image tokens at $30 per million
+on both. Lite returned a new image in a median 4.15 seconds against 9.27
+for 2.1, and on the same prompt the median 2.1 call took 2.23 times as
+long (p = 0.00011 over 30 paired prompts).</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb21-vs-lite/medium/img/devto-cover.f1912b3e.jpg" alt="Nano Banana 2.1 or Nano Banana 2 Lite? Same Price per Image, Lite Twice as Fast" /></figure>
+<p>Both models put every requested phrase into all 20 of their posters
+and maps. The difference is what else they print. 2.1 printed only the
+requested text in 10 of 20, Lite in 1 of 20 (p = 0.0117), and Lite added
+a median 15 extra words to a map that asked for three labels. With seven
+tests reported, that gap is suggestive: after a Holm correction it sits
+at p = 0.070, and only the speed difference holds.</p>
+<p>For drafts, icons and images without lettering, use Lite. For
+posters, labels and covers where stray words cost a regeneration, use
+2.1. Each model ran 35 times.</p>
+<p>This article provides a step by step comparison of Google's two
+cheapest image models through the nb21 MCP server, a Python Model
+Context Protocol server for Claude Code that generates and edits images
+with Gemini's stateful Interactions API at the cheapest settings: 1K
+output and minimal thinking.</p>
+<p><a
+href="https://github.com/xbill9/nb2lite-claude">https://github.com/xbill9/nb2lite-claude</a></p>
+<hr />
+<h4 id="the-decision-flow">The Decision Flow</h4>
+<ol type="1">
+<li><strong>Does the image carry text you specified?</strong> Use
+<strong>Nano Banana 2.1</strong>. It printed exactly the requested
+poster text in 8 of 10 runs, Lite in 1 of 10.</li>
+<li><strong>Otherwise</strong>, use <strong>Nano Banana 2 Lite</strong>.
+Same price per image, a median 4.15 seconds per new image against
+9.27.</li>
+<li><strong>Need 2K or 4K?</strong> Only 2.1 offers them: $0.0504 and
+$0.113 per image. Lite is 1K only.</li>
+<li><strong>Editing an image you just made?</strong> Either one. Both
+turned a yellow banana blue in 5 of 5 edits and changed the rest of the
+picture by about the same amount.</li>
+</ol>
+<hr />
+<h4 id="the-findings">The Findings</h4>
+<p><strong>The price per image is identical.</strong> Every one of the
+70 images came back as 1,120 image tokens, and both models bill image
+output at $30 per million: $0.0336 an image. Both models used zero
+thinking tokens at <code>minimal</code>. 2.1's input price is six times
+Lite's and its text price five times, $1.50 and $7.50 per million
+against $0.25 and $1.50, which adds a fraction of a cent to a short
+prompt: the mean call cost $0.0339 on 2.1 and $0.03365 on Lite.</p>
+<p><strong>Lite is about twice as fast.</strong> Median seconds per new
+image: 9.27 for 2.1, 4.15 for Lite. Paired prompt by prompt, the median
+ratio is 2.23 (p = 0.00011, Holm-corrected 0.000774). Both had rare slow
+calls: 2.1 peaked at 44.17 seconds and Lite at 49.7.</p>
+<p><strong>Both print what you ask for.</strong> On 10 posters and 10
+maps each, every requested phrase appeared in 20 of 20 images from both
+models.</p>
+<p><strong>2.1 adds less.</strong> The poster asked for "NANO BANANA"
+and "OPEN 9-5". 2.1 printed exactly those in 8 of 10 runs, 80% [49.0,
+94.3]; Lite in 1 of 10, 10% [1.8, 40.4], adding lines such as "FRESH
+FRUIT LOCALLY GROWN" and repeating the title on signs and crates. The
+map asked for three labels: 2.1 added a median 3 words, mostly
+"TREASURE" beside an X, and Lite a median 15, inventing titles,
+signatures and place names.</p>
+<p><img
+src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb21-vs-lite/posters-maps.40d2e227.jpg"
+alt="Top row: posters from Nano Banana 2.1 (left) and Lite (right); bottom row: maps from Nano Banana 2.1 (left) and Lite (right). The 2.1 images carry only the requested text; the Lite images add signs, a title, a signature and extra place names." /></p>
+<p><strong>What to do with it.</strong></p>
+<ul>
+<li>🟢 Lite for anything without specified lettering: same $0.0336,
+about half the wait.</li>
+<li>🟢 2.1 for text you specified: 10 of 20 exact against 1 of 20.</li>
+<li>⚠️ Most maps carried extra words from both: 2.1 was exact in 2 of
+10, Lite in 0 of 10.</li>
+</ul>
+<hr />
+<h4 id="what-was-measured">What Was Measured</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb21-vs-lite/medium/img/devto-nb21-vs-lite-table-1.png"
+alt="Table: Nano Banana 2.1, Nano Banana 2 Lite" /></p>
+<p>Median seconds by prompt, with the fastest and slowest call:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb21-vs-lite/medium/img/devto-nb21-vs-lite-table-2.png"
+alt="Table: Prompt, Runs each, 2.1, Lite" /></p>
+<hr />
+<h4 id="at-this-point-you-should-have">At This Point You Should
+Have…</h4>
+<ul>
+<li>Claude Code, and <code>python3</code> with <code>google-genai</code>
+2.x, <code>mcp</code> 2.x, Pillow and SciPy</li>
+<li>A Gemini API key on a paid tier: neither model has a free tier</li>
+<li>The repository cloned:
+<code>gh repo clone xbill9/nb2lite-claude</code></li>
+</ul>
+<hr />
+<h4 id="step-1--install-the-nb21-plugin">Step 1 — Install the nb21
+Plugin</h4>
+<p>The repository is a Claude Code plugin marketplace.
+<code>make install</code> validates it, adds the marketplace, installs
+the plugin and applies the key from <code>~/gemini.key</code>:</p>
+<pre><code>make install
+✔ Validation passed
+Adding marketplace…✔ Successfully added marketplace: nb21 (declared in user settings)
+Installing plugin &quot;nb21@nb21&quot;...✔ Successfully installed plugin: nb21@nb21 (scope: user)
+gemini_api_key set from /home/xbill/gemini.key</code></pre>
+<p>After <code>/mcp</code>, the server is connected:</p>
+<pre><code>claude mcp list | grep nb21
+plugin:nb21:nb21: python3 /home/xbill/nb2lite-claude/server.py - ✔ Connected</code></pre>
+<hr />
+<h4 id="step-2--generate-an-image">Step 2 — Generate an Image</h4>
+<p>Each tool sends <code>image_size: "1K"</code> and defaults to
+<code>thinking_level: "minimal"</code>. A call from Claude Code:</p>
+<pre><code>generate_image(prompt=&quot;a small red cube on a white table&quot;, thinking_level=&quot;minimal&quot;)</code></pre>
+<p>The result carries the image itself and a structured record:</p>
+<pre><code>{&quot;interaction_id&quot;:&quot;v1_ChdzWndNYTZyaE9PbUx5dE1QbHVxNjhRNBIXc1p3TWE2cmhPT21MeXRNUGx1cTY4UTQ&quot;,&quot;saved_to&quot;:&quot;/home/xbill/nb2lite-claude/gen_1795988666_e2acc97d.jpg&quot;,&quot;mime_type&quot;:&quot;image/jpeg&quot;,&quot;model&quot;:&quot;gemini-nano-banana-2.1&quot;,&quot;image_size&quot;:&quot;1K&quot;,&quot;thinking_level&quot;:&quot;minimal&quot;}</code></pre>
+<p>Pass the <code>interaction_id</code> to <code>edit_image</code> and
+the model continues from the stored image.</p>
+<hr />
+<h4 id="mag_right-tip-the-two-models-take-different-thinking-levels">🔎
+Tip: The Two Models Take Different Thinking Levels</h4>
+<p>2.1 accepts <code>minimal</code>, <code>medium</code> and
+<code>high</code>, with <code>medium</code> as Google's default. Lite
+accepts <code>minimal</code> and <code>high</code>. The nb21 server
+lists only 2.1's three and defaults to <code>minimal</code>, the
+cheapest, because thinking tokens bill at the text output rate.</p>
+<hr />
+<h4 id="step-3--run-the-benchmark">Step 3 — Run the Benchmark</h4>
+<p><code>bench.py</code> sends both models the same prompts at 1K, 1:1
+and minimal thinking, one call at a time, and alternates which model
+goes first on each repeat. The poster and map ran 10 times per model,
+the banana, the desk and the edit 5 times:</p>
+<pre><code>python3 bench.py
+{&quot;model&quot;: &quot;nb21&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 9.58, &quot;error&quot;: null}
+{&quot;model&quot;: &quot;lite&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 3.573, &quot;error&quot;: null}
+{&quot;model&quot;: &quot;nb21&quot;, &quot;test&quot;: &quot;map&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 6.955, &quot;error&quot;: null}</code></pre>
+<p>Every call is saved with its token counts. The first:</p>
+<pre><code>{&quot;model&quot;: &quot;nb21&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 9.58, &quot;image_tokens&quot;: 1120, &quot;thought_tokens&quot;: 0, &quot;total_output_tokens&quot;: 1412}</code></pre>
+<p>All 70 calls returned an image; none failed.</p>
+<hr />
+<h4 id="step-4--read-the-text-in-each-image">Step 4 — Read the Text in
+Each Image</h4>
+<p><code>transcribe.py</code> hands each poster and map to
+<code>gemini-3.5-flash</code> with one instruction: list every piece of
+visible text, exactly as written. The reader only reads. Every match and
+count happens in code.</p>
+<pre><code>python3 transcribe.py
+img/text_nb21_r08.jpg [&quot;NANO BANANA&quot;, &quot;OPEN 9-5&quot;]
+img/text_nb21_r09.jpg [&quot;NANO BANANA&quot;, &quot;THE TINIEST &amp; SWEETEST&quot;, &quot;OPEN 9-5&quot;]
+img/text_nb21_r10.jpg [&quot;NANO&quot;, &quot;BANANA&quot;, &quot;OPEN 9-5&quot;]</code></pre>
+<p>A title stacked on two lines arrives as two pieces, so the grader
+joins the pieces before matching.</p>
+<hr />
+<h4 id="mag_right-tip-the-reader-fixes-misspellings">🔎 Tip: The Reader
+Fixes Misspellings</h4>
+<p>On a Lite map lettered "WOVDS", the reader returned "WOODS". So the
+grade counts whether requested phrases are present and how many other
+words appear; spelling within a word is left to the eye.</p>
+<hr />
+<h4 id="step-5--grade-in-code">Step 5 — Grade in Code</h4>
+<p><code>grade.py</code> scores each image and runs the paired tests. A
+poster or map is <strong>exact</strong> when every requested phrase
+appears once and no other word does; the compass letters N, E, S and W
+are allowed on the map. An edit <strong>turned blue</strong> when at
+least half of its coloured pixels have a blue hue:</p>
+<pre><code>python3 grade.py
+&quot;text_and_map_exact_mcnemar&quot;: {
+  &quot;b_nb21_only&quot;: 10,
+  &quot;c_lite_only&quot;: 1,
+  &quot;n_pairs&quot;: 20,
+  &quot;p_exact&quot;: 0.01171875
+ },</code></pre>
+<p><code>audit_stats.py</code> applies a Holm correction across the
+seven tests the article reports. The research-kit
+<code>ablation-stat-auditor</code> tools recomputed each interval and
+p-value and agreed to the printed digit:</p>
+<pre><code>python3 audit_stats.py
+  &quot;all_generate_seconds_wilcoxon&quot;: {
+   &quot;p&quot;: 0.00011058151721954346,
+   &quot;p_holm&quot;: 0.000774,
+   &quot;holds_at_0_05&quot;: true
+  },
+  &quot;text_and_map_exact_mcnemar&quot;: {
+   &quot;p&quot;: 0.01171875,
+   &quot;p_holm&quot;: 0.070312,
+   &quot;holds_at_0_05&quot;: false
+  },</code></pre>
+<hr />
+<h4 id="mag_right-tip-ten-runs-find-only-large-gaps">🔎 Tip: Ten Runs
+Find Only Large Gaps</h4>
+<p>With 10 runs per model and a rate near 10 percent, two runs of the
+same model can differ by about 37.59 points before a gap shows. The
+poster result, 8 of 10 against 1 of 10, is that large; the map result, 2
+of 10 against 0 of 10, is well inside it.</p>
+<hr />
+<h4 id="compare-and-contrast">Compare and Contrast</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb21-vs-lite/medium/img/devto-nb21-vs-lite-table-3.png"
+alt="Table: Nano Banana 2.1, Nano Banana 2 Lite" /></p>
+<hr />
+<h4 id="so-which-one">So, Which One?</h4>
+<p>Default to Lite: the same price per image and about half the wait.
+Switch to 2.1 when the image carries text you specified, or when you
+need 2K or 4K. For an image you will edit in several turns, either
+works; both held the scene through an edit.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to choose between Nano Banana 2.1 and
+Nano Banana 2 Lite for an MCP image server running at the cheapest
+settings. The key to the solution was sending both models the same
+prompts and grading the results in code. The Nano Banana 2.1 and Lite
+results were:</p>
+<ul>
+<li>🟢 Same price per 1K image on both: 1,120 tokens, $0.0336.</li>
+<li>🟢 Lite was faster: a median 4.15 seconds against 9.27, a median
+paired ratio of 2.23 (Holm-corrected p = 0.000774).</li>
+<li>🟢 Both printed every requested phrase in 20 of 20 posters and
+maps.</li>
+<li>⚠️ 2.1 printed only the requested text in 10 of 20, Lite in 1 of 20
+(p = 0.0117, Holm-corrected 0.070).</li>
+<li>⚠️ Edits held the scene on both: blue in 5 of 5, about the same
+change to the rest of the image (p = 1.0).</li>
+<li>❌ Maps from both carried extra words: exact in 2 of 10 from 2.1, 0
+of 10 from Lite.</li>
+</ul>
+<p>Scope: one session on 2026-11-29 from one Linux machine, the Gemini
+API's standard tier through the Interactions API, google-genai 2.34.0,
+1K at 1:1 with minimal thinking, one call at a time. Each model ran 35
+calls: a poster and a map 10 times, a banana, a desk and a blue edit 5
+times each. Times include the network and move with Google's load. Text
+was read by <code>gemini-3.5-flash</code> and graded in code; the reader
+corrects some misspellings, so spelling is untested. The seven reported
+tests were corrected together with Holm; after correction only the speed
+difference holds. Every response also reported between 150 and 439
+output tokens that its usage record does not label as image, text or
+thinking; the costs here bill image, text and thinking tokens at
+Google's listed prices.</p>
+<p>The strategy for choosing a Gemini image model for an MCP server was
+validated with an incremental step by step approach.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li><a href="https://github.com/xbill9/nb2lite-claude">nb2lite-claude on
+GitHub: the nb21 plugin and MCP server</a></li>
+<li><a
+href="https://github.com/xbill9/nb2lite-claude/tree/main/docs/nb21-vs-lite/evidence">This
+article's evidence: scripts, images and results</a></li>
+<li><a
+href="https://aistudio.google.com/docs/models/gemini-nano-banana-2.1">Nano
+Banana 2.1 model page</a></li>
+<li><a
+href="https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image">Nano
+Banana 2 Lite model page</a></li>
+<li><a
+href="https://github.com/xbill9/claude-research-skills">research-kit:
+claude-research-skills</a></li>
+<li><a href="https://github.com/modelcontextprotocol/python-sdk">Model
+Context Protocol Python SDK</a></li>
+</ul>
+<p>Hope you enjoyed it!</p>
+</body>
+</html>
