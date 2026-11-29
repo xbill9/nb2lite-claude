@@ -1,0 +1,27 @@
+{
+ "started": "2026-11-29T17:19:20-0500",
+ "finished": "2026-11-29T17:29:47-0500",
+ "models": {
+  "nb21": "gemini-nano-banana-2.1",
+  "lite": "gemini-3.1-flash-lite-image"
+ },
+ "reps": {
+  "text": 10,
+  "map": 10,
+  "simple": 5,
+  "multi": 5
+ },
+ "prompts": {
+  "text": "A retro screen-printed poster for a fruit stand. Large bold title text \"NANO BANANA\" and smaller text \"OPEN 9-5\" at the bottom. Two-color print, cream and orange.",
+  "map": "A hand-drawn treasure map of a small island with three labelled places: \"NORTH BEACH\", \"LIGHTHOUSE\" and \"FOREST\". Parchment texture, ink lines.",
+  "simple": "A single ripe yellow banana on a plain white background, studio product photo, soft shadow.",
+  "multi": "Top-down photo of a wooden desk with exactly three red apples, one blue coffee mug, one green notebook, one yellow pencil and one black wristwatch, all clearly separated."
+ },
+ "edit_prompt": "Make the banana bright blue. Keep the background, lighting and framing unchanged.",
+ "settings": {
+  "image_size": "1K",
+  "aspect_ratio": "1:1",
+  "thinking_level": "minimal"
+ },
+ "google_genai": "2.34.0"
+}

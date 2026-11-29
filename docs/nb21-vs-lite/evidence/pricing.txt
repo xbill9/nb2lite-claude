@@ -1,0 +1,28 @@
+Google model pages, fetched 2026-11-29 (HTTP 200, text/markdown). Verbatim quotes;
+table cells are separated by " / " as printed.
+
+== https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md.txt
+Model code: `gemini-3.1-flash-lite-image`
+Latest update: June 2026
+Standard: Input price / Not available / $0.25 (text/image/video)
+Standard: Output price / Not available / $1.50 (text and thinking) / $30.00 (images) / Equivalent to $0.0336 per 1K resolution image
+Image output is priced at $30 per 1,000,000 tokens. Output images at 1K (1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per image.
+Batch: Input price / Not available / $0.125 (text/image/video)
+Batch: Output price / Not available / $0.75 (text and thinking) / $15.00 (images) / Equivalent to $0.0168 per 1K resolution image
+Optimized for lower resolutions of 1K (1024x1024px).
+Supported `image_size` values: `1024px` (1K). *(Note: 2K and 4K are unsupported).*
+Thinking: Supported (minimal and high)
+
+== https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md.txt
+Model code: `gemini-nano-banana-2.1`
+Latest update: October 2026
+Standard: Input price / Not available / $1.50 (text/image/video)
+Standard: Output price / Not available / $7.50 (text and thinking) / $30.00 (images) / Equivalent to $0.0336 per 1K image, $0.0504 per 2K image, and $0.113 per 4K image
+Batch: Input price / Not available / $0.75 (text/image/video)
+Batch: Output price / Not available / $3.75 (text and thinking) / $15.00 (images) / Equivalent to $0.0168 per 1K image, $0.0252 per 2K image, and $0.0567 per 4K image
+Output images at 1K (1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per image.
+Output images at 2K (2048x2048px) consume 1680 tokens and are equivalent to $0.0504 per image.
+Output images at 4K (4096x4096px) consume 3780 tokens and are equivalent to $0.113 per image.
+Image output is priced at $30 per 1,000,000 tokens (Standard) and $15 per 1,000,000 tokens (Batch).
+Improved visual quality and realism across `1K`, `2K`, and `4K` output resolutions (default `1K`)
+Configurable Thinking levels (`minimal`, `medium` default, and `high`)

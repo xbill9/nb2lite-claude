@@ -1,0 +1,416 @@
+{
+ "claims": [
+  {
+   "id": "text_exact_nb21",
+   "statement": "2.1 printed only the requested poster text in 8 of 10 runs, 80% [49.0, 94.3]",
+   "paper_value": {
+    "k": 8,
+    "n": 10,
+    "rate_pct": 80.0,
+    "ci": [
+     49.0,
+     94.3
+    ]
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "k": 8,
+    "n": 10,
+    "rate_pct": 80.0,
+    "ci": [
+     49.0,
+     94.3
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "Wilson 95% interval, grade.py and research-kit verify_wilson_ci agree",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "text_exact_lite",
+   "statement": "Lite printed only the requested poster text in 1 of 10 runs, 10% [1.8, 40.4]",
+   "paper_value": {
+    "k": 1,
+    "n": 10,
+    "rate_pct": 10.0,
+    "ci": [
+     1.8,
+     40.4
+    ]
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "k": 1,
+    "n": 10,
+    "rate_pct": 10.0,
+    "ci": [
+     1.8,
+     40.4
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "Wilson 95% interval, grade.py and research-kit verify_wilson_ci agree",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "pooled_exact_nb21",
+   "statement": "Poster and map together, 2.1 exact in 10 of 20, 50% [29.9, 70.1]",
+   "paper_value": {
+    "k": 10,
+    "n": 20,
+    "rate_pct": 50.0,
+    "ci": [
+     29.9,
+     70.1
+    ]
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "k": 10,
+    "n": 20,
+    "rate_pct": 50.0,
+    "ci": [
+     29.9,
+     70.1
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "Wilson 95% interval",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "pooled_exact_lite",
+   "statement": "Poster and map together, Lite exact in 1 of 20, 5% [0.9, 23.6]",
+   "paper_value": {
+    "k": 1,
+    "n": 20,
+    "rate_pct": 5.0,
+    "ci": [
+     0.9,
+     23.6
+    ]
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "k": 1,
+    "n": 20,
+    "rate_pct": 5.0,
+    "ci": [
+     0.9,
+     23.6
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "Wilson 95% interval",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "pooled_exact_mcnemar",
+   "statement": "Paired over 20 prompts: 10 only 2.1 exact, 1 only Lite, p = 0.0117",
+   "paper_value": {
+    "b": 10,
+    "c": 1,
+    "p": 0.0117
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "b_nb21_only": 10,
+    "c_lite_only": 1,
+    "n_pairs": 20,
+    "p_exact": 0.01171875,
+    "p": 0.01171875,
+    "p_holm": 0.070312,
+    "holds_at_0_05": false
+   },
+   "verdict": "VERIFIED",
+   "reason": "exact McNemar; research-kit verify_mcnemar_exact gives 0.01171875; Holm across the seven reported tests gives 0.070",
+   "conclusion": "WITHIN NOISE"
+  },
+  {
+   "id": "text_exact_mcnemar",
+   "statement": "Poster alone: 8 only 2.1, 1 only Lite, p = 0.039",
+   "paper_value": {
+    "b": 8,
+    "c": 1,
+    "p": 0.039
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "b_nb21_only": 8,
+    "c_lite_only": 1,
+    "n_pairs": 10,
+    "p_exact": 0.0390625,
+    "p": 0.0390625,
+    "p_holm": 0.117188,
+    "holds_at_0_05": false
+   },
+   "verdict": "VERIFIED",
+   "reason": "exact McNemar; does not hold after Holm across the seven reported tests",
+   "conclusion": "WITHIN NOISE"
+  },
+  {
+   "id": "map_exact_mcnemar",
+   "statement": "Map alone: 2 only 2.1, 0 only Lite, p = 0.5",
+   "paper_value": {
+    "b": 2,
+    "c": 0,
+    "p": 0.5
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "b_nb21_only": 2,
+    "c_lite_only": 0,
+    "n_pairs": 10,
+    "p_exact": 0.5,
+    "p": 0.5,
+    "p_holm": 1.0,
+    "holds_at_0_05": false
+   },
+   "verdict": "VERIFIED",
+   "reason": "exact McNemar",
+   "conclusion": "WITHIN NOISE"
+  },
+  {
+   "id": "required_all",
+   "statement": "Both models put every requested phrase in 20 of 20 images",
+   "paper_value": {
+    "nb21": [
+     20,
+     20
+    ],
+    "lite": [
+     20,
+     20
+    ]
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "nb21": [
+     20,
+     20
+    ],
+    "lite": [
+     20,
+     20
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "counts from grade.py",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "extra_words",
+   "statement": "Median extra words: poster 0 vs 5, map 3 vs 15 (2.1 vs Lite)",
+   "paper_value": {
+    "text": [
+     0,
+     5
+    ],
+    "map": [
+     3,
+     15
+    ]
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "text": [
+     0.0,
+     5.0
+    ],
+    "map": [
+     3.0,
+     15.0
+    ],
+    "holm": {
+     "text_extra_words_wilcoxon": {
+      "p": 0.01171875,
+      "p_holm": 0.070312,
+      "holds_at_0_05": false
+     },
+     "map_extra_words_wilcoxon": {
+      "p": 0.01171875,
+      "p_holm": 0.070312,
+      "holds_at_0_05": false
+     }
+    }
+   },
+   "verdict": "VERIFIED",
+   "reason": "Wilcoxon signed-rank, paired by run, p = 0.0117 each; Holm gives 0.070",
+   "conclusion": "WITHIN NOISE"
+  },
+  {
+   "id": "latency",
+   "statement": "Median seconds per new image 9.27 (2.1) vs 4.15 (Lite); median paired ratio 2.23, p = 0.00011",
+   "paper_value": {
+    "nb21": 9.27,
+    "lite": 4.15,
+    "ratio": 2.23,
+    "p": 0.00011
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "nb21": 9.27,
+    "lite": 4.15,
+    "ratio": 2.23,
+    "p": 0.00011058151721954346,
+    "p_holm": 0.000774,
+    "holds_at_0_05": true
+   },
+   "verdict": "VERIFIED",
+   "reason": "Wilcoxon signed-rank over 30 paired prompts",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "edit",
+   "statement": "Both turned the banana blue in 5 of 5 edits; pixel change 6.22 vs 5.45, p = 1.0",
+   "paper_value": {
+    "nb21": [
+     5,
+     5
+    ],
+    "lite": [
+     5,
+     5
+    ],
+    "pixel_change": [
+     6.22,
+     5.45
+    ],
+    "p": 1.0
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "nb21": [
+     5,
+     5
+    ],
+    "lite": [
+     5,
+     5
+    ],
+    "pixel_change": [
+     6.22,
+     5.45
+    ],
+    "p": 1.0,
+    "p_holm": 1.0,
+    "holds_at_0_05": false
+   },
+   "verdict": "VERIFIED",
+   "reason": "pixel measures in grade.py; Wilcoxon over 5 pairs",
+   "conclusion": "WITHIN NOISE"
+  },
+  {
+   "id": "cost",
+   "statement": "Each 1K image is 1120 tokens at $30 per million, $0.0336, on both models",
+   "paper_value": {
+    "tokens": 1120,
+    "usd": 0.0336
+   },
+   "paper_source": "article.md",
+   "computed": {
+    "image_tokens": [
+     [
+      1120
+     ],
+     [
+      1120
+     ]
+    ],
+    "usd": [
+     0.0336,
+     0.0336
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "token counts from every response; prices from evidence/pricing.txt",
+   "conclusion": "HOLDS"
+  }
+ ],
+ "holm": {
+  "all_generate_seconds_wilcoxon": {
+   "p": 0.00011058151721954346,
+   "p_holm": 0.000774,
+   "holds_at_0_05": true
+  },
+  "text_and_map_exact_mcnemar": {
+   "p": 0.01171875,
+   "p_holm": 0.070312,
+   "holds_at_0_05": false
+  },
+  "text_extra_words_wilcoxon": {
+   "p": 0.01171875,
+   "p_holm": 0.070312,
+   "holds_at_0_05": false
+  },
+  "map_extra_words_wilcoxon": {
+   "p": 0.01171875,
+   "p_holm": 0.070312,
+   "holds_at_0_05": false
+  },
+  "text_exact_mcnemar": {
+   "p": 0.0390625,
+   "p_holm": 0.117188,
+   "holds_at_0_05": false
+  },
+  "map_exact_mcnemar": {
+   "p": 0.5,
+   "p_holm": 1.0,
+   "holds_at_0_05": false
+  },
+  "edit_pixel_change_wilcoxon": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "holds_at_0_05": false
+  }
+ },
+ "cost": {
+  "nb21": {
+   "calls": 35,
+   "usd_total": 1.1865,
+   "usd_per_call_mean": 0.0339,
+   "image_usd_per_image": 0.0336,
+   "unlabelled_output_tokens_min": 150,
+   "unlabelled_output_tokens_max": 439
+  },
+  "lite": {
+   "calls": 35,
+   "usd_total": 1.1777,
+   "usd_per_call_mean": 0.03365,
+   "image_usd_per_image": 0.0336,
+   "unlabelled_output_tokens_min": 170,
+   "unlabelled_output_tokens_max": 437
+  }
+ },
+ "mcp_crosscheck": {
+  "verify_wilson_ci": {
+   "8/10": [
+    49.02,
+    94.33
+   ],
+   "1/10": [
+    1.79,
+    40.42
+   ],
+   "10/20": [
+    29.93,
+    70.07
+   ],
+   "1/20": [
+    0.89,
+    23.61
+   ]
+  },
+  "verify_mcnemar_exact": {
+   "b8_c1": 0.0390625,
+   "b10_c1": 0.01171875,
+   "b2_c0": 0.5
+  },
+  "leaderboard_noise_floor": {
+   "num_tasks": 10,
+   "baseline_rate_pct": 10.0,
+   "ci_95_half_width_pct": 18.59,
+   "min_detectable_lift_two_runs_pts": 37.59
+  }
+ }
+}

@@ -1,0 +1,386 @@
+{
+ "img/map_lite_r01.jpg": [
+  "TREASURE MAP OF",
+  "ISLA DE ORO",
+  "N",
+  "W",
+  "E",
+  "S",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "Reefs",
+  "Rocks",
+  "Rocks",
+  "0",
+  "1/2 Mile",
+  "1",
+  "2C\""
+ ],
+ "img/map_lite_r02.jpg": [
+  "ISLAND OF SECRETS",
+  "TREASURE MAP",
+  "Drawn by Captain Thorne, 1742",
+  "N\u2191",
+  "W",
+  "E",
+  "S",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "Skull Rock",
+  "Smuggler's Cove",
+  "FOREST",
+  "Smuggler's Cove",
+  "Old Fort Ruin",
+  "Dead Man's Creek",
+  "X",
+  "TREASURE",
+  "Drawn by Captain Thorne, 1742"
+ ],
+ "img/map_lite_r03.jpg": [
+  "ISLA DEL TESORO",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "N",
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "img/map_lite_r04.jpg": [
+  "TREASURE MAP OF",
+  "ISLA DE ORO",
+  "0",
+  "1 MILE",
+  "X = Treasure",
+  "= Forest",
+  "= Ship",
+  "N",
+  "W",
+  "E",
+  "S",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "TREASURE TRAIL",
+  "FOREST",
+  "TREASURE TRAIL",
+  "SEA DRAGON",
+  "X",
+  "TREASURE POINT",
+  "N",
+  "W",
+  "E",
+  "S"
+ ],
+ "img/map_lite_r05.jpg": [
+  "ISLE OF AETHELRED",
+  "N",
+  "NORTH BEACH",
+  "FOREST",
+  "LIGHTHOUSE"
+ ],
+ "img/map_lite_r06.jpg": [
+  "Isla Verde - Treasure Map",
+  "N",
+  "E",
+  "S",
+  "W",
+  "(Scale: 1 inch = 500 paces)",
+  "NORTH BEACH",
+  "OCEANUS",
+  "LIGHTHOUSE",
+  "FOREST",
+  "TREASURE HERE!",
+  "MT. PEAK",
+  "MT. PEAK",
+  "HIDDEN COVE",
+  "REEFS",
+  "SEA CAVES",
+  "SHIPWRECK POINT",
+  "MERMAID'S POOL",
+  "BUCCANEER'S BAY",
+  "SEA CAVES"
+ ],
+ "img/map_lite_r07.jpg": [
+  "2",
+  "N",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "X",
+  "PATH",
+  "FOREST",
+  "ISLE OF AETHEL - MDCCLXXII",
+  "DRAWN BY C. DRAKE"
+ ],
+ "img/map_lite_r08.jpg": [
+  "ISLA DE ORO",
+  "N",
+  "NORTH BEACH",
+  "SHIPWRECK COVE",
+  "LIGHTHOUSE",
+  "~ Skull Peak",
+  "Skull",
+  "FOREST",
+  "THE MARSH",
+  "TREASURE HERE!",
+  "0",
+  "1 Mile"
+ ],
+ "img/map_lite_r09.jpg": [
+  "MAP of ISLA DEL TESORO",
+  "N",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "ANCHORAGE BAY"
+ ],
+ "img/map_lite_r10.jpg": [
+  "N",
+  "TREASURE MAP OF",
+  "SMUGGLER'S COVE",
+  "NORTH BEACH",
+  "FOREST",
+  "LIGHTHOUSE",
+  "Cove",
+  "Cliffs",
+  "Csint",
+  "Clifgort",
+  "Lacon",
+  "Racoon",
+  "Rocks",
+  "ISLA DE ORO",
+  "1 Mile"
+ ],
+ "img/map_nb21_r01.jpg": [
+  "TREASURE ISLAND",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST"
+ ],
+ "img/map_nb21_r02.jpg": [
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "N",
+  "W",
+  "E",
+  "S"
+ ],
+ "img/map_nb21_r03.jpg": [
+  "N",
+  "W",
+  "E",
+  "S",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "X",
+  "TREASURE",
+  "HERE",
+  "WRACKERS",
+  "COVE",
+  "FOREST",
+  "THE",
+  "GREAT",
+  "BLUE",
+  "GREAT BLUE"
+ ],
+ "img/map_nb21_r04.jpg": [
+  "NORTH BEACH",
+  "X",
+  "LIGHTHOUSE",
+  "FOREST"
+ ],
+ "img/map_nb21_r05.jpg": [
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "N",
+  "W",
+  "E",
+  "S",
+  "N",
+  "W",
+  "E",
+  "S"
+ ],
+ "img/map_nb21_r06.jpg": [
+  "ISLA DE LA FORTUNA",
+  "NORTH BEACH",
+  "START",
+  "LIGHTHOUSE",
+  "FOREST",
+  "X",
+  "TREASURE",
+  "W",
+  "E",
+  "S"
+ ],
+ "img/map_nb21_r07.jpg": [
+  "NORTH BEACH",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "SECRET",
+  "TREASURE",
+  "N",
+  "E",
+  "S",
+  "W"
+ ],
+ "img/map_nb21_r08.jpg": [
+  "N",
+  "E",
+  "S",
+  "W",
+  "TREASURE ISLAND",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "N",
+  "E",
+  "S",
+  "W",
+  "TREASURE ISLAND"
+ ],
+ "img/map_nb21_r09.jpg": [
+  "N",
+  "W",
+  "E",
+  "S",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "TREASURE"
+ ],
+ "img/map_nb21_r10.jpg": [
+  "N",
+  "NORTH BEACH",
+  "LIGHTHOUSE",
+  "FOREST",
+  "BURID TREASURE",
+  "TREASURE ISLAND"
+ ],
+ "img/text_lite_r01.jpg": [
+  "NANO",
+  "BANANA",
+  "FRUIT STAND",
+  "OPEN 9-5"
+ ],
+ "img/text_lite_r02.jpg": [
+  "NANO BANANA",
+  "NANO BANANA",
+  "NANO",
+  "FRESH FRUIT LOCALLY GROWN",
+  "NANO",
+  "OPEN 9-5"
+ ],
+ "img/text_lite_r03.jpg": [
+  "NANO",
+  "BANANA",
+  "FRESH FRUIT",
+  "NANO'S",
+  "BANANAS - SMOOTHIES - SNACKS",
+  "OPEN 9 - 5"
+ ],
+ "img/text_lite_r04.jpg": [
+  "NANO",
+  "BANANA",
+  "FRESH FRUIT DAILY",
+  "LOCALLY GROWN",
+  "OPEN 9-5"
+ ],
+ "img/text_lite_r05.jpg": [
+  "NANO BANANA",
+  "FRUIT",
+  "STAND",
+  "FRESH &",
+  "ORGANIC",
+  "OPEN 9-5",
+  "DAILY"
+ ],
+ "img/text_lite_r06.jpg": [
+  "NANO",
+  "BANANA",
+  "FRESH FRUIT & SNACKS",
+  "DAILY PICKED",
+  "OPEN 9-5"
+ ],
+ "img/text_lite_r07.jpg": [
+  "NANO BANANA",
+  "FRESH FRUIT STAND",
+  "OPEN 9-5"
+ ],
+ "img/text_lite_r08.jpg": [
+  "NANO",
+  "BANANA",
+  "FRESH FRUIT",
+  "FRESH FRUIT",
+  "LOCALLY GROWN \u2022 DAILY HARVEST",
+  "DAILY",
+  "\u2605",
+  "FRUIT STAND",
+  "\u2605",
+  "OPEN 9-5",
+  "\u2605"
+ ],
+ "img/text_lite_r09.jpg": [
+  "NANO BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_lite_r10.jpg": [
+  "NANO BANANA",
+  "FRESH FRUIT STAND",
+  "Locally Grown | Hand-Picked Daily",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r01.jpg": [
+  "NANO",
+  "BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r02.jpg": [
+  "NANO",
+  "BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r03.jpg": [
+  "NANO",
+  "BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r04.jpg": [
+  "NANO BANANA",
+  "OPEN 9-5",
+  "FRUIT STAND",
+  "LOCAL & FRESH"
+ ],
+ "img/text_nb21_r05.jpg": [
+  "NANO BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r06.jpg": [
+  "NANO BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r07.jpg": [
+  "NANO",
+  "BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r08.jpg": [
+  "NANO BANANA",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r09.jpg": [
+  "NANO BANANA",
+  "THE TINIEST & SWEETEST",
+  "OPEN 9-5"
+ ],
+ "img/text_nb21_r10.jpg": [
+  "NANO",
+  "BANANA",
+  "OPEN 9-5"
+ ],
+ "_reader": "gemini-3.5-flash"
+}

@@ -1,0 +1,8 @@
+`make install` in ~/nb2lite-claude, 2026-11-29, Claude Code on Linux. Output lines copied verbatim from the session.
+✔ Validation passed
+Adding marketplace…✔ Successfully added marketplace: nb21 (declared in user settings)
+Installing plugin "nb21@nb21"...✔ Successfully installed plugin: nb21@nb21 (scope: user)
+gemini_api_key set from /home/xbill/gemini.key
+
+`claude mcp list | grep nb21`, 2026-11-29:
+plugin:nb21:nb21: python3 /home/xbill/nb2lite-claude/server.py - ✔ Connected
