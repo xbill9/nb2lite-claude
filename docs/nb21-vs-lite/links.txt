@@ -1,5 +1,5 @@
 devto-gde = https://dev.to/gde/nano-banana-21-or-nano-banana-2-lite-same-price-per-image-lite-twice-as-fast-8a0
-medium = PENDING
+medium = https://xbill999.medium.com/nano-banana-2-1-or-nano-banana-2-lite-same-price-per-image-lite-twice-as-fast-491ed952112b
 substack = PENDING
-linkedin-article = PENDING
+linkedin-article = https://www.linkedin.com/pulse/nano-banana-21-2-lite-same-price-per-image-twice-fast-william-mclean-vuq5c/
 repo = https://github.com/xbill9/nb2lite-claude
