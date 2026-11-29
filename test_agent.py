@@ -1,13 +1,21 @@
-import unittest
+import asyncio
 import os
 import tempfile
+import unittest
 from unittest.mock import MagicMock, patch
 
 # Import functions to test from server
-from server import _get_image_data, generate_image, edit_image, mcp
+from server import (
+    _get_image_data,
+    edit_image,
+    edit_local_image,
+    edit_local_image_with_style,
+    generate_image,
+    mcp,
+)
 
 
-class TestNB2LiteAgent(unittest.TestCase):
+class TestNB21Agent(unittest.TestCase):
     def setUp(self):
         # Create a temporary file for image tests
         self.test_dir = tempfile.TemporaryDirectory()
@@ -100,12 +108,57 @@ class TestNB2LiteAgent(unittest.TestCase):
             self.assertIn("🟢 Image successfully saved!", result)
             self.assertIn("int_456", result)
 
+    def test_handle_response_steps_schema(self):
+        """Verify a real steps-schema Interaction exposes output_image (requires google-genai>=2)."""
+        from google.genai.interactions import Interaction
+
+        from server import _handle_response
+
+        interaction = Interaction.model_validate(
+            {
+                "id": "int_steps",
+                "status": "completed",
+                "steps": [
+                    {
+                        "type": "model_output",
+                        "content": [
+                            {
+                                "type": "image",
+                                "data": "aGVsbG8=",
+                                "mime_type": "image/png",
+                            }
+                        ],
+                    }
+                ],
+            }
+        )
+        with patch.dict(os.environ, {"IMAGE_OUTPUT_DIR": self.test_dir.name}):
+            result = _handle_response(interaction, "steps")
+        self.assertIn("🟢 Image successfully saved!", result)
+        self.assertIn("int_steps", result)
+
+    @patch("server.genai.Client")
+    def test_api_key_precedence(self, mock_client_cls):
+        """Plugin-configured key wins; an empty plugin key falls back to GEMINI_API_KEY."""
+        import server
+
+        env = {"NB21_GEMINI_API_KEY": "plugin-key", "GEMINI_API_KEY": "env-key"}
+        with patch.dict(os.environ, env), patch.object(server, "client", None):
+            server._get_client()
+        mock_client_cls.assert_called_with(api_key="plugin-key")
+
+        env["NB21_GEMINI_API_KEY"] = ""
+        with patch.dict(os.environ, env), patch.object(server, "client", None):
+            server._get_client()
+        mock_client_cls.assert_called_with(api_key="env-key")
+
     def test_mcp_tools_registered(self):
-        """Verify that the expected tools are registered to the FastMCP server."""
-        tools = [t.name for t in mcp._tool_manager.list_tools()]
+        """Verify that the expected tools are registered to the MCPServer."""
+        tools = [t.name for t in asyncio.run(mcp.list_tools())]
         self.assertIn("generate_image", tools)
         self.assertIn("edit_image", tools)
         self.assertIn("edit_local_image", tools)
+        self.assertIn("edit_local_image_with_style", tools)
         self.assertIn("get_help", tools)
 
     def test_get_help(self):
@@ -136,14 +189,22 @@ class TestNB2LiteAgent(unittest.TestCase):
 
     @patch("server._get_client")
     def test_cheapest_defaults_sent(self, mock_get_client):
-        """Default calls use Nano Banana 2.1 at 1K with minimal thinking."""
+        """Every tool's default call uses Nano Banana 2.1 at 1K with minimal thinking."""
         mock_client = MagicMock()
         mock_client.interactions.create.return_value = MagicMock(output_image=None)
         mock_get_client.return_value = mock_client
 
         generate_image(prompt="test")
         edit_image(previous_interaction_id="int_1", edit_prompt="x")
-        for call in mock_client.interactions.create.call_args_list:
+        edit_local_image(image_path=self.test_image_path, edit_prompt="x")
+        edit_local_image_with_style(
+            image_path=self.test_image_path,
+            style_image_path=self.test_image_path,
+            edit_prompt="x",
+        )
+        calls = mock_client.interactions.create.call_args_list
+        self.assertEqual(len(calls), 4)
+        for call in calls:
             kwargs = call.kwargs
             self.assertEqual(kwargs["model"], "gemini-nano-banana-2.1")
             self.assertEqual(kwargs["response_format"]["image_size"], "1K")

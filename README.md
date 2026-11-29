@@ -1,8 +1,8 @@
-# 🌌 NB2Lite Agent
+# 🌌 NB21 Agent
 
 [![Model: gemini-nano-banana-2.1](https://img.shields.io/badge/Model-gemini--nano--banana--2.1-orange.svg)](#)
 [![API: Interactions API](https://img.shields.io/badge/API-Interactions%20API-blue.svg)](GEMINI.md)
-[![Protocol: FastMCP](https://img.shields.io/badge/Protocol-FastMCP-green.svg)](#)
+[![Protocol: MCP](https://img.shields.io/badge/Protocol-MCP-green.svg)](#)
 
 This repository contains a high-performance Model Context Protocol (MCP) server for interacting with **Nano Banana 2.1** (`gemini-nano-banana-2.1`), Google's Gemini image generation and editing model. The server runs it at its cheapest settings by default: 1K output ($0.0336 per image at standard pricing) and `minimal` thinking.
 
@@ -27,10 +27,25 @@ The MCP server checks the following environment variables on startup and executi
 
 | Variable | Type | Description | Default |
 | :--- | :--- | :--- | :--- |
-| `GEMINI_API_KEY` | `str` | Primary API Key used to authenticate with the Gemini API. | *Required (or fallback)* |
+| `NB21_GEMINI_API_KEY` | `str` | API key set by the Claude Code plugin's config; checked first. | *Optional* |
+| `GEMINI_API_KEY` | `str` | API Key used to authenticate with the Gemini API. | *Required (or fallback)* |
 | `GOOGLE_API_KEY` | `str` | Fallback API Key used if `GEMINI_API_KEY` is not defined. | *Optional* |
 | `GEMINI_MODEL_NAME` | `str` | Overrides the default model used for interactions. | `"gemini-nano-banana-2.1"` |
 | `IMAGE_OUTPUT_DIR` | `str` | Sets the local directory where generated/edited images are stored. | `"."` (current directory) |
+
+---
+
+## 🧩 Claude Code Plugin
+
+This repo is also a Claude Code plugin marketplace named `nb21`. It bundles the MCP server, the `nb21` usage skill and `/verify-live`. Its tools appear as `mcp__plugin_nb21_nb21__<tool>`, so it can sit next to the `nb2lite` plugin.
+
+```bash
+pip install -r requirements.txt          # google-genai>=2, mcp>=2
+claude plugin marketplace add /path/to/nb2lite-claude
+claude plugin install --scope user nb21@nb21
+```
+
+Set the Gemini API key with `/plugin configure nb21@nb21`, or run `make install`, which reinstalls from the working tree and applies the key from `~/gemini.key` when it exists.
 
 ---
 
@@ -62,7 +77,7 @@ source set_env.sh
 
 ## 🤖 MCP Server Integration
 
-The FastMCP server defined in [server.py](server.py) exposes `gemini-nano-banana-2.1` directly to your AI agents or assistants as tools.
+The MCP server (`mcp>=2` `MCPServer`) defined in [server.py](server.py) exposes `gemini-nano-banana-2.1` directly to your AI agents or assistants as tools.
 
 ### Run the Server
 
@@ -116,6 +131,16 @@ Uploads a local image file in-line via Base64 and applies edits described in nat
   edit_local_image(image_path="./my_sketch.png", edit_prompt="Render this hand-drawn sketch as a high-fidelity 3D model", aspect_ratio="4:3")
   ```
 
+#### 4. `edit_local_image_with_style`
+Redraws a local image in the style of a second local image, keeping the first image's subject and composition.
+
+* **Arguments**:
+  - `image_path` (`str`): The image whose subject to keep.
+  - `style_image_path` (`str`): The image whose style to borrow.
+  - `edit_prompt` (`str`): Extra direction; may be short.
+  - `aspect_ratio` (`str`): Supported: `1:1`, `16:9`, `9:16`, `4:3`, `3:4` (Default: `"1:1"`).
+  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `medium`, `high` (Default: `"minimal"`).
+
 ---
 
 ## 🛠️ Development & Commands
@@ -125,7 +150,7 @@ Use the [Makefile](Makefile) to streamline common workflows:
 | Command | Description |
 | :--- | :--- |
 | `make install` | Installs Python requirements. |
-| `make run` | Starts the FastMCP server. |
+| `make run` | Starts the MCP server on stdio. |
 | `make test` | Runs the full suite of agent integration tests. |
 | `make lint` | Performs style, formatting, and static type checking (`ruff`, `mypy`). |
 | `make clean` | Cleans up local Python cache files. |

@@ -1,16 +1,17 @@
-import os
 import base64
-import time
 import logging
 import mimetypes
-import uuid
+import os
 import sys
+import time
+import uuid
 from typing import Any, cast
-from google import genai
-from mcp.server.fastmcp import FastMCP
 
-# Initialize FastMCP Server
-mcp = FastMCP("NB2Lite Agent")
+from google import genai
+from mcp.server.mcpserver import MCPServer
+
+# Initialize MCP Server (mcp>=2 renamed FastMCP to MCPServer)
+mcp = MCPServer("NB21 Agent")
 
 # Configure Logging to stderr
 logging.basicConfig(
@@ -18,7 +19,7 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     handlers=[logging.StreamHandler(sys.stderr)],
 )
-logger = logging.getLogger("nb2lite-agent")
+logger = logging.getLogger("nb21-agent")
 
 # Global client reference, lazily initialized
 client = None
@@ -33,18 +34,30 @@ IMAGE_SIZE = "1K"
 DEFAULT_THINKING_LEVEL = "minimal"
 
 
-def _get_client() -> genai.Client:
-    """Helper to lazily initialize or retrieve the Gemini Client.
+def _api_key() -> str | None:
+    """Resolve the Gemini API key.
 
-    Supports both GEMINI_API_KEY and the GOOGLE_API_KEY fallback.
+    NB21_GEMINI_API_KEY is set by the Claude Code plugin's userConfig. Plugin
+    env values override the parent environment even when empty, so the plugin
+    uses its own variable and an unset plugin key falls through to
+    GEMINI_API_KEY / GOOGLE_API_KEY instead of blanking them.
     """
+    return (
+        os.environ.get("NB21_GEMINI_API_KEY")
+        or os.environ.get("GEMINI_API_KEY")
+        or os.environ.get("GOOGLE_API_KEY")
+    )
+
+
+def _get_client() -> genai.Client:
+    """Helper to lazily initialize or retrieve the Gemini Client."""
     global client
     if client is None:
-        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        api_key = _api_key()
         if not api_key:
             raise ValueError(
-                "GEMINI_API_KEY or GOOGLE_API_KEY environment variable is missing. "
-                "Please set it and restart the server."
+                "No Gemini API key: set the nb21 plugin's API key, or the "
+                "GEMINI_API_KEY / GOOGLE_API_KEY environment variable, and restart the server."
             )
         client = genai.Client(api_key=api_key)
     return client
@@ -170,7 +183,7 @@ def generate_image(
         return _handle_response(interaction, "gen")
     except Exception as e:
         logger.exception("Image generation failed")
-        return f"🔴 Image generation failed: {str(e)}"
+        return f"🔴 Image generation failed: {e!s}"
 
 
 @mcp.tool()
@@ -208,7 +221,7 @@ def edit_image(
         return _handle_response(interaction, "edit")
     except Exception as e:
         logger.exception("Editing failed")
-        return f"🔴 Editing failed: {str(e)}"
+        return f"🔴 Editing failed: {e!s}"
 
 
 @mcp.tool()
@@ -249,24 +262,75 @@ def edit_local_image(
         return _handle_response(interaction, "edit_local")
     except Exception as e:
         logger.exception("Local image edit failed")
-        return f"🔴 Local image edit failed: {str(e)}"
+        return f"🔴 Local image edit failed: {e!s}"
+
+
+@mcp.tool()
+def edit_local_image_with_style(
+    image_path: str,
+    style_image_path: str,
+    edit_prompt: str,
+    aspect_ratio: str = "1:1",
+    thinking_level: str = DEFAULT_THINKING_LEVEL,
+) -> str:
+    """Edits a local image using another local image as a style reference.
+
+    - image_path: Path to the local image to be edited.
+    - style_image_path: Path to the local image to use as a style reference.
+    - edit_prompt: Natural language description of modifications to apply.
+    - aspect_ratio: Aspect ratio of the output image ('1:1', '16:9', '9:16', '4:3', '3:4').
+    - thinking_level: The amount of thought tokens to generate ('minimal' default, 'medium', 'high').
+    """
+    try:
+        _validate_inputs(aspect_ratio=aspect_ratio, thinking_level=thinking_level)
+        img_data = _get_image_data(image_path)
+        style_data = _get_image_data(style_image_path)
+
+        response_format = {"type": "image", "image_size": IMAGE_SIZE}
+        if aspect_ratio:
+            response_format["aspect_ratio"] = aspect_ratio
+
+        generation_config = {}
+        if thinking_level:
+            generation_config["thinking_level"] = thinking_level.lower()
+
+        ai_client = _get_client()
+        # We pass the style image first, then the target image, then the prompt.
+        interaction = ai_client.interactions.create(
+            model=MODEL_NAME,
+            input=cast(
+                Any,
+                [
+                    style_data,
+                    img_data,
+                    {
+                        "type": "text",
+                        "text": f"Apply the exact visual style, artistic technique, color palette, and lighting from the first image to the second image, keeping the second image's subject and composition. {edit_prompt}",
+                    },
+                ],
+            ),
+            response_format=cast(Any, response_format),
+            generation_config=cast(Any, generation_config),
+            store=True,
+        )
+
+        return _handle_response(interaction, "style_edit")
+    except Exception as e:
+        logger.exception("Style edit failed")
+        return f"🔴 Style edit failed: {e!s}"
 
 
 @mcp.tool()
 def get_help() -> str:
     """Provides help text and summarizes the configuration options and all available image generation/editing tools for this MCP server."""
-    gemini_key_status = (
-        "Set"
-        if (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
-        else "Not Set"
-    )
+    gemini_key_status = "Set" if _api_key() else "Not Set"
     image_output_dir = os.environ.get("IMAGE_OUTPUT_DIR", ".")
 
     return (
-        f"### 🌌 NB2Lite Agent ({MODEL_NAME}) Help & Configuration\n\n"
-        "This MCP server interfaces with the stateful **Interactions API** using the Google GenAI SDK to generate and edit images via **Nano Banana 2.1** (`gemini-nano-banana-2.1`) at its cheapest settings: 1K output and `minimal` thinking by default.\n\n"
+        f"### 🌌 NB21 Agent ({MODEL_NAME}) Help & Configuration\n\n"
+        "This MCP server interfaces with the stateful **Interactions API** using the Google GenAI SDK to generate and edit images via **Nano Banana 2.1** (`gemini-nano-banana-2.1`) at its cheapest settings: every image is `1K` and thinking defaults to `minimal`.\n\n"
         "#### ⚙️ Configuration Options (Environment Variables)\n"
-        f"- **`GEMINI_API_KEY` / `GOOGLE_API_KEY`**: API keys used to authenticate with Gemini.\n"
+        f"- **`NB21_GEMINI_API_KEY` / `GEMINI_API_KEY` / `GOOGLE_API_KEY`**: API key used to authenticate with Gemini, checked in that order (the first is set by the Claude Code plugin's config).\n"
         f"  - *Current Status:* `{gemini_key_status}`\n"
         f"- **`GEMINI_MODEL_NAME`**: The name of the interactions model to use.\n"
         f"  - *Current Value:* `{MODEL_NAME}`\n"
@@ -291,6 +355,13 @@ def get_help() -> str:
         "    - `edit_prompt` (str, required): Natural language description of modifications to apply.\n"
         "    - `aspect_ratio` (str, optional): Output ratio (default: `'1:1'`). Supported: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`.\n"
         "    - `thinking_level` (str, optional): Latency vs. quality steps (default: `'minimal'`). Supported: `minimal`, `medium`, `high`.\n"
+        "- **`edit_local_image_with_style`**: Uses one local image as a style reference to edit another local image.\n"
+        "  - *Arguments*:\n"
+        "    - `image_path` (str, required): Path to the target image.\n"
+        "    - `style_image_path` (str, required): Path to the style reference image.\n"
+        "    - `edit_prompt` (str, required): Description of edits to apply.\n"
+        "    - `aspect_ratio` (str, optional): Output ratio (default: `'1:1'`).\n"
+        "    - `thinking_level` (str, optional): quality steps (default: `'minimal'`). Supported: `minimal`, `medium`, `high`.\n"
         "- **`get_help`**: Provides this help text and summarizes the server configuration and available tools.\n\n"
         "#### 💾 File Output & Stateful Session Management\n"
         "- All successful generation and edit requests save the output image locally under `IMAGE_OUTPUT_DIR` using a concurrent-safe naming format: `<prefix>_<timestamp>_<uuid_hex>.<extension>` (e.g. `gen_1780123456_a3b2c1d0.png`).\n"

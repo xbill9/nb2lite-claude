@@ -1,0 +1,29 @@
+{
+  "name": "nb21",
+  "description": "Generate, edit and restyle images with Nano Banana 2.1 (gemini-nano-banana-2.1) at its cheapest settings — 1K output and minimal thinking by default — via Gemini's stateful Interactions API: text-to-image, multi-turn edits by interaction ID, local-image edits and style transfer. Includes the nb21 usage skill and /verify-live, an end-to-end check against the real API.",
+  "version": "0.1.0",
+  "author": {
+    "name": "xbill9",
+    "url": "https://github.com/xbill9"
+  },
+  "homepage": "https://github.com/xbill9/nb2lite-claude",
+  "repository": "https://github.com/xbill9/nb2lite-claude",
+  "keywords": ["gemini", "image-generation", "image-editing", "mcp", "interactions-api", "nano-banana"],
+  "mcpServers": {
+    "nb21": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server.py"],
+      "env": {
+        "NB21_GEMINI_API_KEY": "${user_config.gemini_api_key}"
+      }
+    }
+  },
+  "userConfig": {
+    "gemini_api_key": {
+      "type": "string",
+      "title": "Gemini API key",
+      "description": "API key for the Gemini API (https://aistudio.google.com/apikey). Passed to the MCP server as NB21_GEMINI_API_KEY; leave blank to use GEMINI_API_KEY / GOOGLE_API_KEY from the environment.",
+      "sensitive": true
+    }
+  }
+}
