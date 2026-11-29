@@ -129,6 +129,26 @@ class TestNB2LiteAgent(unittest.TestCase):
         result = generate_image(prompt="test", thinking_level="ultra")
         self.assertIn("Unsupported thinking level 'ultra'", result)
 
+    def test_validation_low_thinking_rejected(self):
+        """Nano Banana 2.1 has no 'low' thinking level."""
+        result = generate_image(prompt="test", thinking_level="low")
+        self.assertIn("Unsupported thinking level 'low'", result)
+
+    @patch("server._get_client")
+    def test_cheapest_defaults_sent(self, mock_get_client):
+        """Default calls use Nano Banana 2.1 at 1K with minimal thinking."""
+        mock_client = MagicMock()
+        mock_client.interactions.create.return_value = MagicMock(output_image=None)
+        mock_get_client.return_value = mock_client
+
+        generate_image(prompt="test")
+        edit_image(previous_interaction_id="int_1", edit_prompt="x")
+        for call in mock_client.interactions.create.call_args_list:
+            kwargs = call.kwargs
+            self.assertEqual(kwargs["model"], "gemini-nano-banana-2.1")
+            self.assertEqual(kwargs["response_format"]["image_size"], "1K")
+            self.assertEqual(kwargs["generation_config"]["thinking_level"], "minimal")
+
 
 if __name__ == "__main__":
     unittest.main()

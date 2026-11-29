@@ -1,21 +1,21 @@
 # 🌌 NB2Lite Agent
 
-[![Model: gemini-3.1-flash-lite-image](https://img.shields.io/badge/Model-gemini--3.1--flash--lite--image-orange.svg)](#)
+[![Model: gemini-nano-banana-2.1](https://img.shields.io/badge/Model-gemini--nano--banana--2.1-orange.svg)](#)
 [![API: Interactions API](https://img.shields.io/badge/API-Interactions%20API-blue.svg)](GEMINI.md)
 [![Protocol: FastMCP](https://img.shields.io/badge/Protocol-FastMCP-green.svg)](#)
 
-This repository contains a high-performance Model Context Protocol (MCP) server for interacting with **gemini-3.1-flash-lite-image**, Google's high-efficiency Gemini Image model designed for exceptional speed, low latency, and high-fidelity image generation and editing.
+This repository contains a high-performance Model Context Protocol (MCP) server for interacting with **Nano Banana 2.1** (`gemini-nano-banana-2.1`), Google's Gemini image generation and editing model. The server runs it at its cheapest settings by default: 1K output ($0.0336 per image at standard pricing) and `minimal` thinking.
 
-Unlike traditional stateless image models, `gemini-3.1-flash-lite-image` supports the stateful **Interactions API**, allowing AI agents and developers to iteratively edit, refine, and transform images using natural language within a single context session.
+`gemini-nano-banana-2.1` supports the stateful **Interactions API**, allowing AI agents and developers to iteratively edit, refine, and transform images using natural language within a single context session.
 
 ---
 
 ## ✨ Features
 
-- ⚡ **Low Latency & High Scale**: Under 2-second generation times, offering exceptional quality with blazing-fast speeds.
+- 💲 **Cheapest Settings by Default**: Every call requests `image_size: "1K"`, the smallest size 2.1 accepts, and defaults to `thinking_level: "minimal"`.
 - 🔄 **Stateful Multi-Turn Edits**: Maintain pixel and contextual continuity across multiple edits using interaction IDs.
 - 🎨 **Inline Local Image Modding**: Upload existing images in-line via Base64 and describe your edits directly.
-- 🧠 **Thinking Budgets**: Adjust latency vs. quality with configurable reasoning steps (`minimal`, `low`, `medium`, `high`).
+- 🧠 **Thinking Budgets**: Adjust latency vs. quality with configurable reasoning steps (`minimal` default, `medium`, `high`).
 - ✍️ **Enhanced Text & i18n**: Advanced text rendering in English and 25+ other languages.
 - 📂 **Concurrent File Management**: Thread-safe image saving with UUID-appended unique file naming and custom output folders.
 
@@ -29,7 +29,7 @@ The MCP server checks the following environment variables on startup and executi
 | :--- | :--- | :--- | :--- |
 | `GEMINI_API_KEY` | `str` | Primary API Key used to authenticate with the Gemini API. | *Required (or fallback)* |
 | `GOOGLE_API_KEY` | `str` | Fallback API Key used if `GEMINI_API_KEY` is not defined. | *Optional* |
-| `GEMINI_MODEL_NAME` | `str` | Overrides the default model used for interactions. | `"gemini-3.1-flash-lite-image"` |
+| `GEMINI_MODEL_NAME` | `str` | Overrides the default model used for interactions. | `"gemini-nano-banana-2.1"` |
 | `IMAGE_OUTPUT_DIR` | `str` | Sets the local directory where generated/edited images are stored. | `"."` (current directory) |
 
 ---
@@ -62,7 +62,7 @@ source set_env.sh
 
 ## 🤖 MCP Server Integration
 
-The FastMCP server defined in [server.py](server.py) exposes the full capabilities of `gemini-3.1-flash-lite-image` directly to your AI agents or assistants as tools.
+The FastMCP server defined in [server.py](server.py) exposes `gemini-nano-banana-2.1` directly to your AI agents or assistants as tools.
 
 ### Run the Server
 
@@ -77,12 +77,12 @@ mcp dev server.py
 ### 🛠️ Exposed Tools
 
 #### 1. `generate_image`
-Generates a 1k resolution image from a text prompt and saves it locally.
+Generates a 1K resolution image from a text prompt and saves it locally.
 
 * **Arguments**:
   - `prompt` (`str`): The natural language description of the image.
   - `aspect_ratio` (`str`): Supported: `1:1`, `16:9`, `9:16`, `4:3`, `3:4` (Default: `"1:1"`).
-  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `low`, `medium`, `high` (Default: `"medium"`).
+  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `medium`, `high` (Default: `"minimal"`).
 * **Usage Example**:
   ```python
   # Tool Call
@@ -95,7 +95,7 @@ Iteratively refines or modifies an existing image while preserving pixel and con
 * **Arguments**:
   - `previous_interaction_id` (`str`): The unique ID returned from the previous generation or edit.
   - `edit_prompt` (`str`): Natural language description of what to change or add in the image.
-  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `low`, `medium`, `high` (Default: `"medium"`).
+  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `medium`, `high` (Default: `"minimal"`).
 * **Usage Example**:
   ```python
   # Tool Call
@@ -109,7 +109,7 @@ Uploads a local image file in-line via Base64 and applies edits described in nat
   - `image_path` (`str`): Absolute or relative path to the local image file.
   - `edit_prompt` (`str`): Natural language description of how to edit or modify the image.
   - `aspect_ratio` (`str`): Supported: `1:1`, `16:9`, `9:16`, `4:3`, `3:4` (Default: `"1:1"`).
-  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `low`, `medium`, `high` (Default: `"medium"`).
+  - `thinking_level` (`str`): Configurable thinking budget: `minimal`, `medium`, `high` (Default: `"minimal"`).
 * **Usage Example**:
   ```python
   # Tool Call

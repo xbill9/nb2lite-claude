@@ -1,6 +1,6 @@
 # 🌌 Gemini Interactions API Reference
 
-The **Interactions API** is the next-generation stateful endpoint for Gemini's multi-turn, high-efficiency models. Unlike stateless generations, interactions allow you to store and iteratively refine context—enabling stateful image editing with `gemini-3.1-flash-lite-image`.
+The **Interactions API** is the next-generation stateful endpoint for Gemini's multi-turn, high-efficiency models. Unlike stateless generations, interactions allow you to store and iteratively refine context—enabling stateful image editing with `gemini-nano-banana-2.1` (Nano Banana 2.1).
 
 ---
 
@@ -32,18 +32,18 @@ sequenceDiagram
 
 ---
 
-## 🎨 Gemini 3.1 Flash Lite Image (`gemini-3.1-flash-lite-image`) Cheat Sheet
+## 🎨 Nano Banana 2.1 (`gemini-nano-banana-2.1`) Cheat Sheet
 
-Gemini 3.1 Flash Lite Image (`gemini-3.1-flash-lite-image`) is a high-efficiency image generation model designed for speed, scale, and high-fidelity editing.
+Nano Banana 2.1 (`gemini-nano-banana-2.1`) generates and edits images at `1K`, `2K` and `4K` (default `1K`). Standard pricing is $0.0336 per 1K image; thinking tokens are billed at the text-output rate. This server always requests `1K` and defaults to `minimal` thinking, the cheapest combination.
 
 ### 🔑 Essential Parameters
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
-| **`model`** | `str` | Must be set to `"gemini-3.1-flash-lite-image"`. |
+| **`model`** | `str` | Must be set to `"gemini-nano-banana-2.1"`. |
 | **`input`** | `str` \| `list` | Text description or a list containing base64 images and text prompts. |
-| **`response_format`** | `dict` | e.g. `{"type": "image"}`. Supports `"aspect_ratio"` (e.g. `"1:1"`, `"16:9"`, `"9:16"`). |
-| **`generation_config`**| `dict` | Configuration for `thinking_level`: `'minimal'`, `'low'`, `'medium'`, or `'high'`. |
+| **`response_format`** | `dict` | e.g. `{"type": "image"}`. Supports `"aspect_ratio"` (e.g. `"1:1"`, `"16:9"`, `"9:16"`) and `"image_size"` (`"1K"`, `"2K"`, `"4K"`; uppercase K required). |
+| **`generation_config`**| `dict` | Configuration for `thinking_level`: `'minimal'`, `'medium'` (API default), or `'high'`. |
 | **`previous_interaction_id`** | `str` | Performs stateful image editing/refinement on a prior turn's image. |
 | **`store`** | `bool` | Set to `True` to allow subsequent stateful edits on the image. |
 
@@ -57,16 +57,16 @@ client = genai.Client()
 
 # 1. Generate an initial image
 interaction = client.interactions.create(
-    model="gemini-3.1-flash-lite-image",
+    model="gemini-nano-banana-2.1",
     input="An astronaut cooking instant ramen in zero gravity, retro anime style",
-    response_format={"type": "image", "aspect_ratio": "16:9"},
-    generation_config={"thinking_level": "high"},
+    response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "1K"},
+    generation_config={"thinking_level": "minimal"},
     store=True
 )
 
 # 2. Stateful Edit: Modify the existing image
 edited_interaction = client.interactions.create(
-    model="gemini-3.1-flash-lite-image",
+    model="gemini-nano-banana-2.1",
     previous_interaction_id=interaction.id,
     input="Make the spacesuit neon green and add floating ramen chopsticks",
     response_format={"type": "image"},
@@ -78,7 +78,7 @@ with open("my_sketch.png", "rb") as f:
     b64_data = base64.b64encode(f.read()).decode("utf-8")
 
 local_edit = client.interactions.create(
-    model="gemini-3.1-flash-lite-image",
+    model="gemini-nano-banana-2.1",
     input=[
         {"type": "image", "data": b64_data, "mime_type": "image/png"},
         {"type": "text", "text": "Turn this rough drawing into a high-fidelity 3D model render"}
@@ -95,7 +95,7 @@ local_edit = client.interactions.create(
 The tools in this repository wrap the raw Python SDK calls with robustness features designed for direct tool-use by LLM agents:
 
 ### 1. Model Selection
-Our server abstracts model naming using the `GEMINI_MODEL_NAME` environment variable (defaulting to `"gemini-3.1-flash-lite-image"`). This allows easy hot-swapping or testing newer model revisions without code changes.
+Our server abstracts model naming using the `GEMINI_MODEL_NAME` environment variable (defaulting to `"gemini-nano-banana-2.1"`). This allows easy hot-swapping or testing newer model revisions without code changes.
 
 ### 2. File Persistence & Security
 All response images are received as base64-encoded or raw byte data. The server automatically detects the returned mime-type (PNG, JPEG, WebP) and handles the physical file write to a directory specified by the developer via `IMAGE_OUTPUT_DIR`.
@@ -114,7 +114,7 @@ gen_1780123456_a3b2c1d0.png
 * **Keep Edit Prompts Incremental**: Instead of repeating the entire original description in your edit prompt, focus only on the incremental changes (e.g. use `"make the sky dark blue with lightning"` rather than repeating `"a landscape under a dark blue sky with lightning"`).
 * **Align Aspect Ratios**: During stateful refinement turns, avoid changing the aspect ratio, as changing ratios between turns can degrade pixel continuity.
 * **Optimize Thinking Budgets**:
-  * Use `'minimal'` or `'low'` for ultra-fast previews and prototyping.
+  * Use `'minimal'` (the server default) for the cheapest, fastest images.
   * Use `'high'` or `'medium'` when you need complex rendering, text layout accuracy, or advanced character composition.
 
 ---

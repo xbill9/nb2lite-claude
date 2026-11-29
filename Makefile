@@ -1,5 +1,5 @@
 # Configuration - Update these or override via environment variables
-GEMINI_MODEL_NAME ?= gemini-3.1-flash-lite-image
+GEMINI_MODEL_NAME ?= gemini-nano-banana-2.1
 
 
 install:
