@@ -1,3 +1,9 @@
+"""NB21: an MCP server for Nano Banana 2.1 (gemini-nano-banana-2.1).
+
+Generates and edits images through Gemini's stateful Interactions API at the
+model's cheapest settings: every image is 1K and thinking defaults to minimal.
+"""
+
 import base64
 import logging
 import mimetypes
@@ -5,15 +11,43 @@ import os
 import sys
 import time
 import uuid
-from typing import Any, cast
+from typing import Annotated, Any, Literal, cast, get_args
 
 from google import genai
 from mcp.server.mcpserver import MCPServer
+from mcp.types import CallToolResult, ImageContent, TextContent, ToolAnnotations
+from pydantic import BaseModel, Field
 
-# Initialize MCP Server (mcp>=2 renamed FastMCP to MCPServer)
-mcp = MCPServer("NB21 Agent")
+__version__ = "0.2.0"
 
-# Configure Logging to stderr
+MODEL_NAME = os.environ.get("GEMINI_MODEL_NAME", "gemini-nano-banana-2.1")
+
+# Nano Banana 2.1 constraints. 1K is the smallest output size it accepts
+# ($0.0336/image) and "minimal" is its lowest thinking level; thinking tokens
+# are billed, so both are the cheapest settings.
+AspectRatio = Literal["1:1", "16:9", "9:16", "4:3", "3:4"]
+ThinkingLevel = Literal["minimal", "medium", "high"]
+SUPPORTED_ASPECT_RATIOS = set(get_args(AspectRatio))
+SUPPORTED_THINKING_LEVELS = set(get_args(ThinkingLevel))
+IMAGE_SIZE = "1K"
+DEFAULT_THINKING_LEVEL: ThinkingLevel = "minimal"
+
+INSTRUCTIONS = (
+    "Image generation and editing with Nano Banana 2.1, always at 1K. "
+    "Use generate_image for a new image, edit_image (with the latest interaction_id) "
+    "for follow-up edits of an image this server made, edit_local_image for an image "
+    "file on disk, and edit_local_image_with_style to redraw one image file in the "
+    "style of another. Every call is billed; keep thinking_level at 'minimal' unless "
+    "the image needs legible text or a dense layout."
+)
+
+mcp = MCPServer(
+    "nb21",
+    title="NB21 — Nano Banana 2.1",
+    version=__version__,
+    instructions=INSTRUCTIONS,
+)
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -22,16 +56,49 @@ logging.basicConfig(
 logger = logging.getLogger("nb21-agent")
 
 # Global client reference, lazily initialized
-client = None
-MODEL_NAME = os.environ.get("GEMINI_MODEL_NAME", "gemini-nano-banana-2.1")
+client: genai.Client | None = None
 
-# Validation Constraints (Nano Banana 2.1)
-SUPPORTED_ASPECT_RATIOS = {"1:1", "16:9", "9:16", "4:3", "3:4"}
-SUPPORTED_THINKING_LEVELS = {"minimal", "medium", "high"}
-# Cheapest settings: 1K is the smallest output size 2.1 accepts ($0.0336/image),
-# and "minimal" is its lowest thinking level (thinking tokens are billed).
-IMAGE_SIZE = "1K"
-DEFAULT_THINKING_LEVEL = "minimal"
+# Tool annotations: each image tool calls the paid Gemini API (open world) and
+# writes a new file without touching existing ones (not destructive).
+IMAGE_TOOL = ToolAnnotations(
+    read_only_hint=False,
+    destructive_hint=False,
+    idempotent_hint=False,
+    open_world_hint=True,
+)
+HELP_TOOL = ToolAnnotations(
+    read_only_hint=True, idempotent_hint=True, open_world_hint=False
+)
+
+# Shared argument types: Literal values become JSON-schema enums the client sees.
+AspectRatioArg = Annotated[
+    AspectRatio,
+    Field(
+        description="Output aspect ratio: 16:9 covers/banners, 9:16 phone, 1:1 icons."
+    ),
+]
+ThinkingArg = Annotated[
+    ThinkingLevel,
+    Field(
+        description="Thinking budget. 'minimal' is cheapest and fastest; raise to "
+        "'medium' or 'high' for legible text or dense layouts."
+    ),
+]
+
+
+class ImageResult(BaseModel):
+    """Structured result of an image tool call."""
+
+    interaction_id: str = Field(
+        description="Pass to edit_image as previous_interaction_id."
+    )
+    saved_to: str | None = Field(
+        description="Absolute path of the saved image, or null if none."
+    )
+    mime_type: str | None = Field(description="MIME type of the saved image.")
+    model: str = Field(description="Gemini model that produced the result.")
+    image_size: str = Field(description="Requested output size.")
+    thinking_level: str = Field(description="Thinking level used.")
 
 
 def _api_key() -> str | None:
@@ -50,7 +117,7 @@ def _api_key() -> str | None:
 
 
 def _get_client() -> genai.Client:
-    """Helper to lazily initialize or retrieve the Gemini Client."""
+    """Lazily initialize or retrieve the Gemini client."""
     global client
     if client is None:
         api_key = _api_key()
@@ -66,7 +133,10 @@ def _get_client() -> genai.Client:
 def _validate_inputs(
     aspect_ratio: str | None = None, thinking_level: str | None = None
 ) -> None:
-    """Validate that parameters conform to the Nano Banana 2.1 model constraints."""
+    """Validate parameters against the Nano Banana 2.1 constraints.
+
+    The JSON schema already restricts MCP callers; this covers direct calls.
+    """
     if aspect_ratio and aspect_ratio not in SUPPORTED_ASPECT_RATIOS:
         raise ValueError(
             f"Unsupported aspect ratio '{aspect_ratio}'. "
@@ -80,16 +150,12 @@ def _validate_inputs(
 
 
 def _get_image_data(image_path: str) -> dict:
-    """Helper to convert local image file to base64 input dict.
-
-    Uses robust mime-type detection.
-    """
+    """Convert a local image file to a base64 Interactions API input part."""
     if not os.path.exists(image_path):
         raise FileNotFoundError(f"Image not found at path: {image_path}")
 
     mime_type, _ = mimetypes.guess_type(image_path)
     if not mime_type or not mime_type.startswith("image/"):
-        # Fallback guess for common extensions
         if image_path.lower().endswith((".jpg", ".jpeg")):
             mime_type = "image/jpeg"
         elif image_path.lower().endswith(".webp"):
@@ -103,269 +169,244 @@ def _get_image_data(image_path: str) -> dict:
     return {"type": "image", "data": data_b64, "mime_type": mime_type}
 
 
-def _handle_response(interaction: Any, output_prefix: str) -> str:
-    """Helper to decode base64 image data and save the resulting image."""
+def _save_image(interaction: Any, output_prefix: str) -> tuple[str, str, bytes] | None:
+    """Save the interaction's output image; return (path, mime_type, bytes) or None."""
     image_output = getattr(interaction, "output_image", None)
     if not image_output:
-        return (
-            f"🟢 Interaction completed successfully.\n"
-            f"• Interaction ID: {interaction.id}\n"
-            f"• Note: No direct image output was found in the response."
-        )
+        return None
 
-    ext = "jpg"
-    mime_type = getattr(image_output, "mime_type", "")
-    if "png" in mime_type:
-        ext = "png"
-    elif "webp" in mime_type:
-        ext = "webp"
-
-    # Use UUID to ensure unique filenames under high concurrency
-    unique_id = uuid.uuid4().hex[:8]
-    output_filename = f"{output_prefix}_{int(time.time())}_{unique_id}.{ext}"
-
-    # Allow setting a custom output directory from environment
-    output_dir = os.environ.get("IMAGE_OUTPUT_DIR", ".")
-    if output_dir != ".":
-        os.makedirs(output_dir, exist_ok=True)
-
-    full_output_path = os.path.join(output_dir, output_filename)
+    mime_type = getattr(image_output, "mime_type", "") or "image/jpeg"
+    ext = "png" if "png" in mime_type else "webp" if "webp" in mime_type else "jpg"
 
     data = getattr(image_output, "data", None)
     if not data:
         raise ValueError("No image data found in output_image.")
+    image_bytes = base64.b64decode(data) if isinstance(data, str) else data
 
-    if isinstance(data, str):
-        image_bytes = base64.b64decode(data)
-    else:
-        image_bytes = data
-
-    with open(full_output_path, "wb") as f:
+    output_dir = os.environ.get("IMAGE_OUTPUT_DIR", ".")
+    os.makedirs(output_dir, exist_ok=True)
+    # UUID suffix keeps filenames unique under concurrent calls
+    filename = f"{output_prefix}_{int(time.time())}_{uuid.uuid4().hex[:8]}.{ext}"
+    path = os.path.abspath(os.path.join(output_dir, filename))
+    with open(path, "wb") as f:
         f.write(image_bytes)
+    return path, mime_type, image_bytes
 
-    return (
-        f"🟢 Image successfully saved!\n"
-        f"• Saved to: {os.path.abspath(full_output_path)}\n"
-        f"• Interaction ID: {interaction.id}"
+
+def _handle_response(
+    interaction: Any, output_prefix: str, thinking_level: str
+) -> CallToolResult:
+    """Save the image and build a result with text, the image itself, and structured data."""
+    saved = _save_image(interaction, output_prefix)
+    result = ImageResult(
+        interaction_id=interaction.id,
+        saved_to=saved[0] if saved else None,
+        mime_type=saved[1] if saved else None,
+        model=MODEL_NAME,
+        image_size=IMAGE_SIZE,
+        thinking_level=thinking_level,
+    )
+    if saved is None:
+        text = (
+            f"🟢 Interaction completed successfully.\n"
+            f"• Interaction ID: {interaction.id}\n"
+            f"• Note: No direct image output was found in the response."
+        )
+        content: list[Any] = [TextContent(type="text", text=text)]
+    else:
+        path, mime_type, image_bytes = saved
+        text = (
+            f"🟢 Image successfully saved!\n"
+            f"• Saved to: {path}\n"
+            f"• Interaction ID: {interaction.id}"
+        )
+        content = [
+            TextContent(type="text", text=text),
+            ImageContent(
+                type="image",
+                data=base64.b64encode(image_bytes).decode("ascii"),
+                mime_type=mime_type,
+            ),
+        ]
+    return CallToolResult(
+        content=content, structured_content=result.model_dump(mode="json")
     )
 
 
-@mcp.tool()
-def generate_image(
-    prompt: str, aspect_ratio: str = "1:1", thinking_level: str = DEFAULT_THINKING_LEVEL
-) -> str:
-    """Generates a new image from a text prompt.
+def _error(message: str) -> CallToolResult:
+    return CallToolResult(
+        content=[TextContent(type="text", text=f"🔴 {message}")], is_error=True
+    )
 
-    - prompt: The text description of the image.
-    - aspect_ratio: Aspect ratio of the output image ('1:1', '16:9', '9:16', '4:3', '3:4').
-    - thinking_level: The amount of thought tokens to generate ('minimal' default, 'medium', 'high').
-    """
+
+async def _interact(
+    output_prefix: str,
+    failure: str,
+    input: Any,
+    thinking_level: str,
+    aspect_ratio: str | None = None,
+    previous_interaction_id: str | None = None,
+    image_paths: tuple[str, ...] = (),
+) -> CallToolResult:
+    """Run one Interactions API call at the cheapest settings and package the result."""
     try:
         _validate_inputs(aspect_ratio=aspect_ratio, thinking_level=thinking_level)
+        parts = [_get_image_data(p) for p in image_paths]
 
-        response_format = {"type": "image", "image_size": IMAGE_SIZE}
+        response_format: dict[str, Any] = {"type": "image", "image_size": IMAGE_SIZE}
         if aspect_ratio:
             response_format["aspect_ratio"] = aspect_ratio
+        level = thinking_level.lower()
 
-        generation_config = {}
-        if thinking_level:
-            generation_config["thinking_level"] = thinking_level.lower()
+        kwargs: dict[str, Any] = {}
+        if previous_interaction_id:
+            kwargs["previous_interaction_id"] = previous_interaction_id
 
-        ai_client = _get_client()
-        interaction = ai_client.interactions.create(
+        interaction = await _get_client().aio.interactions.create(
             model=MODEL_NAME,
-            input=prompt,
+            input=cast(Any, [*parts, input] if parts else input),
             response_format=cast(Any, response_format),
-            generation_config=cast(Any, generation_config),
+            generation_config=cast(Any, {"thinking_level": level}),
             store=True,
+            **kwargs,
         )
-
-        return _handle_response(interaction, "gen")
+        return _handle_response(interaction, output_prefix, level)
     except Exception as e:
-        logger.exception("Image generation failed")
-        return f"🔴 Image generation failed: {e!s}"
+        logger.exception(failure)
+        return _error(f"{failure}: {e!s}")
 
 
-@mcp.tool()
-def edit_image(
-    previous_interaction_id: str,
-    edit_prompt: str,
-    thinking_level: str = DEFAULT_THINKING_LEVEL,
-) -> str:
-    """Edits a previously generated image using its interaction ID.
-
-    The model maintains contextual elements while applying your edit.
-    - previous_interaction_id: The ID from the previous turn.
-    - edit_prompt: Natural language description of what to change in the image.
-    - thinking_level: The amount of thought tokens to generate ('minimal' default, 'medium', 'high').
-    """
-    try:
-        _validate_inputs(thinking_level=thinking_level)
-
-        response_format = {"type": "image", "image_size": IMAGE_SIZE}
-
-        generation_config = {}
-        if thinking_level:
-            generation_config["thinking_level"] = thinking_level.lower()
-
-        ai_client = _get_client()
-        interaction = ai_client.interactions.create(
-            model=MODEL_NAME,
-            previous_interaction_id=previous_interaction_id,
-            input=edit_prompt,
-            response_format=cast(Any, response_format),
-            generation_config=cast(Any, generation_config),
-            store=True,
-        )
-
-        return _handle_response(interaction, "edit")
-    except Exception as e:
-        logger.exception("Editing failed")
-        return f"🔴 Editing failed: {e!s}"
+ImageToolResult = Annotated[CallToolResult, ImageResult]
 
 
-@mcp.tool()
-def edit_local_image(
-    image_path: str,
-    edit_prompt: str,
-    aspect_ratio: str = "1:1",
-    thinking_level: str = DEFAULT_THINKING_LEVEL,
-) -> str:
-    """Edits a local image using a text prompt description.
-
-    - image_path: Path to the local image file.
-    - edit_prompt: Natural language description of how to edit or modify the image.
-    - aspect_ratio: Aspect ratio of the output image ('1:1', '16:9', '9:16', '4:3', '3:4').
-    - thinking_level: The amount of thought tokens to generate ('minimal' default, 'medium', 'high').
-    """
-    try:
-        _validate_inputs(aspect_ratio=aspect_ratio, thinking_level=thinking_level)
-        img_data = _get_image_data(image_path)
-
-        response_format = {"type": "image", "image_size": IMAGE_SIZE}
-        if aspect_ratio:
-            response_format["aspect_ratio"] = aspect_ratio
-
-        generation_config = {}
-        if thinking_level:
-            generation_config["thinking_level"] = thinking_level.lower()
-
-        ai_client = _get_client()
-        interaction = ai_client.interactions.create(
-            model=MODEL_NAME,
-            input=cast(Any, [img_data, {"type": "text", "text": edit_prompt}]),
-            response_format=cast(Any, response_format),
-            generation_config=cast(Any, generation_config),
-            store=True,
-        )
-
-        return _handle_response(interaction, "edit_local")
-    except Exception as e:
-        logger.exception("Local image edit failed")
-        return f"🔴 Local image edit failed: {e!s}"
+@mcp.tool(title="Generate image", annotations=IMAGE_TOOL)
+async def generate_image(
+    prompt: Annotated[
+        str,
+        Field(
+            description="Describe the image: subject, setting, composition, style, lighting."
+        ),
+    ],
+    aspect_ratio: AspectRatioArg = "1:1",
+    thinking_level: ThinkingArg = DEFAULT_THINKING_LEVEL,
+) -> ImageToolResult:
+    """Generate a new 1K image from a text prompt and save it locally."""
+    return await _interact(
+        "gen", "Image generation failed", prompt, thinking_level, aspect_ratio
+    )
 
 
-@mcp.tool()
-def edit_local_image_with_style(
-    image_path: str,
-    style_image_path: str,
-    edit_prompt: str,
-    aspect_ratio: str = "1:1",
-    thinking_level: str = DEFAULT_THINKING_LEVEL,
-) -> str:
-    """Edits a local image using another local image as a style reference.
-
-    - image_path: Path to the local image to be edited.
-    - style_image_path: Path to the local image to use as a style reference.
-    - edit_prompt: Natural language description of modifications to apply.
-    - aspect_ratio: Aspect ratio of the output image ('1:1', '16:9', '9:16', '4:3', '3:4').
-    - thinking_level: The amount of thought tokens to generate ('minimal' default, 'medium', 'high').
-    """
-    try:
-        _validate_inputs(aspect_ratio=aspect_ratio, thinking_level=thinking_level)
-        img_data = _get_image_data(image_path)
-        style_data = _get_image_data(style_image_path)
-
-        response_format = {"type": "image", "image_size": IMAGE_SIZE}
-        if aspect_ratio:
-            response_format["aspect_ratio"] = aspect_ratio
-
-        generation_config = {}
-        if thinking_level:
-            generation_config["thinking_level"] = thinking_level.lower()
-
-        ai_client = _get_client()
-        # We pass the style image first, then the target image, then the prompt.
-        interaction = ai_client.interactions.create(
-            model=MODEL_NAME,
-            input=cast(
-                Any,
-                [
-                    style_data,
-                    img_data,
-                    {
-                        "type": "text",
-                        "text": f"Apply the exact visual style, artistic technique, color palette, and lighting from the first image to the second image, keeping the second image's subject and composition. {edit_prompt}",
-                    },
-                ],
-            ),
-            response_format=cast(Any, response_format),
-            generation_config=cast(Any, generation_config),
-            store=True,
-        )
-
-        return _handle_response(interaction, "style_edit")
-    except Exception as e:
-        logger.exception("Style edit failed")
-        return f"🔴 Style edit failed: {e!s}"
+@mcp.tool(title="Edit image by interaction ID", annotations=IMAGE_TOOL)
+async def edit_image(
+    previous_interaction_id: Annotated[
+        str, Field(description="Interaction ID returned by an earlier call.")
+    ],
+    edit_prompt: Annotated[
+        str, Field(description="What to change, and what must stay the same.")
+    ],
+    thinking_level: ThinkingArg = DEFAULT_THINKING_LEVEL,
+) -> ImageToolResult:
+    """Edit an image this server made earlier, continuing its stored interaction."""
+    return await _interact(
+        "edit",
+        "Editing failed",
+        edit_prompt,
+        thinking_level,
+        previous_interaction_id=previous_interaction_id,
+    )
 
 
-@mcp.tool()
+@mcp.tool(title="Edit local image", annotations=IMAGE_TOOL)
+async def edit_local_image(
+    image_path: Annotated[
+        str, Field(description="Path to the image file, absolute or server-relative.")
+    ],
+    edit_prompt: Annotated[
+        str, Field(description="What to change, and what must stay the same.")
+    ],
+    aspect_ratio: AspectRatioArg = "1:1",
+    thinking_level: ThinkingArg = DEFAULT_THINKING_LEVEL,
+) -> ImageToolResult:
+    """Edit an image file on disk with a text prompt."""
+    return await _interact(
+        "edit_local",
+        "Local image edit failed",
+        {"type": "text", "text": edit_prompt},
+        thinking_level,
+        aspect_ratio,
+        image_paths=(image_path,),
+    )
+
+
+@mcp.tool(title="Restyle local image", annotations=IMAGE_TOOL)
+async def edit_local_image_with_style(
+    image_path: Annotated[
+        str, Field(description="The image whose subject and composition to keep.")
+    ],
+    style_image_path: Annotated[
+        str, Field(description="The image whose visual style to borrow.")
+    ],
+    edit_prompt: Annotated[
+        str, Field(description="Extra direction; may be short.")
+    ] = "",
+    aspect_ratio: AspectRatioArg = "1:1",
+    thinking_level: ThinkingArg = DEFAULT_THINKING_LEVEL,
+) -> ImageToolResult:
+    """Redraw one image file in the style of another image file."""
+    # The style image goes first, then the target image, then the prompt.
+    prompt = (
+        "Apply the exact visual style, artistic technique, color palette, and lighting "
+        "from the first image to the second image, keeping the second image's subject "
+        f"and composition. {edit_prompt}"
+    ).strip()
+    return await _interact(
+        "style_edit",
+        "Style edit failed",
+        {"type": "text", "text": prompt},
+        thinking_level,
+        aspect_ratio,
+        image_paths=(style_image_path, image_path),
+    )
+
+
+@mcp.tool(title="NB21 help", annotations=HELP_TOOL)
 def get_help() -> str:
-    """Provides help text and summarizes the configuration options and all available image generation/editing tools for this MCP server."""
-    gemini_key_status = "Set" if _api_key() else "Not Set"
-    image_output_dir = os.environ.get("IMAGE_OUTPUT_DIR", ".")
+    """Summarize the server configuration and the available image tools."""
+    key_status = "Set" if _api_key() else "Not Set"
+    output_dir = os.path.abspath(os.environ.get("IMAGE_OUTPUT_DIR", "."))
+    ratios = ", ".join(f"`{r}`" for r in get_args(AspectRatio))
+    levels = ", ".join(f"`{t}`" for t in get_args(ThinkingLevel))
 
     return (
-        f"### 🌌 NB21 Agent ({MODEL_NAME}) Help & Configuration\n\n"
-        "This MCP server interfaces with the stateful **Interactions API** using the Google GenAI SDK to generate and edit images via **Nano Banana 2.1** (`gemini-nano-banana-2.1`) at its cheapest settings: every image is `1K` and thinking defaults to `minimal`.\n\n"
-        "#### ⚙️ Configuration Options (Environment Variables)\n"
-        f"- **`NB21_GEMINI_API_KEY` / `GEMINI_API_KEY` / `GOOGLE_API_KEY`**: API key used to authenticate with Gemini, checked in that order (the first is set by the Claude Code plugin's config).\n"
-        f"  - *Current Status:* `{gemini_key_status}`\n"
-        f"- **`GEMINI_MODEL_NAME`**: The name of the interactions model to use.\n"
+        f"### 🌌 NB21 Agent v{__version__} ({MODEL_NAME}) Help & Configuration\n\n"
+        "Generates and edits images with **Nano Banana 2.1** through Gemini's stateful "
+        f"**Interactions API**, at its cheapest settings: every image is `{IMAGE_SIZE}` and "
+        f"thinking defaults to `{DEFAULT_THINKING_LEVEL}`.\n\n"
+        "#### ⚙️ Configuration (environment variables)\n"
+        "- **`NB21_GEMINI_API_KEY` / `GEMINI_API_KEY` / `GOOGLE_API_KEY`**: Gemini API key, "
+        "checked in that order (the first is set by the Claude Code plugin's config).\n"
+        f"  - *Current Status:* `{key_status}`\n"
+        "- **`GEMINI_MODEL_NAME`**: interactions model to use.\n"
         f"  - *Current Value:* `{MODEL_NAME}`\n"
-        f"- **`IMAGE_OUTPUT_DIR`**: The directory where generated and edited images are stored.\n"
-        f"  - *Current Value:* `{os.path.abspath(image_output_dir)}`\n\n"
-        "#### 🧰 Available MCP Tools\n\n"
-        "Below is a summary of the tools exposed by this agent:\n\n"
-        "##### 🎨 Image Generation & Editing\n"
-        "- **`generate_image`**: Generates a new image from a text prompt and saves it locally.\n"
-        "  - *Arguments*:\n"
-        "    - `prompt` (str, required): Natural language description of the image.\n"
-        "    - `aspect_ratio` (str, optional): Output ratio (default: `'1:1'`). Supported: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`.\n"
-        "    - `thinking_level` (str, optional): Latency vs. quality steps (default: `'minimal'`). Supported: `minimal`, `medium`, `high`.\n"
-        "- **`edit_image`**: Edits a previously generated image using its interaction ID, maintaining continuity.\n"
-        "  - *Arguments*:\n"
-        "    - `previous_interaction_id` (str, required): The unique interaction ID returned from the previous turn.\n"
-        "    - `edit_prompt` (str, required): Natural language description of changes/additions to apply.\n"
-        "    - `thinking_level` (str, optional): Latency vs. quality steps (default: `'minimal'`). Supported: `minimal`, `medium`, `high`.\n"
-        "- **`edit_local_image`**: Uploads a local image file in-line via Base64 and describes edits to apply.\n"
-        "  - *Arguments*:\n"
-        "    - `image_path` (str, required): Path to the local image file.\n"
-        "    - `edit_prompt` (str, required): Natural language description of modifications to apply.\n"
-        "    - `aspect_ratio` (str, optional): Output ratio (default: `'1:1'`). Supported: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`.\n"
-        "    - `thinking_level` (str, optional): Latency vs. quality steps (default: `'minimal'`). Supported: `minimal`, `medium`, `high`.\n"
-        "- **`edit_local_image_with_style`**: Uses one local image as a style reference to edit another local image.\n"
-        "  - *Arguments*:\n"
-        "    - `image_path` (str, required): Path to the target image.\n"
-        "    - `style_image_path` (str, required): Path to the style reference image.\n"
-        "    - `edit_prompt` (str, required): Description of edits to apply.\n"
-        "    - `aspect_ratio` (str, optional): Output ratio (default: `'1:1'`).\n"
-        "    - `thinking_level` (str, optional): quality steps (default: `'minimal'`). Supported: `minimal`, `medium`, `high`.\n"
-        "- **`get_help`**: Provides this help text and summarizes the server configuration and available tools.\n\n"
-        "#### 💾 File Output & Stateful Session Management\n"
-        "- All successful generation and edit requests save the output image locally under `IMAGE_OUTPUT_DIR` using a concurrent-safe naming format: `<prefix>_<timestamp>_<uuid_hex>.<extension>` (e.g. `gen_1780123456_a3b2c1d0.png`).\n"
-        "- Each API call sets `store=True` by default, generating a persistent `interaction_id` session context on Google's servers. Pass this ID as `previous_interaction_id` in subsequent `edit_image` calls to perform multi-turn modifications with high character, style, and pixel continuity."
+        "- **`IMAGE_OUTPUT_DIR`**: where generated and edited images are saved.\n"
+        f"  - *Current Value:* `{output_dir}`\n\n"
+        "#### 🧰 Tools\n"
+        "- **`generate_image`**(`prompt`, `aspect_ratio`, `thinking_level`): new image from text.\n"
+        "- **`edit_image`**(`previous_interaction_id`, `edit_prompt`, `thinking_level`): "
+        "edit an image this server made, keeping continuity.\n"
+        "- **`edit_local_image`**(`image_path`, `edit_prompt`, `aspect_ratio`, `thinking_level`): "
+        "edit an image file on disk.\n"
+        "- **`edit_local_image_with_style`**(`image_path`, `style_image_path`, `edit_prompt`, "
+        "`aspect_ratio`, `thinking_level`): redraw an image in another image's style.\n"
+        "- **`get_help`**: this text.\n\n"
+        f"`aspect_ratio`: {ratios} (default `1:1`). `thinking_level`: {levels} "
+        f"(default `{DEFAULT_THINKING_LEVEL}`).\n\n"
+        "#### 💾 Results\n"
+        "Each image tool returns the 🟢/🔴 status text, the image itself, and structured "
+        "content (`interaction_id`, `saved_to`, `mime_type`, `model`, `image_size`, "
+        "`thinking_level`). Failures set `isError`. Files are saved as "
+        "`<prefix>_<timestamp>_<hex>.<ext>`. Calls use `store=True`, so pass the "
+        "`interaction_id` to `edit_image` for multi-turn edits."
     )
 
 

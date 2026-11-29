@@ -2,117 +2,150 @@ import asyncio
 import os
 import tempfile
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
-# Import functions to test from server
+from mcp.types import CallToolResult, TextContent
+
+import server
 from server import (
     _get_image_data,
     edit_image,
     edit_local_image,
     edit_local_image_with_style,
     generate_image,
+    get_help,
     mcp,
 )
+
+PNG = (
+    b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00"
+    b"\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n"
+    b"-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+)
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+def text_of(result: CallToolResult) -> str:
+    block = result.content[0]
+    assert isinstance(block, TextContent)
+    return block.text
+
+
+def mock_client(interaction=None, side_effect=None) -> MagicMock:
+    """A genai client whose async interactions.create returns `interaction`."""
+    client = MagicMock()
+    client.aio.interactions.create = AsyncMock(
+        return_value=interaction, side_effect=side_effect
+    )
+    return client
+
+
+def image_interaction(id_="int_123", mime="image/png", data=b"dummy_png_bytes"):
+    interaction = MagicMock()
+    interaction.id = id_
+    interaction.output_image.mime_type = mime
+    interaction.output_image.data = data
+    return interaction
 
 
 class TestNB21Agent(unittest.TestCase):
     def setUp(self):
-        # Create a temporary file for image tests
         self.test_dir = tempfile.TemporaryDirectory()
         self.test_image_path = os.path.join(self.test_dir.name, "test.png")
-        # Write dummy png bytes
         with open(self.test_image_path, "wb") as f:
-            f.write(
-                b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
-            )
+            f.write(PNG)
+        self.env = patch.dict(os.environ, {"IMAGE_OUTPUT_DIR": self.test_dir.name})
+        self.env.start()
 
     def tearDown(self):
+        self.env.stop()
         self.test_dir.cleanup()
 
     def test_get_image_data_valid(self):
-        """Test image encoding helper with a valid image file."""
         data = _get_image_data(self.test_image_path)
         self.assertEqual(data["type"], "image")
         self.assertEqual(data["mime_type"], "image/png")
         self.assertTrue(len(data["data"]) > 0)
 
     def test_get_image_data_missing(self):
-        """Test image encoding helper raises FileNotFoundError if file is missing."""
         with self.assertRaises(FileNotFoundError):
             _get_image_data("non_existent_file.png")
 
     @patch("server._get_client")
-    def test_generate_image_success(self, mock_get_client):
-        """Test generate_image tool with mocked Interactions API response."""
-        mock_client = MagicMock()
-        mock_interaction = MagicMock()
-        mock_interaction.id = "int_123"
-        mock_interaction.output_image = MagicMock()
-        mock_interaction.output_image.mime_type = "image/png"
-        mock_interaction.output_image.data = b"dummy_png_bytes"
-        mock_client.interactions.create.return_value = mock_interaction
-        mock_get_client.return_value = mock_client
+    def test_generate_image_success(self, get_client):
+        """Success returns status text, the image itself and structured content."""
+        get_client.return_value = mock_client(image_interaction())
+        result = run(generate_image(prompt="test prompt"))
 
-        with patch("server.open", unittest.mock.mock_open()):
-            result = generate_image(
-                prompt="test prompt",
-                aspect_ratio="1:1",
-                thinking_level="medium",
-            )
-            self.assertIn("🟢 Image successfully saved!", result)
-            self.assertIn("int_123", result)
+        self.assertFalse(result.is_error)
+        self.assertIn("🟢 Image successfully saved!", text_of(result))
+        self.assertEqual(result.content[1].type, "image")
+        self.assertEqual(result.content[1].mime_type, "image/png")
+        sc = result.structured_content
+        self.assertEqual(sc["interaction_id"], "int_123")
+        self.assertTrue(os.path.isfile(sc["saved_to"]))
+        with open(sc["saved_to"], "rb") as f:
+            self.assertEqual(f.read(), b"dummy_png_bytes")
 
     @patch("server._get_client")
-    def test_generate_image_no_output_image(self, mock_get_client):
-        """Test generate_image tool when no output image is returned by the API."""
-        mock_client = MagicMock()
-        mock_interaction = MagicMock()
-        mock_interaction.id = "int_123"
-        mock_interaction.output_image = None
-        mock_client.interactions.create.return_value = mock_interaction
-        mock_get_client.return_value = mock_client
+    def test_generate_image_no_output_image(self, get_client):
+        interaction = MagicMock(id="int_123", output_image=None)
+        get_client.return_value = mock_client(interaction)
+        result = run(generate_image(prompt="test prompt"))
 
-        result = generate_image(
-            prompt="test prompt", aspect_ratio="1:1", thinking_level="medium"
+        self.assertIn("🟢 Interaction completed successfully.", text_of(result))
+        self.assertIn("No direct image output was found", text_of(result))
+        self.assertIsNone(result.structured_content["saved_to"])
+        self.assertEqual(len(result.content), 1)
+
+    @patch("server._get_client")
+    def test_generate_image_failure(self, get_client):
+        """API errors come back as isError results, not exceptions."""
+        get_client.return_value = mock_client(side_effect=Exception("API Key expired"))
+        result = run(generate_image(prompt="test prompt"))
+        self.assertTrue(result.is_error)
+        self.assertIn("🔴 Image generation failed: API Key expired", text_of(result))
+
+    @patch("server._get_client")
+    def test_edit_image_success(self, get_client):
+        """Base64 string image data is decoded; previous_interaction_id is passed."""
+        client = mock_client(
+            image_interaction("int_456", "image/jpeg", "ZHVtbXlfanBlZw==")
         )
-        self.assertIn("🟢 Interaction completed successfully.", result)
-        self.assertIn("No direct image output was found", result)
+        get_client.return_value = client
+        result = run(
+            edit_image(previous_interaction_id="int_123", edit_prompt="add stars")
+        )
+
+        self.assertIn("int_456", text_of(result))
+        self.assertTrue(result.structured_content["saved_to"].endswith(".jpg"))
+        kwargs = client.aio.interactions.create.call_args.kwargs
+        self.assertEqual(kwargs["previous_interaction_id"], "int_123")
 
     @patch("server._get_client")
-    def test_generate_image_failure(self, mock_get_client):
-        """Test generate_image tool gracefully handles exceptions."""
-        mock_client = MagicMock()
-        mock_client.interactions.create.side_effect = Exception("API Key expired")
-        mock_get_client.return_value = mock_client
-
-        result = generate_image(prompt="test prompt")
-        self.assertIn("🔴 Image generation failed: API Key expired", result)
-
-    @patch("server._get_client")
-    def test_edit_image_success(self, mock_get_client):
-        """Test edit_image tool with mocked Interactions API response."""
-        mock_client = MagicMock()
-        mock_interaction = MagicMock()
-        mock_interaction.id = "int_456"
-        mock_interaction.output_image = MagicMock()
-        mock_interaction.output_image.mime_type = "image/jpeg"
-        # Use a valid base64-encoded string
-        mock_interaction.output_image.data = "ZHVtbXlfanBlZ19iYXNlNjRfc3RyaW5n"
-        mock_client.interactions.create.return_value = mock_interaction
-        mock_get_client.return_value = mock_client
-
-        with patch("server.open", unittest.mock.mock_open()):
-            result = edit_image(
-                previous_interaction_id="int_123", edit_prompt="add stars"
+    def test_style_edit_input_order(self, get_client):
+        """Style image first, then the target image, then the prompt."""
+        style_path = os.path.join(self.test_dir.name, "style.webp")
+        with open(style_path, "wb") as f:
+            f.write(b"webp")
+        client = mock_client(image_interaction())
+        get_client.return_value = client
+        run(
+            edit_local_image_with_style(
+                image_path=self.test_image_path, style_image_path=style_path
             )
-            self.assertIn("🟢 Image successfully saved!", result)
-            self.assertIn("int_456", result)
+        )
+        parts = client.aio.interactions.create.call_args.kwargs["input"]
+        self.assertEqual(parts[0]["mime_type"], "image/webp")
+        self.assertEqual(parts[1]["mime_type"], "image/png")
+        self.assertEqual(parts[2]["type"], "text")
 
     def test_handle_response_steps_schema(self):
-        """Verify a real steps-schema Interaction exposes output_image (requires google-genai>=2)."""
+        """A real steps-schema Interaction exposes output_image (requires google-genai>=2)."""
         from google.genai.interactions import Interaction
-
-        from server import _handle_response
 
         interaction = Interaction.model_validate(
             {
@@ -132,83 +165,111 @@ class TestNB21Agent(unittest.TestCase):
                 ],
             }
         )
-        with patch.dict(os.environ, {"IMAGE_OUTPUT_DIR": self.test_dir.name}):
-            result = _handle_response(interaction, "steps")
-        self.assertIn("🟢 Image successfully saved!", result)
-        self.assertIn("int_steps", result)
+        result = server._handle_response(interaction, "steps", "minimal")
+        self.assertIn("🟢 Image successfully saved!", text_of(result))
+        self.assertEqual(result.structured_content["interaction_id"], "int_steps")
 
     @patch("server.genai.Client")
-    def test_api_key_precedence(self, mock_client_cls):
+    def test_api_key_precedence(self, client_cls):
         """Plugin-configured key wins; an empty plugin key falls back to GEMINI_API_KEY."""
-        import server
-
         env = {"NB21_GEMINI_API_KEY": "plugin-key", "GEMINI_API_KEY": "env-key"}
         with patch.dict(os.environ, env), patch.object(server, "client", None):
             server._get_client()
-        mock_client_cls.assert_called_with(api_key="plugin-key")
+        client_cls.assert_called_with(api_key="plugin-key")
 
         env["NB21_GEMINI_API_KEY"] = ""
         with patch.dict(os.environ, env), patch.object(server, "client", None):
             server._get_client()
-        mock_client_cls.assert_called_with(api_key="env-key")
+        client_cls.assert_called_with(api_key="env-key")
 
-    def test_mcp_tools_registered(self):
-        """Verify that the expected tools are registered to the MCPServer."""
-        tools = [t.name for t in asyncio.run(mcp.list_tools())]
-        self.assertIn("generate_image", tools)
-        self.assertIn("edit_image", tools)
-        self.assertIn("edit_local_image", tools)
-        self.assertIn("edit_local_image_with_style", tools)
-        self.assertIn("get_help", tools)
+    def test_tool_schemas(self):
+        """Tools advertise enums, annotations and an output schema."""
+        tools = {t.name: t for t in run(mcp.list_tools())}
+        self.assertEqual(
+            set(tools),
+            {
+                "generate_image",
+                "edit_image",
+                "edit_local_image",
+                "edit_local_image_with_style",
+                "get_help",
+            },
+        )
+        gen = tools["generate_image"]
+        props = gen.input_schema["properties"]
+        self.assertEqual(
+            set(props["thinking_level"]["enum"]), {"minimal", "medium", "high"}
+        )
+        self.assertEqual(props["thinking_level"]["default"], "minimal")
+        self.assertIn("16:9", props["aspect_ratio"]["enum"])
+        self.assertIn("interaction_id", gen.output_schema["properties"])
+        self.assertTrue(gen.annotations.open_world_hint)
+        self.assertFalse(gen.annotations.destructive_hint)
+        self.assertTrue(tools["get_help"].annotations.read_only_hint)
+
+    def test_schema_rejects_low_thinking(self):
+        """Over MCP, 'low' is rejected by the schema before any API call."""
+        from mcp.server.mcpserver.exceptions import ToolError
+
+        with patch("server._get_client") as get_client:
+            with self.assertRaisesRegex(ToolError, "thinking_level"):
+                run(
+                    mcp.call_tool(
+                        "generate_image", {"prompt": "x", "thinking_level": "low"}
+                    )
+                )
+            get_client.assert_not_called()
 
     def test_get_help(self):
-        """Verify that get_help returns correct info containing the available tools and variables."""
-        from server import get_help
-
         result = get_help()
-        self.assertIn("generate_image", result)
-        self.assertIn("edit_image", result)
-        self.assertIn("edit_local_image", result)
-        self.assertIn("get_help", result)
-        self.assertIn("GEMINI_MODEL_NAME", result)
+        for name in (
+            "generate_image",
+            "edit_image",
+            "edit_local_image_with_style",
+            "get_help",
+            "GEMINI_MODEL_NAME",
+        ):
+            self.assertIn(name, result)
 
     def test_validation_invalid_aspect_ratio(self):
-        """Verify that validation fails for invalid aspect ratios."""
-        result = generate_image(prompt="test", aspect_ratio="21:9")
-        self.assertIn("Unsupported aspect ratio '21:9'", result)
+        result = run(generate_image(prompt="test", aspect_ratio="21:9"))
+        self.assertTrue(result.is_error)
+        self.assertIn("Unsupported aspect ratio '21:9'", text_of(result))
 
     def test_validation_invalid_thinking_level(self):
-        """Verify that validation fails for invalid thinking levels."""
-        result = generate_image(prompt="test", thinking_level="ultra")
-        self.assertIn("Unsupported thinking level 'ultra'", result)
+        result = run(generate_image(prompt="test", thinking_level="ultra"))
+        self.assertIn("Unsupported thinking level 'ultra'", text_of(result))
 
     def test_validation_low_thinking_rejected(self):
         """Nano Banana 2.1 has no 'low' thinking level."""
-        result = generate_image(prompt="test", thinking_level="low")
-        self.assertIn("Unsupported thinking level 'low'", result)
+        result = run(generate_image(prompt="test", thinking_level="low"))
+        self.assertIn("Unsupported thinking level 'low'", text_of(result))
 
     @patch("server._get_client")
-    def test_cheapest_defaults_sent(self, mock_get_client):
+    def test_cheapest_defaults_sent(self, get_client):
         """Every tool's default call uses Nano Banana 2.1 at 1K with minimal thinking."""
-        mock_client = MagicMock()
-        mock_client.interactions.create.return_value = MagicMock(output_image=None)
-        mock_get_client.return_value = mock_client
+        client = mock_client(MagicMock(id="int_1", output_image=None))
+        get_client.return_value = client
 
-        generate_image(prompt="test")
-        edit_image(previous_interaction_id="int_1", edit_prompt="x")
-        edit_local_image(image_path=self.test_image_path, edit_prompt="x")
-        edit_local_image_with_style(
-            image_path=self.test_image_path,
-            style_image_path=self.test_image_path,
-            edit_prompt="x",
-        )
-        calls = mock_client.interactions.create.call_args_list
+        async def all_tools():
+            await generate_image(prompt="test")
+            await edit_image(previous_interaction_id="int_1", edit_prompt="x")
+            await edit_local_image(image_path=self.test_image_path, edit_prompt="x")
+            await edit_local_image_with_style(
+                image_path=self.test_image_path,
+                style_image_path=self.test_image_path,
+                edit_prompt="x",
+            )
+
+        run(all_tools())
+        calls = client.aio.interactions.create.call_args_list
         self.assertEqual(len(calls), 4)
         for call in calls:
             kwargs = call.kwargs
             self.assertEqual(kwargs["model"], "gemini-nano-banana-2.1")
             self.assertEqual(kwargs["response_format"]["image_size"], "1K")
             self.assertEqual(kwargs["generation_config"]["thinking_level"], "minimal")
+            self.assertTrue(kwargs["store"])
 
 
 if __name__ == "__main__":

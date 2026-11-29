@@ -91,6 +91,14 @@ mcp dev server.py
 
 ### 🛠️ Exposed Tools
 
+The server is built on the `mcp>=2` `MCPServer` API:
+
+- **Async tools** use the async Gemini client (`client.aio.interactions.create`), so parallel calls don't block each other.
+- **Typed arguments**: `aspect_ratio` and `thinking_level` are published as JSON-schema enums, so invalid values are rejected before any API call.
+- **Tool titles and annotations**: image tools are marked as calling an external service and never overwriting files; `get_help` is marked read-only.
+- **Results**: each image tool returns the 🟢/🔴 status text, the image itself, and structured content (`interaction_id`, `saved_to`, `mime_type`, `model`, `image_size`, `thinking_level`) matching a published output schema. Failures set `isError`.
+- **Server metadata**: name `nb21`, title, version and usage instructions are sent on `initialize`.
+
 #### 1. `generate_image`
 Generates a 1K resolution image from a text prompt and saves it locally.
 

@@ -32,12 +32,12 @@ Describe the image, not the request: subject, setting, composition, medium or ph
 
 ## Results
 
-Every tool returns a string and never raises:
+Every image tool returns the status text below, the image itself (so it shows up in the tool result), and structured fields `interaction_id`, `saved_to`, `mime_type`, `model`, `image_size` and `thinking_level`. Failures are flagged as errors and never raise:
 
 - `🟢 Image successfully saved!` with `Saved to: <absolute path>` and `Interaction ID: <id>`. Files land in `IMAGE_OUTPUT_DIR` (default: the server's working directory) as `<prefix>_<timestamp>_<hex>.<jpg|png|webp>`. Move or rename the file if the user wants it somewhere specific.
 - `🟢 Interaction completed successfully.` with only an ID means the model answered without an image — usually it refused or misread the prompt. Rephrase and retry once; then report it.
 - `🔴 …` is a failure; quote it to the user. Invalid argument messages list the allowed values. API-key, HTTP 400 or SDK errors mean the setup is broken — suggest the `verify-live` skill to diagnose.
 
-**Open the saved image and look at it** before reporting success. Check it actually shows what was asked (the edit applied, the subject preserved, text spelled right); if not, make a corrective `edit_image` call rather than presenting a wrong image. Tell the user the path and the interaction ID, so they can ask for further edits.
+**Look at the returned image** before reporting success; open the saved file if the result did not show it. Check it actually shows what was asked (the edit applied, the subject preserved, text spelled right); if not, make a corrective `edit_image` call rather than presenting a wrong image. Tell the user the path and the interaction ID, so they can ask for further edits.
 
 Generation calls the paid Gemini API. Make one image per request unless the user asks for variations, and do not loop retries.

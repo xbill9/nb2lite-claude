@@ -24,7 +24,7 @@ The unit tests mock the Gemini client, so they pass even when the real API or SD
 
    Images are written to `IMAGE_OUTPUT_DIR`, which defaults to the server's working directory — in the nb21 repo root, `.gitignore` already excludes `*.jpg`/`*.png`/`*.webp`.
 
-3. **Inspect** each saved image by opening it and confirm: a red cube; then the same scene with the cube blue (stateful edit); then the red cube with a green sphere added (local edit); then a watercolor painting; then the red cube on the table rendered as a watercolor (style transfer — the cube scene must survive and the medium must change; a photo, or sunflowers, is a failure; incidental details borrowed from the reference, such as the table turning to wood, are fine). A `🟢` result with no image file, or an image that ignores the edit, is a failure.
+3. **Inspect** each image — the tool result includes it; otherwise open the saved file — and confirm: a red cube; then the same scene with the cube blue (stateful edit); then the red cube with a green sphere added (local edit); then a watercolor painting; then the red cube on the table rendered as a watercolor (style transfer — the cube scene must survive and the medium must change; a photo, or sunflowers, is a failure; incidental details borrowed from the reference, such as the table turning to wood, are fine). A `🟢` result with no image file, or an image that ignores the edit, is a failure.
 
 4. **Report** pass/fail per step, quoting the full `🔴` message for any failure. Common causes:
    - HTTP 400 naming an SDK version: the `python3` running the server has google-genai 1.x. Check `python3 -m pip show google-genai mcp`; it needs google-genai ≥2 and mcp ≥2.
