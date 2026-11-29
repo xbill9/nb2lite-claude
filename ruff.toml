@@ -1,0 +1,2 @@
+# .kiro/skills is a hash-locked copy of google-gemini/gemini-skills (skills-lock.json); never reformat it.
+extend-exclude = [".kiro"]
