@@ -32,7 +32,7 @@ KEY_FILE ?= $(HOME)/gemini.key
 install: deps
 	@command -v claude >/dev/null || { echo "claude not found; skipped plugin install"; exit 0; } \
 		&& claude plugin validate . \
-		&& claude plugin marketplace update $(PLUGIN) \
+		&& { claude plugin marketplace update $(PLUGIN) 2>/dev/null || claude plugin marketplace add $(CURDIR); } \
 		&& { claude plugin uninstall --keep-data --scope user $(PLUGIN)@$(PLUGIN) || true; } \
 		&& claude plugin install --scope user $(PLUGIN)@$(PLUGIN) \
 		&& if [ -r "$(KEY_FILE)" ]; then \
