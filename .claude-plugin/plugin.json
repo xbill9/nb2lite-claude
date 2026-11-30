@@ -2,6 +2,7 @@
   "name": "nb21",
   "description": "Generate, edit and restyle images with Nano Banana 2.1 (gemini-nano-banana-2.1) at its cheapest settings — 1K output and minimal thinking by default — via Gemini's stateful Interactions API: text-to-image, multi-turn edits by interaction ID, local-image edits and style transfer. Includes the nb21 usage skill and /verify-live, an end-to-end check against the real API.",
   "version": "0.2.0",
+  "license": "MIT",
   "author": {
     "name": "xbill9",
     "url": "https://github.com/xbill9"
