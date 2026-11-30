@@ -29,14 +29,19 @@ PROMPTS = {
     "multi": "Top-down photo of a wooden desk with exactly three red apples, one blue coffee mug, one green notebook, one yellow pencil and one black wristwatch, all clearly separated.",
 }
 REPS = {"text": 10, "map": 10, "simple": 5, "multi": 5}
-EDIT_PROMPT = "Make the banana bright blue. Keep the background, lighting and framing unchanged."
+EDIT_PROMPT = (
+    "Make the banana bright blue. Keep the background, lighting and framing unchanged."
+)
 
-client = genai.Client(api_key=open(os.path.expanduser("~/gemini.key")).read().strip())
+with open(os.path.expanduser("~/gemini.key")) as f:
+    client = genai.Client(api_key=f.read().strip())
 
 
 def modality_tokens(items, modality):
     return sum(
-        i.tokens or 0 for i in (items or []) if str(i.modality).lower().endswith(modality)
+        i.tokens or 0
+        for i in (items or [])
+        if str(i.modality).lower().endswith(modality)
     )
 
 
@@ -48,12 +53,16 @@ def call(tag, test, rep, prompt, prev=None):
         it = client.interactions.create(
             model=MODELS[tag],
             input=prompt,
-            response_format={"type": "image", "image_size": "1K", "aspect_ratio": "1:1"},
+            response_format={
+                "type": "image",
+                "image_size": "1K",
+                "aspect_ratio": "1:1",
+            },
             generation_config={"thinking_level": "minimal"},
             store=True,
             **kwargs,
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- any failure is a recorded outcome of the call
         row["error"] = f"{type(e).__name__}: {e}"[:500]
         return row
     row["seconds"] = round(time.perf_counter() - t0, 3)
@@ -81,7 +90,12 @@ def call(tag, test, rep, prompt, prev=None):
 def log(row):
     with open(RUNS, "a") as f:
         f.write(json.dumps(row) + "\n")
-    print(json.dumps({k: row.get(k) for k in ("model", "test", "rep", "seconds", "error")}), flush=True)
+    print(
+        json.dumps(
+            {k: row.get(k) for k in ("model", "test", "rep", "seconds", "error")}
+        ),
+        flush=True,
+    )
 
 
 def order(rep):
@@ -116,7 +130,11 @@ if __name__ == "__main__":
                 "reps": REPS,
                 "prompts": PROMPTS,
                 "edit_prompt": EDIT_PROMPT,
-                "settings": {"image_size": "1K", "aspect_ratio": "1:1", "thinking_level": "minimal"},
+                "settings": {
+                    "image_size": "1K",
+                    "aspect_ratio": "1:1",
+                    "thinking_level": "minimal",
+                },
                 "google_genai": __import__("google.genai").genai.__version__,
             },
             f,

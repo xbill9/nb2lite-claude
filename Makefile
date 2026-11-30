@@ -4,7 +4,7 @@ GEMINI_MODEL_NAME ?= gemini-nano-banana-2.1
 PLUGIN     := nb21
 SKILLS     := nb21 verify-live
 
-.PHONY: help deps install skill-install run test lint clean
+.PHONY: help deps install skill-install run test lint validate check clean
 
 help:
 	@echo "Available commands:"
@@ -15,6 +15,8 @@ help:
 	@echo "  make run           - run the MCP server on stdio"
 	@echo "  make test          - unit tests"
 	@echo "  make lint          - ruff check, ruff format --check, mypy"
+	@echo "  make validate      - claude plugin validate on the plugin manifest"
+	@echo "  make check         - lint, test and validate"
 	@echo "  make clean         - remove caches"
 
 deps:
@@ -60,6 +62,12 @@ lint:
 	ruff check .
 	ruff format --check .
 	mypy .
+	@echo "lint OK"
+
+validate:
+	claude plugin validate .
+
+check: lint test validate
 
 clean:
 	rm -rf __pycache__

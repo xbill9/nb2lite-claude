@@ -173,6 +173,8 @@ Use the [Makefile](Makefile) to streamline common workflows:
 | `make run` | Starts the MCP server on stdio. |
 | `make test` | Runs the full suite of agent integration tests. |
 | `make lint` | Performs style, formatting, and static type checking (`ruff`, `mypy`). |
+| `make validate` | Runs `claude plugin validate` on the plugin manifest. |
+| `make check` | Runs lint, test and validate. |
 | `make clean` | Cleans up local Python cache files. |
 
 ---

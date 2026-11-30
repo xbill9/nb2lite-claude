@@ -23,11 +23,14 @@ import re
 import statistics
 
 from PIL import Image
-from scipy import stats
+from scipy import stats  # type: ignore[import-untyped]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EVID = os.path.join(HERE, "evidence")
-REQUIRED = {"text": ["NANO BANANA", "OPEN 9-5"], "map": ["NORTH BEACH", "LIGHTHOUSE", "FOREST"]}
+REQUIRED = {
+    "text": ["NANO BANANA", "OPEN 9-5"],
+    "map": ["NORTH BEACH", "LIGHTHOUSE", "FOREST"],
+}
 IGNORE = {"map": {"N", "E", "S", "W"}}
 MODELS = ("nb21", "lite")
 
@@ -41,7 +44,9 @@ def grade_text(test, elements):
     # spacing around hyphens ("9 - 5") is normalised.
     joined = re.sub(r"\s*-\s*", "-", " ".join(e.upper() for e in elements))
     counts = {p: len(re.findall(re.escape(p), joined)) for p in REQUIRED[test]}
-    have = collections.Counter(w for e in elements for w in words(e) if w not in IGNORE.get(test, set()))
+    have = collections.Counter(
+        w for e in elements for w in words(e) if w not in IGNORE.get(test, set())
+    )
     want = collections.Counter(w for p in REQUIRED[test] for w in words(p))
     extra = sum((have - want).values())
     return {
@@ -64,7 +69,9 @@ def blue_share(path):
 
 
 def grey(path):
-    return list(Image.open(os.path.join(EVID, path)).convert("L").resize((256, 256)).getdata())
+    return list(
+        Image.open(os.path.join(EVID, path)).convert("L").resize((256, 256)).getdata()
+    )
 
 
 def wilson(k, n, z=1.959963984540054):
@@ -87,8 +94,10 @@ def wilcoxon(a, b):
     return {"n_pairs": len(a), "statistic": float(r.statistic), "p": float(r.pvalue)}
 
 
-rows = [json.loads(line) for line in open(os.path.join(EVID, "runs.jsonl"))]
-transcripts = json.load(open(os.path.join(EVID, "transcripts.json")))
+with open(os.path.join(EVID, "runs.jsonl")) as f:
+    rows = [json.loads(line) for line in f]
+with open(os.path.join(EVID, "transcripts.json")) as f:
+    transcripts = json.load(f)
 by = {(r["model"], r["test"], r["rep"]): r for r in rows}
 
 for r in rows:
@@ -114,7 +123,9 @@ for m in MODELS:
         "errors": sum("error" in r for r in mine),
         "images": sum("file" in r for r in mine),
         "thought_tokens_total": sum(r.get("thought_tokens", 0) for r in ok),
-        "image_tokens_per_image": sorted({r.get("image_tokens") for r in ok if "file" in r}),
+        "image_tokens_per_image": sorted(
+            {r.get("image_tokens") for r in ok if "file" in r}
+        ),
     }
     for t in ("text", "map", "simple", "multi", "edit"):
         secs = [r["seconds"] for r in ok if r["test"] == t]
@@ -128,16 +139,33 @@ for m in MODELS:
         g = [r for r in ok if r["test"] == t and "exact" in r]
         for crit in ("required", "exact"):
             k = sum(r[crit] for r in g)
-            s[f"{t}_{crit}"] = {"k": k, "n": len(g), "pct": round(100 * k / len(g), 1), "wilson95": wilson(k, len(g))}
+            s[f"{t}_{crit}"] = {
+                "k": k,
+                "n": len(g),
+                "pct": round(100 * k / len(g), 1),
+                "wilson95": wilson(k, len(g)),
+            }
         s[f"{t}_extra_words_median"] = statistics.median(r["extra_words"] for r in g)
     both = [r for r in ok if r["test"] in REQUIRED and "exact" in r]
     k = sum(r["exact"] for r in both)
-    s["text_and_map_exact"] = {"k": k, "n": len(both), "pct": round(100 * k / len(both), 1), "wilson95": wilson(k, len(both))}
+    s["text_and_map_exact"] = {
+        "k": k,
+        "n": len(both),
+        "pct": round(100 * k / len(both), 1),
+        "wilson95": wilson(k, len(both)),
+    }
     e = [r for r in ok if r["test"] == "edit"]
     k = sum(r["turned_blue"] for r in e)
-    s["edit_turned_blue"] = {"k": k, "n": len(e), "pct": round(100 * k / len(e), 1), "wilson95": wilson(k, len(e))}
+    s["edit_turned_blue"] = {
+        "k": k,
+        "n": len(e),
+        "pct": round(100 * k / len(e), 1),
+        "wilson95": wilson(k, len(e)),
+    }
     s["edit_pixel_change_median"] = statistics.median(r["pixel_change"] for r in e)
-    s["simple_blue_share_max"] = max(r["blue_share"] for r in ok if r["test"] == "simple")
+    s["simple_blue_share_max"] = max(
+        r["blue_share"] for r in ok if r["test"] == "simple"
+    )
     s["edit_blue_share_min"] = min(r["blue_share"] for r in e)
     summary[m] = s
 
@@ -157,17 +185,24 @@ for t in REQUIRED:
     tests[f"{t}_required_mcnemar"] = mcnemar(paired(t, "required"))
     xw = paired(t, "extra_words")
     if any(a != b for a, b in xw):
-        tests[f"{t}_extra_words_wilcoxon"] = wilcoxon([a for a, _ in xw], [b for _, b in xw])
-tests["text_and_map_exact_mcnemar"] = mcnemar(paired("text", "exact") + paired("map", "exact"))
+        tests[f"{t}_extra_words_wilcoxon"] = wilcoxon(
+            [a for a, _ in xw], [b for _, b in xw]
+        )
+tests["text_and_map_exact_mcnemar"] = mcnemar(
+    paired("text", "exact") + paired("map", "exact")
+)
 for t in ("text", "map", "simple", "multi", "edit"):
     p = paired(t, "seconds")
     tests[f"{t}_seconds_wilcoxon"] = wilcoxon([a for a, _ in p], [b for _, b in p])
 allp = [x for t in ("text", "map", "simple", "multi") for x in paired(t, "seconds")]
-tests["all_generate_seconds_wilcoxon"] = wilcoxon([a for a, _ in allp], [b for _, b in allp])
+tests["all_generate_seconds_wilcoxon"] = wilcoxon(
+    [a for a, _ in allp], [b for _, b in allp]
+)
 ratios = sorted(a / b for a, b in allp)
 tests["all_generate_seconds_ratio_median"] = round(statistics.median(ratios), 2)
 pc = paired("edit", "pixel_change")
 tests["edit_pixel_change_wilcoxon"] = wilcoxon([a for a, _ in pc], [b for _, b in pc])
 
-json.dump({"summary": summary, "tests": tests, "calls": rows}, open(os.path.join(EVID, "results.json"), "w"), indent=1)
+with open(os.path.join(EVID, "results.json"), "w") as f:
+    json.dump({"summary": summary, "tests": tests, "calls": rows}, f, indent=1)
 print(json.dumps({"summary": summary, "tests": tests}, indent=1))

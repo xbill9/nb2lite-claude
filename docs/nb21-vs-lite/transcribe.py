@@ -12,6 +12,7 @@ import os
 import sys
 
 from google import genai
+from google.genai.interactions import Interaction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EVID = os.path.join(HERE, "evidence")
@@ -24,14 +25,16 @@ INSTRUCTION = (
     "misspelled or garbled). Return [] if there is no text. Output only the JSON."
 )
 
-client = genai.Client(api_key=open(os.path.expanduser("~/gemini.key")).read().strip())
+with open(os.path.expanduser("~/gemini.key")) as f:
+    client = genai.Client(api_key=f.read().strip())
 
 
 def transcribe(path: str) -> list[str]:
     import base64
 
     mime = "image/png" if path.endswith(".png") else "image/jpeg"
-    data = base64.b64encode(open(path, "rb").read()).decode()
+    with open(path, "rb") as f:
+        data = base64.b64encode(f.read()).decode()
     it = client.interactions.create(
         model=READER,
         input=[
@@ -40,6 +43,7 @@ def transcribe(path: str) -> list[str]:
         ],
         generation_config={"temperature": 0},
     )
+    assert isinstance(it, Interaction)  # non-streaming call
     text = (it.output_text or "").strip()
     if text.startswith("```"):
         text = text.strip("`").split("\n", 1)[1].rsplit("```", 1)[0]
@@ -51,7 +55,10 @@ if __name__ == "__main__":
         glob.glob(os.path.join(EVID, "img", "text_*"))
         + glob.glob(os.path.join(EVID, "img", "map_*"))
     )
-    out = json.load(open(OUT)) if os.path.exists(OUT) and not sys.argv[1:] else {}
+    out = {}
+    if os.path.exists(OUT) and not sys.argv[1:]:
+        with open(OUT) as f:
+            out = json.load(f)
     for p in paths:
         key = os.path.relpath(p, EVID) if p.startswith(EVID) else p
         if key in out:
@@ -60,4 +67,5 @@ if __name__ == "__main__":
         print(key, json.dumps(out[key]), flush=True)
     if not sys.argv[1:]:
         out["_reader"] = READER
-        json.dump(out, open(OUT, "w"), indent=1)
+        with open(OUT, "w") as f:
+            json.dump(out, f, indent=1)
