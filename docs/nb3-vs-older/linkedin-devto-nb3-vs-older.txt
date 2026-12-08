@@ -1,0 +1,15 @@
+Nano Banana 3: What Changed? What's New?
+
+Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1, and printed only the requested poster text in 8 of 10 runs against 0 of 10 for Nano Banana 2 and 2 Lite. Of the five models tested, only it accepted transparent PNGs, upscaling, layered SVG and 8K.
+
+What is in it:
+
+- 🟢 Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1 and Lite, half of Nano Banana 2 and a quarter of Pro.
+- 🟢 Only Nano Banana 3 accepted transparent backgrounds, upscaling, layered SVG and 8K; the other four returned HTTP 400 for each.
+- ⚠️ Nano Banana 3 printed exactly the requested poster text in 8 of 10 runs; Nano Banana 2 and Lite in 0 of 10. Over the 20 paired posters and maps, p = 0.0078, Holm-corrected 0.070.
+- 🟢 Nano Banana 3 was faster than Nano Banana 2 and Pro, and Lite faster still, all after Holm correction.
+
+dev.to (Google Developer Experts): https://dev.to/gde/nano-banana-3-what-changed-whats-new-1le8
+Medium: https://xbill999.medium.com/nano-banana-3-what-changed-whats-new-e5a4cada055f
+Substack: https://xbill9.substack.com/p/nano-banana-3-what-changed-whats
+GitHub: https://github.com/xbill9/nb2lite-claude

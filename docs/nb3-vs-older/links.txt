@@ -1,5 +1,6 @@
 devto-gde = https://dev.to/gde/nano-banana-3-what-changed-whats-new-1le8
-medium = PENDING
-substack = PENDING
-linkedin-article = PENDING
+medium = https://xbill999.medium.com/nano-banana-3-what-changed-whats-new-e5a4cada055f
+substack = https://xbill9.substack.com/p/nano-banana-3-what-changed-whats
+linkedin-article = https://www.linkedin.com/pulse/nano-banana-3-what-changed-whats-new-william-mclean-hmxfc/
 repo = https://github.com/xbill9/nb2lite-claude
+linkedin = https://www.linkedin.com/feed/update/urn:li:activity:7536136832988663808/
