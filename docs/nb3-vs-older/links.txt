@@ -1,0 +1,5 @@
+devto-gde = https://dev.to/gde/nano-banana-3-what-changed-whats-new-1le8
+medium = PENDING
+substack = PENDING
+linkedin-article = PENDING
+repo = https://github.com/xbill9/nb2lite-claude

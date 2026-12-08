@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Nano Banana 3: What Changed? What's New?</title>
+  <meta name="description" content="Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1, and printed only the requested poster text in 8 of 10 runs against 0 of 10 for Nano Banana 2 and 2 Lite. Of the five models tested, only it accepted transparent PNGs, upscaling, layered SVG and 8K." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>Nano Banana 3 bills $0.0336 per 1K image, the same as Nano Banana 2.1
+and 2 Lite, half the $0.0672 of Nano Banana 2 and a quarter of the
+$0.1344 of Nano Banana Pro. Of the four models run at
+<code>minimal</code> thinking, it is the only one that still thinks: a
+median 404 thinking tokens per call, which raised its mean call to
+$0.03679 against $0.0339 for 2.1.</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-cover.d1bfec2f.jpg" alt="Nano Banana 3: What Changed? What&#x27;s New?" /></figure>
+<p>On posters it printed exactly the requested text in 8 of 10 runs.
+Nano Banana 2 and 2 Lite managed 0 of 10 each, 2.1 6 of 10 and Pro 10 of
+10. It returned a new image in a median 7.59 seconds: faster than 2 and
+Pro, slower than Lite, and within run-to-run noise of 2.1 once twelve
+tests are corrected together.</p>
+<p>It is also the only model of the five that accepted a transparent
+background, an upscale, a layered SVG or an 8K image. The other four
+answered each request with an HTTP 400 that names the feature.</p>
+<p>This article provides a step by step comparison of Nano Banana 3 with
+four older Nano Banana models, through the nb3 MCP server: a Python
+Model Context Protocol server for Claude Code that generates and edits
+images with Gemini's stateful Interactions API at 1K and minimal
+thinking, and now cuts out and upscales them.</p>
+<p><a
+href="https://github.com/xbill9/nb2lite-claude">https://github.com/xbill9/nb2lite-claude</a></p>
+<hr />
+<h4 id="the-decision-flow">The Decision Flow</h4>
+<ol type="1">
+<li><strong>Need a transparent PNG, a layered SVG, an upscale or
+8K?</strong> Use <strong>Nano Banana 3</strong>. None of the four older
+models tested accepted any of them.</li>
+<li><strong>Lettering you specified, at the lowest price?</strong> Use
+<strong>Nano Banana 3</strong>: 8 of 10 posters exact at $0.0336.
+<strong>Pro</strong> went 10 of 10 at four times the price per
+image.</li>
+<li><strong>No lettering, and speed matters most?</strong> Use
+<strong>Nano Banana 2 Lite</strong>: a median 3.44 seconds at
+$0.0336.</li>
+<li><strong>Already on Nano Banana 2?</strong> Nano Banana 3 costs half
+as much per 1K image, printed 8 of 10 posters exact against 0 of 10, and
+answered faster.</li>
+</ol>
+<hr />
+<h4 id="the-findings">The Findings</h4>
+<p><strong>Three of the five bill the same per image.</strong> Every one
+of the 175 images came back as 1,120 image tokens. At $30 per million,
+Nano Banana 3, 2.1 and 2 Lite charge $0.0336 an image; Nano Banana 2
+bills image tokens at $60 per million ($0.0672) and Pro at $120
+($0.1344).</p>
+<p><strong>Nano Banana 3 thinks at minimal.</strong> 2.1, 2 and Lite
+reported zero thinking tokens at <code>minimal</code>. Nano Banana 3
+reported a median 404 per call, from 193 to 854, billed at the $7.50 per
+million text rate. Pro, run at <code>low</code>, its lowest level,
+reported a median 179. Mean cost per call:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-nb3-vs-older-table-1.png"
+alt="Table: Model, Per 1K image, Mean per call, Median seconds" /></p>
+<p><strong>Speed.</strong> Paired prompt by prompt, the median ratio of
+Nano Banana 3's time to the other model's was 0.81 against Nano Banana
+2, 0.62 against Pro and 2.1 against Lite. All three hold after a Holm
+correction across the twelve reported tests. Against 2.1 the ratio is
+0.89 (p = 0.0106, Holm-corrected 0.074), inside the noise.</p>
+<p><strong>Lettering.</strong> The poster prompt named two pieces of
+text, "NANO BANANA" and "OPEN 9-5". A poster is exact when it carries
+those once each and no other words:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-nb3-vs-older-table-2.png"
+alt="Table: Model, Poster exact, Map exact, Extra words, map, Phrases present" /></p>
+<p>Nano Banana 2 and 2 Lite added lines such as "FRESH LOCAL PRODUCE"
+and "LOCALLY GROWN"; one Lite poster spelled the title "BANANNA", and
+one Nano Banana 2 map split "LIGHT HOUSE". On the same 20 prompts, Nano
+Banana 3 was exact where Nano Banana 2 was not 8 times, and the reverse
+0 times (p = 0.0078); the same split holds against Lite. Holm puts both
+at p = 0.070. Against 2.1 the split is 3 to 2, and against Pro 0 to
+3.</p>
+<p><img
+src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/posters-maps.5e95a0e6.jpg"
+alt="Round 1 of the benchmark: the poster (top) and the treasure map (bottom) from Nano Banana 3, 2.1, 2, 2 Lite and Pro. Nano Banana 2 and 2 Lite add slogans to the poster; every model adds titles or labels to the map." /></p>
+<p><strong>Maps still collect extra words.</strong> Every model added
+words to at least 9 of its 10 maps, such as "TREASURE ISLAND", "X MARKS
+THE SPOT" or "1 MILE". Nano Banana 3 added a median 3 words, 2.1 and Pro
+4, Nano Banana 2 and Lite 14.</p>
+<p><strong>Edits held on all five.</strong> Each model turned a yellow
+banana blue in 5 of 5 stateful edits. How much Nano Banana 3's edit
+changed the rest of the picture differed from each other model's by no
+more than the noise (smallest p = 0.0625 before correction).</p>
+<p><strong>Four features, one model.</strong> <code>features.py</code>
+sent the same four requests to each model:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-nb3-vs-older-table-3.png"
+alt="Table: Request, Nano Banana 3, 2.1, 2, 2 Lite, Pro" /></p>
+<p><img
+src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/nb3-features.38aa9a67.jpg"
+alt="Nano Banana 3 output from the four feature requests: a banana cut out onto a transparent background, the preview of a layered SVG badge, a 1K banana and the same banana upscaled to 2K." /></p>
+<p><strong>What to do with it.</strong></p>
+<ul>
+<li>🟢 Nano Banana 3 for new work at 1K: 2.1's price per image, 8 of 10
+posters exact against 0 of 10 for 2 and Lite, and the only cut-outs and
+upscales of the five.</li>
+<li>🟢 Lite where nothing is lettered and the wait matters: 3.44
+seconds.</li>
+<li>⚠️ Pro for lettering that must be exact: 10 of 10 posters, at
+$0.1344 an image and 12.31 seconds.</li>
+<li>❌ Nano Banana 2 at 1K: twice 3's price, slower, and 0 of 10 posters
+exact.</li>
+</ul>
+<hr />
+<h4 id="what-was-measured">What Was Measured</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-nb3-vs-older-table-4.png"
+alt="Table: Value" /></p>
+<p>Median seconds by prompt:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-nb3-vs-older-table-5.png"
+alt="Table: Prompt, Nano Banana 3, 2.1, 2, Lite" /></p>
+<p>Pro's medians were 12.31, 12.67, 11.23, 12.39 and 12.59 seconds on
+the same five prompts.</p>
+<hr />
+<h4 id="at-this-point-you-should-have">At This Point You Should
+Have…</h4>
+<ul>
+<li>Claude Code, and <code>python3</code> with <code>google-genai</code>
+3.8 or later, <code>mcp</code> 2.x, Pillow and SciPy</li>
+<li>A Gemini API key on the paid tier: Nano Banana 3 has no free
+tier</li>
+<li>The repository cloned:
+<code>gh repo clone xbill9/nb2lite-claude</code></li>
+</ul>
+<hr />
+<h4 id="step-1--install-the-nb3-plugin">Step 1 — Install the nb3
+Plugin</h4>
+<p>The repository is a Claude Code plugin marketplace.
+<code>make install</code> validates it, installs the plugin and applies
+the key from <code>~/gemini.key</code>:</p>
+<pre><code>make install
+✔ Validation passed
+Installing plugin &quot;nb3@nb3&quot;...✔ Successfully installed plugin: nb3@nb3 (scope: user)
+gemini_api_key set from /home/xbill/gemini.key</code></pre>
+<p>After a restart the server is connected:</p>
+<pre><code>claude mcp list | grep nb3
+plugin:nb3:nb3: python3 /home/xbill/nb2lite-claude/server.py - ✔ Connected</code></pre>
+<hr />
+<h4 id="step-2--cut-out-a-sticker">Step 2 — Cut Out a Sticker</h4>
+<p>The four drawing tools take a <code>background</code> argument.
+<code>transparent</code> asks Nano Banana 3 for an RGBA PNG:</p>
+<pre><code>generate_image(prompt=&quot;A cartoon banana mascot sticker with a thick white outline, isolated on a transparent background&quot;, background=&quot;transparent&quot;, thinking_level=&quot;minimal&quot;)
+{&quot;saved_to&quot;:&quot;/home/xbill/nb2lite-claude/gen_1796753089_d4470616.png&quot;,&quot;mime_type&quot;:&quot;image/png&quot;,&quot;model&quot;:&quot;gemini-nano-banana-3&quot;,&quot;image_size&quot;:&quot;1K&quot;,&quot;thinking_level&quot;:&quot;minimal&quot;,&quot;background&quot;:&quot;transparent&quot;}</code></pre>
+<p>Pillow confirms the cut-out:</p>
+<pre><code>plugin-run/gen_1796753089_d4470616.png (1024, 1024) RGBA (0, 255) fully transparent 71.6%</code></pre>
+<hr />
+<h4 id="mag_right-tip-transparency-and-upscaling-need-v1beta">🔎 Tip:
+Transparency and Upscaling Need v1beta</h4>
+<p>The Gemini API's v1 endpoint refuses both fields with HTTP 400:
+<code>The field 'background' at 'response_format' is only available in v1beta.</code>
+The nb3 server builds its client with
+<code>http_options={"api_version": "v1beta"}</code>, so every tool, old
+and new, goes through v1beta.</p>
+<hr />
+<h4 id="step-3--upscale-it">Step 3 — Upscale It</h4>
+<p><code>upscale_image</code> takes an interaction ID or a file and a
+target of <code>2K</code>, <code>4K</code> or <code>8K</code>. It sends
+no text, no aspect ratio and no thinking level, because the upscale task
+refuses text and ignores thinking:</p>
+<pre><code>upscale_image(previous_interaction_id=&quot;v1_Chd1RVlZYTVMUE5PWGw1Tm9QMjVXSjhBNBIXdUVZWWE1TFBOT1hsNU5vUDI1V0o4QTQ&quot;, image_size=&quot;2K&quot;)
+plugin-run/upscale_1796753100_8ee09d06.png (2048, 2048) RGBA (0, 255) fully transparent 72.2%</code></pre>
+<p>The sticker came back at 2048x2048 with its transparency intact. A 2K
+image bills $0.0504, 4K $0.113 and 8K $0.3402; 8K needs a 2K-or-larger
+input, so a 1K image goes to 2K first.</p>
+<hr />
+<h4 id="step-4--run-the-benchmark">Step 4 — Run the Benchmark</h4>
+<p><code>bench.py</code> sends all five models the same prompts at 1K
+and 1:1, one call at a time, rotating which model goes first each
+round:</p>
+<pre><code>python3 bench.py
+{&quot;model&quot;: &quot;nb3&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 8.382, &quot;error&quot;: null}
+{&quot;model&quot;: &quot;nb21&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 8.576, &quot;error&quot;: null}
+{&quot;model&quot;: &quot;nb2&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 8.105, &quot;error&quot;: null}</code></pre>
+<p>Every call is saved with its token counts. The first Nano Banana 3
+poster:</p>
+<pre><code>{&quot;model&quot;: &quot;nb3&quot;, &quot;test&quot;: &quot;text&quot;, &quot;rep&quot;: 1, &quot;seconds&quot;: 8.358, &quot;image_tokens&quot;: 1120, &quot;thought_tokens&quot;: 423, &quot;total_output_tokens&quot;: 1120}</code></pre>
+<p>All 175 calls returned an image.</p>
+<hr />
+<h4 id="mag_right-tip-pro-has-no-minimal">🔎 Tip: Pro Has No
+Minimal</h4>
+<p>Nano Banana 3 and 2.1 accept <code>minimal</code>,
+<code>medium</code> and <code>high</code>; Nano Banana 2 and Lite accept
+<code>minimal</code> and <code>high</code>. Pro refuses
+<code>minimal</code> with <code>Allowed values are: low, high.</code>,
+so the benchmark runs each model at its lowest accepted level.</p>
+<hr />
+<h4 id="step-5--read-and-grade-the-text">Step 5 — Read and Grade the
+Text</h4>
+<p><code>transcribe.py</code> hands each poster and map to
+<code>gemini-3.5-flash</code>, which lists every piece of visible text.
+Every match and count happens in code:</p>
+<pre><code>python3 transcribe.py
+img/text_nb3_r01.jpg [&quot;NANO&quot;, &quot;BANANA&quot;, &quot;OPEN 9-5&quot;]
+img/text_nb2_r01.jpg [&quot;NANO BANANA&quot;, &quot;NANO BANANA&quot;, &quot;STAND&quot;, &quot;FRESH LOCAL PRODUCE&quot;, &quot;ORGANIC * ROADSIDE STAND&quot;, &quot;OPEN 9-5&quot;]</code></pre>
+<p><code>grade.py</code> marks a poster or map <strong>exact</strong>
+when every requested phrase appears once and no other word does, and
+pairs Nano Banana 3 with each older model run by run:</p>
+<pre><code>python3 grade.py
+{&quot;b_nb3_only&quot;: 8, &quot;c_other_only&quot;: 0, &quot;n_pairs&quot;: 20, &quot;p_exact&quot;: 0.0078125}</code></pre>
+<p><code>audit_stats.py</code> prices every call from its token counts
+and applies Holm across the twelve paired tests:</p>
+<pre><code>python3 audit_stats.py
+  &quot;nb3_vs_nb21.all_generate_seconds_wilcoxon&quot;: {
+   &quot;p&quot;: 0.010598260909318924,
+   &quot;p_holm&quot;: 0.074188,
+   &quot;holds_at_0_05&quot;: false
+  },</code></pre>
+<hr />
+<h4 id="mag_right-tip-ten-posters-find-only-large-gaps">🔎 Tip: Ten
+Posters Find Only Large Gaps</h4>
+<p>Before correction, ten paired runs tell 8 of 10 from 0 of 10 apart (p
+= 0.0078); after Holm across the twelve tests that gap sits at p =
+0.070. At a rate near 60 percent, two models measured ten times each can
+differ by 61.38 points before the gap is bigger than the run-to-run
+noise, so 8 of 10 cannot be told from 6 of 10 or 10 of 10. Nano Banana
+3, 2.1 and Pro sit together on lettering here.</p>
+<hr />
+<h4 id="compare-and-contrast">Compare and Contrast</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/medium/img/devto-nb3-vs-older-table-6.png"
+alt="Table: Nano Banana 3, Nano Banana 2.1, Nano Banana 2 Lite, Nano Banana Pro" /></p>
+<p>Nano Banana 2 (<code>gemini-3.1-flash-image</code>) bills $0.0672 per
+1K image, took a median 8.9 seconds and printed 0 of 10 posters
+exact.</p>
+<hr />
+<h4 id="so-which-one">So, Which One?</h4>
+<p>Default to Nano Banana 3. It costs what 2.1 costs per image, its
+poster lettering could not be told apart from 2.1's or Pro's in ten
+runs, and it was the only one of the five that made transparent PNGs,
+layered SVGs, upscales and 8K. Pick Lite for unlettered drafts where
+three seconds matter, and Pro when poster text must be exact and four
+times the price is acceptable. At 1K, Nano Banana 2 cost twice as much
+as Nano Banana 3 and ran slower.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to place Nano Banana 3 among four older
+Nano Banana models, for an MCP image server running at 1K and the lowest
+thinking level. The key to the solution was sending all five models the
+same prompts and feature requests and grading the results in code. The
+results were:</p>
+<ul>
+<li>🟢 Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1 and
+Lite, half of Nano Banana 2 and a quarter of Pro.</li>
+<li>🟢 Only Nano Banana 3 accepted transparent backgrounds, upscaling,
+layered SVG and 8K; the other four returned HTTP 400 for each.</li>
+<li>⚠️ Nano Banana 3 printed exactly the requested poster text in 8 of
+10 runs; Nano Banana 2 and Lite in 0 of 10. Over the 20 paired posters
+and maps, p = 0.0078, Holm-corrected 0.070.</li>
+<li>🟢 Nano Banana 3 was faster than Nano Banana 2 and Pro, and Lite
+faster still, all after Holm correction.</li>
+<li>⚠️ Nano Banana 3 thinks at <code>minimal</code>: a median 404
+thinking tokens, a mean call of $0.03679 against 2.1's $0.0339.</li>
+<li>❌ Maps from every model carried extra words: at best 1 of 10
+exact.</li>
+</ul>
+<p>Scope: one session on 2026-12-08 from one Linux machine, the Gemini
+API's standard tier through the Interactions API on v1beta, google-genai
+3.8.0, 1K at 1:1, one call at a time. Nano Banana 3, 2.1, 2 and Lite ran
+at <code>minimal</code> thinking and Pro at <code>low</code>. Each model
+ran 35 calls; the first round's poster, map and banana and its five
+edits ran minutes after the rest. Times include the network and move
+with Google's load. Text was read by <code>gemini-3.5-flash</code> and
+graded in code; the reader can correct a misspelling, so spelling is
+only partly checked. Twelve paired tests were corrected together with
+Holm. Costs bill image, text and thinking tokens at Google's listed
+standard prices. Each feature request ran once per model. The original
+Nano Banana, <code>gemini-2.5-flash-image</code>, was not run.</p>
+<p>The strategy for choosing a Gemini image model for an MCP server was
+validated with an incremental step by step approach.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li><a href="https://github.com/xbill9/nb2lite-claude">nb2lite-claude on
+GitHub: the nb3 plugin and MCP server</a></li>
+<li><a
+href="https://github.com/xbill9/nb2lite-claude/tree/main/docs/nb3-vs-older/evidence">This
+article's evidence: scripts, images and results</a></li>
+<li><a
+href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Nano
+Banana 3 announcement</a></li>
+<li><a
+href="https://aistudio.google.com/docs/models/gemini-nano-banana-3">Nano
+Banana 3 model page</a></li>
+<li><a href="https://aistudio.google.com/docs/image-generation">Nano
+Banana image generation guide</a></li>
+<li><a href="https://github.com/modelcontextprotocol/python-sdk">Model
+Context Protocol Python SDK</a></li>
+</ul>
+<p>Hope you enjoyed it!</p>
+</body>
+</html>
