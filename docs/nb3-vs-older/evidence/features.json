@@ -1,0 +1,216 @@
+{
+ "run": "2026-12-08T12:51:34-0500",
+ "rows": [
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "feature": "transparent_1k",
+   "accepted": true,
+   "seconds": 7.64,
+   "outputs": [
+    {
+     "mime_type": "image/png",
+     "bytes": 2241838,
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGBA",
+     "alpha_extrema": [
+      0,
+      255
+     ],
+     "file": "img/features/transparent_1k_nb3_0.png"
+    }
+   ],
+   "input_tokens": 13,
+   "thought_tokens": 198,
+   "total_output_tokens": 1120
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "feature": "upscale_2k",
+   "accepted": true,
+   "seconds": 8.27,
+   "outputs": [
+    {
+     "mime_type": "image/jpeg",
+     "bytes": 1000111,
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "file": "img/features/upscale_2k_nb3_0.jpg"
+    }
+   ],
+   "input_tokens": 1,
+   "thought_tokens": 0,
+   "total_output_tokens": 1680
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "feature": "svg_layering_1k",
+   "accepted": true,
+   "seconds": 16.56,
+   "outputs": [
+    {
+     "mime_type": "image/svg+xml",
+     "bytes": 1965,
+     "text_elements": 4,
+     "groups": 4,
+     "file": "img/features/svg_layering_1k_nb3_0.svg"
+    },
+    {
+     "mime_type": "image/png",
+     "bytes": 687022,
+     "size": [
+      1000,
+      1000
+     ],
+     "mode": "RGB",
+     "file": "img/features/svg_layering_1k_nb3_1.png"
+    }
+   ],
+   "input_tokens": 21,
+   "thought_tokens": 1429,
+   "total_output_tokens": 1070
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "feature": "generate_8k",
+   "accepted": true,
+   "seconds": 27.11,
+   "outputs": [
+    {
+     "mime_type": "image/jpeg",
+     "bytes": 20798866,
+     "size": [
+      8192,
+      8192
+     ],
+     "mode": "RGB",
+     "file": "img/features/generate_8k_nb3_0_thumb.jpg"
+    }
+   ],
+   "input_tokens": 16,
+   "thought_tokens": 200,
+   "total_output_tokens": 11340
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "feature": "transparent_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Transparent image generation is not supported by this model.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "feature": "upscale_2k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task UPSCALE is not supported for model models/gemini-nano-banana-2.1.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "feature": "svg_layering_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task SVG_LAYERING is not supported for model models/gemini-nano-banana-2.1.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "feature": "generate_8k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': \"Unsupported image_size '8K'. Supported values are: 1K, 2K, 4K, 512, 512P, 512PX.\", 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "feature": "transparent_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Transparent image generation is not supported by this model.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "feature": "upscale_2k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task UPSCALE is not supported for model models/gemini-3.1-flash-image.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "feature": "svg_layering_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task SVG_LAYERING is not supported for model models/gemini-3.1-flash-image.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "feature": "generate_8k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': \"Unsupported image_size '8K'. Supported values are: 1K, 2K, 4K, 512, 512P, 512PX.\", 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "feature": "transparent_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Transparent image generation is not supported by this model.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "feature": "upscale_2k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task UPSCALE is not supported for model models/gemini-3.1-flash-lite-image.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "feature": "svg_layering_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task SVG_LAYERING is not supported for model models/gemini-3.1-flash-lite-image.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "feature": "generate_8k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': \"Unsupported image_size '8K'. Supported values are: 1K, 2K, 4K, 512, 512P, 512PX.\", 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "feature": "transparent_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Transparent image generation is not supported by this model.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "feature": "upscale_2k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task UPSCALE is not supported for model models/gemini-3-pro-image.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "feature": "svg_layering_1k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': 'image_config.task SVG_LAYERING is not supported for model models/gemini-3-pro-image.', 'code': 'invalid_request'}}"
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "feature": "generate_8k",
+   "accepted": false,
+   "error": "BadRequestError: Error code: 400 - {'error': {'message': \"Unsupported image_size '8K'. Supported values are: 1K, 2K, 4K, 512, 512P, 512PX.\", 'code': 'invalid_request'}}"
+  }
+ ]
+}

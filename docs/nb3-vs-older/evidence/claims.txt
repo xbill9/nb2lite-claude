@@ -1,0 +1,18 @@
+nb3 requested phrases present: 20 of 20
+nb3 edit turned blue: 5 of 5
+nb21 requested phrases present: 20 of 20
+nb21 edit turned blue: 5 of 5
+nb2 requested phrases present: 19 of 20
+nb2 edit turned blue: 5 of 5
+lite requested phrases present: 19 of 20
+lite edit turned blue: 5 of 5
+pro requested phrases present: 20 of 20
+pro edit turned blue: 5 of 5
+nb3_vs_nb21 pooled exact: 3 vs 2, p = 1.0000, Holm p = 1.000
+nb3_vs_nb21 latency: ratio 0.89, p = 0.0106, Holm p = 0.074
+nb3_vs_nb2 pooled exact: 8 vs 0, p = 0.0078, Holm p = 0.070
+nb3_vs_nb2 latency: ratio 0.81, p = 0.0013, Holm p = 0.013
+nb3_vs_lite pooled exact: 8 vs 0, p = 0.0078, Holm p = 0.070
+nb3_vs_lite latency: ratio 2.1, p = 0.0000, Holm p = 0.000
+nb3_vs_pro pooled exact: 0 vs 3, p = 0.2500, Holm p = 0.625
+nb3_vs_pro latency: ratio 0.62, p = 0.0000, Holm p = 0.000

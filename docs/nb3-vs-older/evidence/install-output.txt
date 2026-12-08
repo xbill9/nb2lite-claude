@@ -1,0 +1,9 @@
+$ make install   (2026-12-08, /home/xbill/nb2lite-claude, tail of output)
+✔ Validation passed
+Updating marketplace: nb3...
+Adding marketplace…✔ Successfully added marketplace: nb3 (declared in user settings)
+✘ Failed to uninstall plugin "nb3@nb3": Plugin "nb3@nb3" not found in installed plugins
+Installing plugin "nb3@nb3"...✔ Successfully installed plugin: nb3@nb3 (scope: user)
+1 userConfig option not yet set — run /plugin configure nb3@nb3 in Claude Code, or pass --config KEY=VALUE.
+Configuration saved. Restart Claude Code to apply it.
+gemini_api_key set from /home/xbill/gemini.key

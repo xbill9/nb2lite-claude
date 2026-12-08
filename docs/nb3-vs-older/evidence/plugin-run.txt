@@ -1,0 +1,14 @@
+Claude Code session 2026-12-08, nb3 plugin v0.3.0 tools, structured results verbatim:
+
+generate_image(prompt="A cartoon banana mascot sticker with a thick white outline, isolated on a transparent background", background="transparent", thinking_level="minimal")
+{"interaction_id":"v1_Chd1RVlZYTVMUE5PWGw1Tm9QMjVXSjhBNBIXdUVZWWE1TFBOT1hsNU5vUDI1V0o4QTQ","saved_to":"/home/xbill/nb2lite-claude/gen_1796753089_d4470616.png","mime_type":"image/png","model":"gemini-nano-banana-3","image_size":"1K","thinking_level":"minimal","background":"transparent"}
+
+upscale_image(previous_interaction_id="v1_Chd1RVlZYTVMUE5PWGw1Tm9QMjVXSjhBNBIXdUVZWWE1TFBOT1hsNU5vUDI1V0o4QTQ", image_size="2K")
+{"interaction_id":"v1_Chd1RVlZYTVMUE5PWGw1Tm9QMjVXSjhBNBIXeUVZWWE5WGlGTTJGeXRNUG52V2hvQTA","saved_to":"/home/xbill/nb2lite-claude/upscale_1796753100_8ee09d06.png","mime_type":"image/png","model":"gemini-nano-banana-3","image_size":"2K","thinking_level":"n/a","background":"auto"}
+
+Pillow check of the two files (copies in plugin-run/):
+plugin-run/gen_1796753089_d4470616.png (1024, 1024) RGBA (0, 255) fully transparent 71.6%
+plugin-run/upscale_1796753100_8ee09d06.png (2048, 2048) RGBA (0, 255) fully transparent 72.2%
+
+$ claude mcp list | grep nb3
+plugin:nb3:nb3: python3 /home/xbill/nb2lite-claude/server.py - ✔ Connected

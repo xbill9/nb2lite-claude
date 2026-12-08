@@ -1,0 +1,4074 @@
+{
+ "summary": {
+  "nb3": {
+   "calls": 35,
+   "errors": 0,
+   "images": 35,
+   "thought_tokens_total": 13495,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "text_seconds_median": 7.77,
+   "text_seconds_min": 7.1,
+   "text_seconds_max": 12.62,
+   "map_seconds_median": 7.6,
+   "map_seconds_min": 6.68,
+   "map_seconds_max": 8.43,
+   "simple_seconds_median": 6.13,
+   "simple_seconds_min": 5.63,
+   "simple_seconds_max": 6.7,
+   "multi_seconds_median": 7.79,
+   "multi_seconds_min": 7.09,
+   "multi_seconds_max": 12.49,
+   "edit_seconds_median": 7.75,
+   "edit_seconds_min": 7.59,
+   "edit_seconds_max": 8.12,
+   "all_generate_seconds_min": 5.63,
+   "all_generate_seconds_max": 12.62,
+   "all_generate_seconds_median": 7.59,
+   "text_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "text_exact": {
+    "k": 8,
+    "n": 10,
+    "pct": 80.0,
+    "wilson95": [
+     49.0,
+     94.3
+    ]
+   },
+   "text_extra_words_median": 0.0,
+   "map_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "map_exact": {
+    "k": 0,
+    "n": 10,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     27.8
+    ]
+   },
+   "map_extra_words_median": 3.0,
+   "text_and_map_exact": {
+    "k": 8,
+    "n": 20,
+    "pct": 40.0,
+    "wilson95": [
+     21.9,
+     61.3
+    ]
+   },
+   "edit_turned_blue": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "wilson95": [
+     56.6,
+     100.0
+    ]
+   },
+   "edit_pixel_change_median": 7.34,
+   "simple_blue_share_max": 0.0,
+   "edit_blue_share_min": 0.9838
+  },
+  "nb21": {
+   "calls": 35,
+   "errors": 0,
+   "images": 35,
+   "thought_tokens_total": 0,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "text_seconds_median": 8.26,
+   "text_seconds_min": 7.54,
+   "text_seconds_max": 9.37,
+   "map_seconds_median": 8.69,
+   "map_seconds_min": 7.38,
+   "map_seconds_max": 9.66,
+   "simple_seconds_median": 6.88,
+   "simple_seconds_min": 6.63,
+   "simple_seconds_max": 8.87,
+   "multi_seconds_median": 8.24,
+   "multi_seconds_min": 7.55,
+   "multi_seconds_max": 12.91,
+   "edit_seconds_median": 8.6,
+   "edit_seconds_min": 7.97,
+   "edit_seconds_max": 9.43,
+   "all_generate_seconds_min": 6.63,
+   "all_generate_seconds_max": 12.91,
+   "all_generate_seconds_median": 8.32,
+   "text_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "text_exact": {
+    "k": 6,
+    "n": 10,
+    "pct": 60.0,
+    "wilson95": [
+     31.3,
+     83.2
+    ]
+   },
+   "text_extra_words_median": 0.0,
+   "map_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "map_exact": {
+    "k": 1,
+    "n": 10,
+    "pct": 10.0,
+    "wilson95": [
+     1.8,
+     40.4
+    ]
+   },
+   "map_extra_words_median": 4.0,
+   "text_and_map_exact": {
+    "k": 7,
+    "n": 20,
+    "pct": 35.0,
+    "wilson95": [
+     18.1,
+     56.7
+    ]
+   },
+   "edit_turned_blue": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "wilson95": [
+     56.6,
+     100.0
+    ]
+   },
+   "edit_pixel_change_median": 4.58,
+   "simple_blue_share_max": 0.0,
+   "edit_blue_share_min": 0.9804
+  },
+  "nb2": {
+   "calls": 35,
+   "errors": 0,
+   "images": 35,
+   "thought_tokens_total": 0,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "text_seconds_median": 8.63,
+   "text_seconds_min": 7.96,
+   "text_seconds_max": 10.0,
+   "map_seconds_median": 8.92,
+   "map_seconds_min": 7.94,
+   "map_seconds_max": 12.04,
+   "simple_seconds_median": 9.96,
+   "simple_seconds_min": 7.45,
+   "simple_seconds_max": 10.96,
+   "multi_seconds_median": 8.94,
+   "multi_seconds_min": 8.38,
+   "multi_seconds_max": 9.96,
+   "edit_seconds_median": 8.38,
+   "edit_seconds_min": 8.16,
+   "edit_seconds_max": 11.57,
+   "all_generate_seconds_min": 7.45,
+   "all_generate_seconds_max": 12.04,
+   "all_generate_seconds_median": 8.9,
+   "text_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "text_exact": {
+    "k": 0,
+    "n": 10,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     27.8
+    ]
+   },
+   "text_extra_words_median": 5.5,
+   "map_required": {
+    "k": 9,
+    "n": 10,
+    "pct": 90.0,
+    "wilson95": [
+     59.6,
+     98.2
+    ]
+   },
+   "map_exact": {
+    "k": 0,
+    "n": 10,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     27.8
+    ]
+   },
+   "map_extra_words_median": 14.0,
+   "text_and_map_exact": {
+    "k": 0,
+    "n": 20,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     16.1
+    ]
+   },
+   "edit_turned_blue": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "wilson95": [
+     56.6,
+     100.0
+    ]
+   },
+   "edit_pixel_change_median": 5.56,
+   "simple_blue_share_max": 0.0,
+   "edit_blue_share_min": 0.9681
+  },
+  "lite": {
+   "calls": 35,
+   "errors": 0,
+   "images": 35,
+   "thought_tokens_total": 0,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "text_seconds_median": 3.39,
+   "text_seconds_min": 3.01,
+   "text_seconds_max": 3.75,
+   "map_seconds_median": 3.79,
+   "map_seconds_min": 3.25,
+   "map_seconds_max": 4.08,
+   "simple_seconds_median": 3.19,
+   "simple_seconds_min": 2.93,
+   "simple_seconds_max": 3.67,
+   "multi_seconds_median": 3.4,
+   "multi_seconds_min": 3.32,
+   "multi_seconds_max": 3.74,
+   "edit_seconds_median": 4.25,
+   "edit_seconds_min": 3.64,
+   "edit_seconds_max": 6.02,
+   "all_generate_seconds_min": 2.93,
+   "all_generate_seconds_max": 4.08,
+   "all_generate_seconds_median": 3.44,
+   "text_required": {
+    "k": 9,
+    "n": 10,
+    "pct": 90.0,
+    "wilson95": [
+     59.6,
+     98.2
+    ]
+   },
+   "text_exact": {
+    "k": 0,
+    "n": 10,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     27.8
+    ]
+   },
+   "text_extra_words_median": 6.5,
+   "map_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "map_exact": {
+    "k": 0,
+    "n": 10,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     27.8
+    ]
+   },
+   "map_extra_words_median": 14.0,
+   "text_and_map_exact": {
+    "k": 0,
+    "n": 20,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     16.1
+    ]
+   },
+   "edit_turned_blue": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "wilson95": [
+     56.6,
+     100.0
+    ]
+   },
+   "edit_pixel_change_median": 6.89,
+   "simple_blue_share_max": 0.0,
+   "edit_blue_share_min": 0.9815
+  },
+  "pro": {
+   "calls": 35,
+   "errors": 0,
+   "images": 35,
+   "thought_tokens_total": 5977,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "text_seconds_median": 12.31,
+   "text_seconds_min": 11.27,
+   "text_seconds_max": 13.54,
+   "map_seconds_median": 12.67,
+   "map_seconds_min": 10.62,
+   "map_seconds_max": 14.17,
+   "simple_seconds_median": 11.23,
+   "simple_seconds_min": 11.04,
+   "simple_seconds_max": 12.7,
+   "multi_seconds_median": 12.39,
+   "multi_seconds_min": 11.78,
+   "multi_seconds_max": 14.69,
+   "edit_seconds_median": 12.59,
+   "edit_seconds_min": 11.89,
+   "edit_seconds_max": 17.59,
+   "all_generate_seconds_min": 10.62,
+   "all_generate_seconds_max": 14.69,
+   "all_generate_seconds_median": 12.31,
+   "text_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "text_exact": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "text_extra_words_median": 0.0,
+   "map_required": {
+    "k": 10,
+    "n": 10,
+    "pct": 100.0,
+    "wilson95": [
+     72.2,
+     100.0
+    ]
+   },
+   "map_exact": {
+    "k": 1,
+    "n": 10,
+    "pct": 10.0,
+    "wilson95": [
+     1.8,
+     40.4
+    ]
+   },
+   "map_extra_words_median": 4.0,
+   "text_and_map_exact": {
+    "k": 11,
+    "n": 20,
+    "pct": 55.0,
+    "wilson95": [
+     34.2,
+     74.2
+    ]
+   },
+   "edit_turned_blue": {
+    "k": 5,
+    "n": 5,
+    "pct": 100.0,
+    "wilson95": [
+     56.6,
+     100.0
+    ]
+   },
+   "edit_pixel_change_median": 5.16,
+   "simple_blue_share_max": 0.0,
+   "edit_blue_share_min": 0.9974
+  }
+ },
+ "tests": {
+  "nb3_vs_nb21": {
+   "text_exact_mcnemar": {
+    "b_nb3_only": 3,
+    "c_other_only": 1,
+    "n_pairs": 10,
+    "p_exact": 0.625
+   },
+   "text_required_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "text_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 3.5,
+    "p": 0.375
+   },
+   "map_exact_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 1,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_required_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 20.5,
+    "p": 0.84765625
+   },
+   "text_and_map_exact_mcnemar": {
+    "b_nb3_only": 3,
+    "c_other_only": 2,
+    "n_pairs": 20,
+    "p_exact": 1.0
+   },
+   "text_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 10.0,
+    "p": 0.083984375
+   },
+   "map_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 4.0,
+    "p": 0.013671875
+   },
+   "simple_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 1.0,
+    "p": 0.125
+   },
+   "multi_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 7.0,
+    "p": 1.0
+   },
+   "edit_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "all_generate_seconds_wilcoxon": {
+    "n_pairs": 30,
+    "statistic": 110.0,
+    "p": 0.010598260909318924
+   },
+   "all_generate_seconds_ratio_median": 0.89,
+   "edit_pixel_change_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "edit_turned_blue_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 5,
+    "p_exact": 1.0
+   }
+  },
+  "nb3_vs_nb2": {
+   "text_exact_mcnemar": {
+    "b_nb3_only": 8,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 0.0078125
+   },
+   "text_required_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "text_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.00390625
+   },
+   "map_exact_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_required_mcnemar": {
+    "b_nb3_only": 1,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.0078125
+   },
+   "text_and_map_exact_mcnemar": {
+    "b_nb3_only": 8,
+    "c_other_only": 0,
+    "n_pairs": 20,
+    "p_exact": 0.0078125
+   },
+   "text_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 12.0,
+    "p": 0.130859375
+   },
+   "map_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.001953125
+   },
+   "simple_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "multi_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 6.0,
+    "p": 0.8125
+   },
+   "edit_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "all_generate_seconds_wilcoxon": {
+    "n_pairs": 30,
+    "statistic": 82.0,
+    "p": 0.001340603455901146
+   },
+   "all_generate_seconds_ratio_median": 0.81,
+   "edit_pixel_change_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 1.0,
+    "p": 0.125
+   },
+   "edit_turned_blue_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 5,
+    "p_exact": 1.0
+   }
+  },
+  "nb3_vs_lite": {
+   "text_exact_mcnemar": {
+    "b_nb3_only": 8,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 0.0078125
+   },
+   "text_required_mcnemar": {
+    "b_nb3_only": 1,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "text_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.001953125
+   },
+   "map_exact_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_required_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 3.0,
+    "p": 0.009765625
+   },
+   "text_and_map_exact_mcnemar": {
+    "b_nb3_only": 8,
+    "c_other_only": 0,
+    "n_pairs": 20,
+    "p_exact": 0.0078125
+   },
+   "text_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.001953125
+   },
+   "map_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.001953125
+   },
+   "simple_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "multi_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "edit_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "all_generate_seconds_wilcoxon": {
+    "n_pairs": 30,
+    "statistic": 0.0,
+    "p": 1.862645149230957e-09
+   },
+   "all_generate_seconds_ratio_median": 2.1,
+   "edit_pixel_change_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 1.0,
+    "p": 0.125
+   },
+   "edit_turned_blue_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 5,
+    "p_exact": 1.0
+   }
+  },
+  "nb3_vs_pro": {
+   "text_exact_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 2,
+    "n_pairs": 10,
+    "p_exact": 0.5
+   },
+   "text_required_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "text_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.5
+   },
+   "map_exact_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 1,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_required_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 10,
+    "p_exact": 1.0
+   },
+   "map_extra_words_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 19.5,
+    "p": 0.75
+   },
+   "text_and_map_exact_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 3,
+    "n_pairs": 20,
+    "p_exact": 0.25
+   },
+   "text_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 1.0,
+    "p": 0.00390625
+   },
+   "map_seconds_wilcoxon": {
+    "n_pairs": 10,
+    "statistic": 0.0,
+    "p": 0.001953125
+   },
+   "simple_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "multi_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 3.0,
+    "p": 0.3125
+   },
+   "edit_seconds_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 0.0,
+    "p": 0.0625
+   },
+   "all_generate_seconds_wilcoxon": {
+    "n_pairs": 30,
+    "statistic": 6.0,
+    "p": 2.60770320892334e-08
+   },
+   "all_generate_seconds_ratio_median": 0.62,
+   "edit_pixel_change_wilcoxon": {
+    "n_pairs": 5,
+    "statistic": 1.0,
+    "p": 0.125
+   },
+   "edit_turned_blue_mcnemar": {
+    "b_nb3_only": 0,
+    "c_other_only": 0,
+    "n_pairs": 5,
+    "p_exact": 1.0
+   }
+  }
+ },
+ "calls": [
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "multi",
+   "rep": 1,
+   "seconds": 7.795,
+   "id": "v1_ChdhRDBZYTRXV01zZXZ5dE1QeDdtVzBRbxIXYUQwWWE0V1dNc2V2eXRNUHg3bVcwUW8",
+   "file": "img/multi_nb3_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 360,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "multi",
+   "rep": 1,
+   "seconds": 7.994,
+   "id": "v1_ChdjRDBZYV8yZUpJT1M1Tm9QeEttLWdRYxIXY0QwWWFfMmVKSU9TNU5vUHhLbS1nUWM",
+   "file": "img/multi_nb21_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1318
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "multi",
+   "rep": 1,
+   "seconds": 8.376,
+   "id": "v1_ChdlRDBZYTd2U0pvVzN4ZElQdEpmaDBBURIXZUQwWWE3dlNKb1czeGRJUHRKZmgwQVE",
+   "file": "img/multi_nb2_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1515
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "multi",
+   "rep": 1,
+   "seconds": 3.405,
+   "id": "v1_ChdnRDBZYS1lYk82emh5dE1QNHBDbDRRaxIXZ0QwWWEtZWJPNnpoeXRNUDRwQ2w0UWs",
+   "file": "img/multi_lite_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1474
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "multi",
+   "rep": 1,
+   "seconds": 12.752,
+   "id": "v1_ChdoRDBZYTlYZ0Y5N081Tm9Qd3VtTDRBURIXaEQwWWE5WGdGOTdPNU5vUHd1bUw0QVE",
+   "file": "img/multi_pro_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 192,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1223
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 2,
+   "seconds": 7.545,
+   "id": "v1_ChdrVDBZYTczT0NzTGh5dE1QeTc2UzBBcxIXa1QwWWE3M09Dc0xoeXRNUHk3NlMwQXM",
+   "file": "img/text_nb21_r02.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1387,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 2,
+   "seconds": 9.408,
+   "id": "v1_ChdtRDBZYTc2UUxmWENpTE1QazliVnFBTRIXbUQwWWE3NlFMZlhDaUxNUGs5YlZxQU0",
+   "file": "img/text_nb2_r02.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1508,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 2,
+   "seconds": 3.579,
+   "id": "v1_ChRvajBZYTVpOEJJcmp5dE1Qb1BVSxIUb2owWWE1aThCSXJqeXRNUG9QVUs",
+   "file": "img/text_lite_r02.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1526,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 8
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 2,
+   "seconds": 11.272,
+   "id": "v1_ChdwVDBZYTZtVEtvaVppTE1QbnNmdzZRNBIXcFQwWWE2bVRLb2laaUxNUG5zZnc2UTQ",
+   "file": "img/text_pro_r02.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 86,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1248,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 2,
+   "seconds": 7.457,
+   "id": "v1_ChdzRDBZYTVEa05zNzcwX2dQZ2MtTDRBTRIXc0QwWWE1RGtOczc3MF9nUGdjLUw0QU0",
+   "file": "img/text_nb3_r02.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 402,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 2,
+   "seconds": 8.677,
+   "id": "v1_Chd1RDBZYTdHRkdvLUZ5dE1QLVpQODhBTRIXdUQwWWE3R0ZHby1GeXRNUC1aUDg4QU0",
+   "file": "img/map_nb21_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1465,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 9
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 2,
+   "seconds": 9.265,
+   "id": "v1_Chd3VDBZYTZMX0NNdmgwX2dQanBhZDBRTRIXd1QwWWE2TF9DTXZoMF9nUGpwYWQwUU0",
+   "file": "img/map_nb2_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1553,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 2
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 48
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 2,
+   "seconds": 3.992,
+   "id": "v1_ChZ5ajBZYV9hQkY4dkt4ZElQaXN6ZGFREhZ5ajBZYV9hQkY4dkt4ZElQaXN6ZGFR",
+   "file": "img/map_lite_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1534,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 3
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 2,
+   "seconds": 13.332,
+   "id": "v1_Chd6ajBZYTltOEVfdVlpTE1QdC02NTRRbxIXemowWWE5bThFX3VZaUxNUHQtNjU0UW8",
+   "file": "img/map_pro_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 234,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1273,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 9
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 2,
+   "seconds": 7.077,
+   "id": "v1_ChcyejBZYS1Lc0o3S191TVlQdHVydC1RMBIXMnowWWEtS3NKN0tfdU1ZUHR1cnQtUTA",
+   "file": "img/map_nb3_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 403,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "simple",
+   "rep": 2,
+   "seconds": 8.872,
+   "id": "v1_Chc0ajBZYTRUc0w0eWd4ZElQdXJ6cnVBMBIXNGowWWE0VHNMNHlneGRJUHVyenJ1QTA",
+   "file": "img/simple_nb21_r02.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1318,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "simple",
+   "rep": 2,
+   "seconds": 10.426,
+   "id": "v1_Chc2ejBZYTd6TEp2ZmR5dE1QbHNTenNBbxIXNnowWWE3ekxKdmZkeXRNUGxzU3pzQW8",
+   "file": "img/simple_nb2_r02.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1513,
+   "blue_share": 0.0
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "simple",
+   "rep": 2,
+   "seconds": 2.929,
+   "id": "v1_Chc5ajBZYTQzZEFmZWp1TVlQbW9PQjJRURIXOWowWWE0M2RBZmVqdU1ZUG1vT0IyUVE",
+   "file": "img/simple_lite_r02.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1471,
+   "blue_share": 0.0
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "simple",
+   "rep": 2,
+   "seconds": 12.696,
+   "id": "v1_ChctRDBZYTd2blBQMkV5dE1QeXVyRG1RcxIXLUQwWWE3dm5QUDJFeXRNUHl1ckRtUXM",
+   "file": "img/simple_pro_r02.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 45,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1195,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "simple",
+   "rep": 2,
+   "seconds": 5.99,
+   "id": "v1_ChdCVDRZYTkta0tyS2pvX1VQc2FtOHFBOBIXQlQ0WWE5LWtLcktqb19VUHNhbThxQTg",
+   "file": "img/simple_nb3_r02.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 196,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "multi",
+   "rep": 2,
+   "seconds": 8.244,
+   "id": "v1_ChdDejRZYTVfSEticXl5dE1Qa09yZnVRMBIXQ3o0WWE1X0hLYnF5eXRNUGtPcmZ1UTA",
+   "file": "img/multi_nb21_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1383
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "multi",
+   "rep": 2,
+   "seconds": 8.447,
+   "id": "v1_ChdFejRZYTctSk9ibkJ4ZElQNWZpZnFRRRIXRXo0WWE3LUpPYm5CeGRJUDVmaWZxUUU",
+   "file": "img/multi_nb2_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1461
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "multi",
+   "rep": 2,
+   "seconds": 3.742,
+   "id": "v1_ChdIRDRZYThUN0dQYmR5dE1QdE8yRXFBcxIXSEQ0WWE4VDdHUGJkeXRNUHRPMkVxQXM",
+   "file": "img/multi_lite_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1482
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "multi",
+   "rep": 2,
+   "seconds": 12.387,
+   "id": "v1_ChdJRDRZYTZQc0I5N2w1Tm9QN1phaTZBbxIXSUQ0WWE2UHNCOTdsNU5vUDdaYWk2QW8",
+   "file": "img/multi_pro_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 170,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1214
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "multi",
+   "rep": 2,
+   "seconds": 12.489,
+   "id": "v1_ChdMRDRZYTZXZklQdWw1Tm9QazYyZGdBaxIXTEQ0WWE2V2ZJUHVsNU5vUGs2MmRnQWs",
+   "file": "img/multi_nb3_r02.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 607,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 3,
+   "seconds": 8.42,
+   "id": "v1_ChdPRDRZYTR5b1BQQ095dE1QMWFmZDZBSRIXT0Q0WWE0eW9QUENPeXRNUDFhZmQ2QUk",
+   "file": "img/text_nb2_r03.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1529,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 3,
+   "seconds": 3.049,
+   "id": "v1_ChdRVDRZYTdYREY2Q3J5dE1QZ0xYVDRBWRIXUVQ0WWE3WERGNkNyeXRNUGdMWFQ0QVk",
+   "file": "img/text_lite_r03.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1495,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 11
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 3,
+   "seconds": 11.842,
+   "id": "v1_ChdSRDRZYS0zaUhJVGd5dE1Qby1yamtBWRIXUkQ0WWEtM2lISVRneXRNUG8tcmprQVk",
+   "file": "img/text_pro_r03.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 214,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1251,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 3,
+   "seconds": 7.781,
+   "id": "v1_ChdVRDRZYTRUaUVySzV1TVlQM01PSzBBbxIXVUQ0WWE0VGlFcks1dU1ZUDNNT0swQW8",
+   "file": "img/text_nb3_r03.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 453,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 3,
+   "seconds": 8.089,
+   "id": "v1_ChdXRDRZYTZ2X0JlUE8wX2dQb016MDJRURIXV0Q0WWE2dl9CZVBPMF9nUG9NejAyUVE",
+   "file": "img/text_nb21_r03.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1362,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 3,
+   "seconds": 8.769,
+   "id": "v1_ChdZRDRZYS03VUN1T3d1TVlQLXB2cTZBVRIXWUQ0WWEtN1VDdU93dU1ZUC1wdnE2QVU",
+   "file": "img/map_nb2_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1559,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 12
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 3,
+   "seconds": 3.954,
+   "id": "v1_ChdhRDRZYV9UdE9zV0Yxc2dQdDRuc3FRYxIXYUQ0WWFfVHRPc1dGMXNnUHQ0bnNxUWM",
+   "file": "img/map_lite_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1536,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 21
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 3,
+   "seconds": 12.629,
+   "id": "v1_ChdiRDRZYTV2R05zbWlvX1VQdllhNDJBRRIXYkQ0WWE1dkdOc21pb19VUHZZYTQyQUU",
+   "file": "img/map_pro_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 176,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1239,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 3,
+   "seconds": 6.684,
+   "id": "v1_ChRlVDRZYTl1LUlOaXN5dE1Qc3ZsWRIUZVQ0WWE5dS1JTmlzeXRNUHN2bFk",
+   "file": "img/map_nb3_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 407,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 3
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 3,
+   "seconds": 9.104,
+   "id": "v1_ChdnRDRZYTRTQ0RaQ0Z5dE1Qb2NPLXlROBIXZ0Q0WWE0U0NEWkNGeXRNUG9jTy15UTg",
+   "file": "img/map_nb21_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1487,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 9
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "simple",
+   "rep": 3,
+   "seconds": 9.441,
+   "id": "v1_ChdpVDRZYV9fOEZPYXZ5dE1Qb2UyVGdRaxIXaVQ0WWFfXzhGT2F2eXRNUG9lMlRnUWs",
+   "file": "img/simple_nb2_r03.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1512,
+   "blue_share": 0.0
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "simple",
+   "rep": 3,
+   "seconds": 3.187,
+   "id": "v1_ChdrajRZYTdyWk1ZS3R5dE1Qal9HNTBROBIXa2o0WWE3clpNWUt0eXRNUGpfRzUwUTg",
+   "file": "img/simple_lite_r03.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1478,
+   "blue_share": 0.0
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "simple",
+   "rep": 3,
+   "seconds": 11.227,
+   "id": "v1_ChdsVDRZYTdQLU5fakU1Tm9QeGZ2SDJBbxIXbFQ0WWE3UC1OX2pFNU5vUHhmdkgyQW8",
+   "file": "img/simple_pro_r03.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 113,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1195,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "simple",
+   "rep": 3,
+   "seconds": 6.129,
+   "id": "v1_ChdvVDRZYV9UaUM3YlgwX2dQcS1Uby1BcxIXb1Q0WWFfVGlDN2JYMF9nUHEtVG8tQXM",
+   "file": "img/simple_nb3_r03.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 193,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "simple",
+   "rep": 3,
+   "seconds": 6.875,
+   "id": "v1_ChdwejRZYS1qMkVmbm55dE1QOHFEdXNRYxIXcHo0WWEtajJFZm5ueXRNUDhxRHVzUWM",
+   "file": "img/simple_nb21_r03.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1315,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "multi",
+   "rep": 3,
+   "seconds": 9.956,
+   "id": "v1_ChdyajRZYTlLN0M1Zk53YlVQaHA2OThRWRIXcmo0WWE5SzdDNWZOd2JVUGhwNjk4UVk",
+   "file": "img/multi_nb2_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1515
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "multi",
+   "rep": 3,
+   "seconds": 3.322,
+   "id": "v1_Chd1RDRZYThhekNwRzJ4ZElQOHQycy1BMBIXdUQ0WWE4YXpDcEcyeGRJUDh0MnMtQTA",
+   "file": "img/multi_lite_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1511
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "multi",
+   "rep": 3,
+   "seconds": 11.775,
+   "id": "v1_Chd1ejRZYV9TU0c4M2c1Tm9QX3R1R2tRSRIXdXo0WWFfU1NHODNnNU5vUF90dUdrUUk",
+   "file": "img/multi_pro_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 160,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1225
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "multi",
+   "rep": 3,
+   "seconds": 12.267,
+   "id": "v1_Chd4ejRZYTVDckQ5V3A1Tm9Qd292cDJRNBIXeHo0WWE1Q3JEOVdwNU5vUHdvdnAyUTQ",
+   "file": "img/multi_nb3_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 621,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "multi",
+   "rep": 3,
+   "seconds": 7.55,
+   "id": "v1_ChcwejRZYThtT0hwdTl4ZElQMDdpWXNBWRIXMHo0WWE4bU9IcHU5eGRJUDA3aVlzQVk",
+   "file": "img/multi_nb21_r03.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1359
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 4,
+   "seconds": 3.477,
+   "id": "v1_ChcyejRZYTVUdEJlcTh4ZElQNVBmbDJRSRIXMno0WWE1VHRCZXE4eGRJUDVQZmwyUUk",
+   "file": "img/text_lite_r04.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1460,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 4,
+   "seconds": 11.422,
+   "id": "v1_ChczajRZYTdtSklKYUZpTE1QdmVtNGdBOBIXM2o0WWE3bUpJSmFGaUxNUHZlbTRnQTg",
+   "file": "img/text_pro_r04.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 249,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1251,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 4,
+   "seconds": 7.913,
+   "id": "v1_ChY2ajRZYTgwa3pZVEswdy1WNThhNER3EhY2ajRZYTgwa3pZVEswdy1WNThhNER3",
+   "file": "img/text_nb3_r04.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 469,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 4,
+   "seconds": 8.249,
+   "id": "v1_Chc4VDRZYThxMk5lVGUwX2dQLTVDS3VRURIXOFQ0WWE4cTJOZVRlMF9nUC01Q0t1UVE",
+   "file": "img/text_nb21_r04.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1417,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 1
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 4,
+   "seconds": 9.999,
+   "id": "v1_ChctajRZYTdidUJzYW81Tm9QemJDVWdBZxIXLWo0WWE3YnVCc2FvNU5vUHpiQ1VnQWc",
+   "file": "img/text_nb2_r04.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1469,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 4,
+   "seconds": 3.479,
+   "id": "v1_ChZCRDhZYThMWUNQLWN3YlVQM2ZxVk9REhZCRDhZYThMWUNQLWN3YlVQM2ZxVk9R",
+   "file": "img/map_lite_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1468,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 17
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 4,
+   "seconds": 12.835,
+   "id": "v1_ChdCejhZYTZidko4MkZ5dE1QbnZXaG9BMBIXQno4WWE2YnZKODJGeXRNUG52V2hvQTA",
+   "file": "img/map_pro_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 219,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1277,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 55
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 4,
+   "seconds": 8.434,
+   "id": "v1_ChdGRDhZYTdmbkdZU3F5dE1QOEthbGdBbxIXRkQ4WWE3Zm5HWVNxeXRNUDhLYWxnQW8",
+   "file": "img/map_nb3_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 438,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 8
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 4,
+   "seconds": 7.375,
+   "id": "v1_ChdIRDhZYTY3X05hMl91TVlQbm9MVS1BNBIXSEQ4WWE2N19OYTJfdU1ZUG5vTFUtQTQ",
+   "file": "img/map_nb21_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1456,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 4,
+   "seconds": 8.438,
+   "id": "v1_ChdKRDhZYV9QUUR2M2R5dE1QdnJmYXlROBIXSkQ4WWFfUFFEdjNkeXRNUHZyZmF5UTg",
+   "file": "img/map_nb2_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1564,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 8
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "simple",
+   "rep": 4,
+   "seconds": 3.16,
+   "id": "v1_ChdMRDhZYS02b0xZWFNpTE1QdHFycGtRNBIXTEQ4WWEtNm9MWVhTaUxNUHRxcnBrUTQ",
+   "file": "img/simple_lite_r04.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1448,
+   "blue_share": 0.0
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "simple",
+   "rep": 4,
+   "seconds": 11.036,
+   "id": "v1_ChdMejhZYTdfZ00tX2owX2dQNnMzSzRBZxIXTHo4WWE3X2dNLV9qMF9nUDZzM0s0QWc",
+   "file": "img/simple_pro_r04.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 76,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1203,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "simple",
+   "rep": 4,
+   "seconds": 6.279,
+   "id": "v1_ChdPajhZYTZTTE9ZYWl1TVlQbmFXUm1BURIXT2o4WWE2U0xPWWFpdU1ZUG5hV1JtQVE",
+   "file": "img/simple_nb3_r04.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 212,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "simple",
+   "rep": 4,
+   "seconds": 6.784,
+   "id": "v1_ChdRVDhZYTdEWUNkN2p5dE1QbVluMXlBaxIXUVQ4WWE3RFlDZDdqeXRNUG1ZbjF5QWs",
+   "file": "img/simple_nb21_r04.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1290,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "simple",
+   "rep": 4,
+   "seconds": 9.959,
+   "id": "v1_ChdSejhZYTVMSU9aYUV5dE1Qb3AzUy1BWRIXUno4WWE1TElPWmFFeXRNUG9wM1MtQVk",
+   "file": "img/simple_nb2_r04.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1472,
+   "blue_share": 0.0
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "multi",
+   "rep": 4,
+   "seconds": 3.334,
+   "id": "v1_ChdVVDhZYTlpYk9LR2JvX1VQbHFMYXlROBIXVVQ4WWE5aWJPS0dib19VUGxxTGF5UTg",
+   "file": "img/multi_lite_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1516
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "multi",
+   "rep": 4,
+   "seconds": 14.694,
+   "id": "v1_ChdWVDhZYThUckQ4Vzd3YlVQM2VXUnNRYxIXVlQ4WWE4VHJEOFc3d2JVUDNlV1JzUWM",
+   "file": "img/multi_pro_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 45,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1205
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "multi",
+   "rep": 4,
+   "seconds": 7.086,
+   "id": "v1_ChdZejhZYV9YRE9kRGl5dE1QcmUzTTJBcxIXWXo4WWFfWERPZERpeXRNUHJlM00yQXM",
+   "file": "img/multi_nb3_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 351,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "multi",
+   "rep": 4,
+   "seconds": 8.383,
+   "id": "v1_ChZhejhZYTR4cC1kN2syZy16MTZQQkNnEhZhejhZYTR4cC1kN2syZy16MTZQQkNn",
+   "file": "img/multi_nb21_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1343
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "multi",
+   "rep": 4,
+   "seconds": 9.29,
+   "id": "v1_ChdjejhZYTR1Tkc1LWkwX2dQMHNhMWlBZxIXY3o4WWE0dU5HNS1pMF9nUDBzYTFpQWc",
+   "file": "img/multi_nb2_r04.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1472
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 5,
+   "seconds": 11.764,
+   "id": "v1_ChdmRDhZYThYN0stYmYwX2dQbWZqZXVRWRIXZkQ4WWE4WDdLLWJmMF9nUG1mamV1UVk",
+   "file": "img/text_pro_r05.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 173,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1253,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 5,
+   "seconds": 7.768,
+   "id": "v1_ChdpRDhZYTdxR0haU214ZElQZ1luUy1ROBIXaUQ4WWE3cUdIWlNteGRJUGdZblMtUTg",
+   "file": "img/text_nb3_r05.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 418,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 5,
+   "seconds": 9.294,
+   "id": "v1_ChdrRDhZYV9LOERwdUdpTE1QaVp6bzhRNBIXa0Q4WWFfSzhEcHVHaUxNUGlaem84UTQ",
+   "file": "img/text_nb21_r05.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1527,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 5,
+   "seconds": 7.955,
+   "id": "v1_ChdtVDhZYTZIRkliV214ZElQaTl5cHVBcxIXbVQ4WWE2SEZJYldteGRJUGk5eXB1QXM",
+   "file": "img/text_nb2_r05.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1458,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 6
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 5,
+   "seconds": 3.33,
+   "id": "v1_ChdvVDhZYTh2SUhyRGUwX2dQMUllX29BOBIXb1Q4WWE4dklIckRlMF9nUDFJZV9vQTg",
+   "file": "img/text_lite_r05.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1490,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 3
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 5,
+   "seconds": 11.891,
+   "id": "v1_ChZwRDhZYTluZU1zM2UwX2dQaE1iM01BEhZwRDhZYTluZU1zM2UwX2dQaE1iM01B",
+   "file": "img/map_pro_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 219,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1254,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 5,
+   "seconds": 7.841,
+   "id": "v1_ChdzRDhZYTdhNkxJYmF5dE1QejZhWjhRNBIXc0Q4WWE3YTZMSWJheXRNUHo2YVo4UTQ",
+   "file": "img/map_nb3_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 400,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 1
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 5,
+   "seconds": 9.361,
+   "id": "v1_Chd1RDhZYS1HN0lycXl5dE1QMU1HeXVRMBIXdUQ4WWEtRzdJcnF5eXRNUDFNR3l1UTA",
+   "file": "img/map_nb21_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1523,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 1
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 5,
+   "seconds": 12.045,
+   "id": "v1_Chd3VDhZYV9Xa09hREh4ZElQb1BMZHlRWRIXd1Q4WWFfV2tPYURIeGRJUG9QTGR5UVk",
+   "file": "img/map_nb2_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1537,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 12
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 5,
+   "seconds": 3.991,
+   "id": "v1_Chd6VDhZYThiMk92emV5dE1QMjdqSDBRVRIXelQ4WWE4YjJPdnpleXRNUDI3akgwUVU",
+   "file": "img/map_lite_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1534,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 2
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 11
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "simple",
+   "rep": 5,
+   "seconds": 11.368,
+   "id": "v1_ChcwVDhZYThhZE81dmgwX2dQLV9yQWdBWRIXMFQ4WWE4YWRPNXZoMF9nUC1fckFnQVk",
+   "file": "img/simple_pro_r05.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 147,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1194,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "simple",
+   "rep": 5,
+   "seconds": 6.703,
+   "id": "v1_ChczVDhZYTl1ZkUtS2F3YlVQNmVtVHNBMBIXM1Q4WWE5dWZFLUthd2JVUDZlbVRzQTA",
+   "file": "img/simple_nb3_r05.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 204,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "simple",
+   "rep": 5,
+   "seconds": 6.631,
+   "id": "v1_Chc1RDhZYTkzU0FhaXRpTE1QNWVLb3NBTRIXNUQ4WWE5M1NBYWl0aUxNUDVlS29zQU0",
+   "file": "img/simple_nb21_r05.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1298,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "simple",
+   "rep": 5,
+   "seconds": 10.962,
+   "id": "v1_Chc2ajhZYTVQWExNMzl5dE1QdnZYRnNBdxIXNmo4WWE1UFhMTTM5eXRNUHZ2WEZzQXc",
+   "file": "img/simple_nb2_r05.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1519,
+   "blue_share": 0.0
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "simple",
+   "rep": 5,
+   "seconds": 3.666,
+   "id": "v1_Chc5VDhZYTUyT0p2VFVpTE1QdW9pS3FBSRIXOVQ4WWE1Mk9KdlRVaUxNUHVvaUtxQUk",
+   "file": "img/simple_lite_r05.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1492,
+   "blue_share": 0.0
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "multi",
+   "rep": 5,
+   "seconds": 12.185,
+   "id": "v1_ChctVDhZYTdfRUVxekZ5dE1QXzcyYi1RTRIXLVQ4WWE3X0VFcXpGeXRNUF83MmItUU0",
+   "file": "img/multi_pro_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 207,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1241
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "multi",
+   "rep": 5,
+   "seconds": 7.3,
+   "id": "v1_ChdCVUFZYTlXd0hyakV4ZElQOGN2QjhBZxIXQlVBWWE5V3dIcmpFeGRJUDhjdkI4QWc",
+   "file": "img/multi_nb3_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 338,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "multi",
+   "rep": 5,
+   "seconds": 12.912,
+   "id": "v1_ChdERUFZYS1hbkw2ZXl5dE1QcGEyWGtBURIXREVBWWEtYW5MNmV5eXRNUHBhMlhrQVE",
+   "file": "img/multi_nb21_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1519
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "multi",
+   "rep": 5,
+   "seconds": 8.939,
+   "id": "v1_ChdHVUFZYTVyM0tKbjYwX2dQbzV1YzBBNBIXR1VBWWE1cjNLSm42MF9nUG81dWMwQTQ",
+   "file": "img/multi_nb2_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1483
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "multi",
+   "rep": 5,
+   "seconds": 3.426,
+   "id": "v1_ChdJa0FZYTYzS0pZYXE1Tm9QNG9UNDhBZxIXSWtBWWE2M0tKWWFxNU5vUDRvVDQ4QWc",
+   "file": "img/multi_lite_r05.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1512
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 6,
+   "seconds": 7.725,
+   "id": "v1_ChZKa0FZYTduWUJiU2s1Tm9QZ1lpS01BEhZKa0FZYTduWUJiU2s1Tm9QZ1lpS01B",
+   "file": "img/text_nb3_r06.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 501,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 6,
+   "seconds": 8.381,
+   "id": "v1_ChdMVUFZYTRTZU1LYWh1TVlQc2FHMWlBVRIXTFVBWWE0U2VNS2FodU1ZUHNhRzFpQVU",
+   "file": "img/text_nb21_r06.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1433,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 6,
+   "seconds": 8.862,
+   "id": "v1_ChdOa0FZYV9IeUNiYkkwX2dQbUlfVWtRYxIXTmtBWWFfSHlDYmJJMF9nUG1JX1VrUWM",
+   "file": "img/text_nb2_r06.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1495,
+   "phrase_counts": {
+    "NANO BANANA": 2,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 12
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 6,
+   "seconds": 3.751,
+   "id": "v1_ChdQMEFZYThyVEE2MkR5dE1QcmFQNmtBTRIXUDBBWWE4clRBNjJEeXRNUHJhUDZrQU0",
+   "file": "img/text_lite_r06.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1526,
+   "phrase_counts": {
+    "NANO BANANA": 0,
+    "OPEN 9-5": 1
+   },
+   "required": false,
+   "exact": false,
+   "extra_words": 7
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 6,
+   "seconds": 12.464,
+   "id": "v1_ChdRa0FZYV9ma0wtZmd5dE1QeE9pMDRBSRIXUWtBWWFfZmtMLWZneXRNUHhPaTA0QUk",
+   "file": "img/text_pro_r06.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 197,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1264,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 6,
+   "seconds": 8.352,
+   "id": "v1_ChdUMEFZYV9lQUZQZkF4ZElQeGMyMTBRYxIXVDBBWWFfZUFGUGZBeGRJUHhjMjEwUWM",
+   "file": "img/map_nb3_r06.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 470,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 10
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 6,
+   "seconds": 7.447,
+   "id": "v1_ChdWMEFZYS0zTUpQbXY1Tm9QdElma2dRMBIXVjBBWWEtM01KUG12NU5vUHRJZmtnUTA",
+   "file": "img/map_nb21_r06.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1385,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 3
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 6,
+   "seconds": 10.772,
+   "id": "v1_ChdYMEFZYV9tdENNdmR5dE1QdGYtamlBcxIXWDBBWWFfbXRDTXZkeXRNUHRmLWppQXM",
+   "file": "img/map_nb2_r06.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1567,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 0,
+    "FOREST": 1
+   },
+   "required": false,
+   "exact": false,
+   "extra_words": 17
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 6,
+   "seconds": 4.075,
+   "id": "v1_ChdhVUFZYThUT0w5VDZ5dE1QaUt5aGlBYxIXYVVBWWE4VE9MOVQ2eXRNUGlLeWhpQWM",
+   "file": "img/map_lite_r06.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1536,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 38
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 6,
+   "seconds": 13.075,
+   "id": "v1_ChdiVUFZYTh5NU5ibXN3YlVQcmRtYzJBbxIXYlVBWWE4eTVOYm1zd2JVUHJkbWMyQW8",
+   "file": "img/map_pro_r06.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 231,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1259,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 7,
+   "seconds": 8.105,
+   "id": "v1_Chdla0FZYTlMZk8tUEhpTE1QX0lyaG9RdxIXZWtBWWE5TGZPLVBIaUxNUF9JcmhvUXc",
+   "file": "img/text_nb21_r07.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1416,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 7,
+   "seconds": 8.387,
+   "id": "v1_ChdnMEFZYV9MWEJzUGh5dE1QNnQzbHVBaxIXZzBBWWFfTFhCc1BoeXRNUDZ0M2x1QWs",
+   "file": "img/text_nb2_r07.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1488,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 6
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 7,
+   "seconds": 3.463,
+   "id": "v1_ChdpMEFZYTdIa0hLU0Z5dE1QbzVqMTRROBIXaTBBWWE3SGtIS1NGeXRNUG81ajE0UTg",
+   "file": "img/text_lite_r07.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1527,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 6
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 7,
+   "seconds": 13.315,
+   "id": "v1_Chdqa0FZYTg3aU9lbnY1Tm9QanFMdDhRSRIXamtBWWE4N2lPZW52NU5vUGpxTHQ4UUk",
+   "file": "img/text_pro_r07.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 270,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1235,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 7,
+   "seconds": 7.166,
+   "id": "v1_ChduRUFZYV9Tb0R1R3R3YlVQX2RhTjRBWRIXbkVBWWFfU29EdUd0d2JVUF9kYU40QVk",
+   "file": "img/text_nb3_r07.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 400,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 7,
+   "seconds": 9.656,
+   "id": "v1_ChdvMEFZYTU3N0c4eXJ5dE1QMFBmTHlRbxIXbzBBWWE1NzdHOHlyeXRNUDBQZkx5UW8",
+   "file": "img/map_nb21_r07.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1486,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 7,
+   "seconds": 8.116,
+   "id": "v1_ChdyVUFZYTR5U0JOeTZpTE1QNmZtWi1BSRIXclVBWWE0eVNCTnk2aUxNUDZmbVotQUk",
+   "file": "img/map_nb2_r07.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1528,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 10
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 7,
+   "seconds": 3.25,
+   "id": "v1_Chd0VUFZYTRpcEM2Ykx4ZElQZ05pbWdRdxIXdFVBWWE0aXBDNmJMeGRJUGdOaW1nUXc",
+   "file": "img/map_lite_r07.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1502,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 3
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 7,
+   "seconds": 10.615,
+   "id": "v1_Chd1RUFZYTVEOUc5eWp5dE1QOHNyazBBdxIXdUVBWWE1RDlHOXlqeXRNUDhzcmswQXc",
+   "file": "img/map_pro_r07.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 79,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1259,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 1
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 7,
+   "seconds": 8.023,
+   "id": "v1_Chd3MEFZYTVpZ0JNakR5dE1QMzktVzBBOBIXdzBBWWE1aWdCTWpEeXRNUDM5LVcwQTg",
+   "file": "img/map_nb3_r07.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 434,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 10
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 8,
+   "seconds": 8.513,
+   "id": "v1_Chd5MEFZYV9PeUNZaXM1Tm9QbmJlSy1BNBIXeTBBWWFfT3lDWWlzNU5vUG5iZUstQTQ",
+   "file": "img/text_nb2_r08.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1479,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 16
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 8,
+   "seconds": 3.341,
+   "id": "v1_ChcwMEFZYThQeEo0aXZ5dE1QaTU2ZmdROBIXMDBBWWE4UHhKNGl2eXRNUGk1NmZnUTg",
+   "file": "img/text_lite_r08.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1462,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 8,
+   "seconds": 13.179,
+   "id": "v1_Chcxa0FZYTlxX092eXl5dE1QdFpqWS1BcxIXMWtBWWE5cV9Pdnl5eXRNUHRaalktQXM",
+   "file": "img/text_pro_r08.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 254,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1255,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 8,
+   "seconds": 9.096,
+   "id": "v1_Chc1RUFZYTZYS0ItU1J5dE1QcmZXejRRRRIXNUVBWWE2WEtCLVNSeXRNUHJmV3o0UUU",
+   "file": "img/text_nb3_r08.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 437,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 8,
+   "seconds": 9.373,
+   "id": "v1_Chc3VUFZYS1IdURQek15dE1QeE1iZ21RcxIXN1VBWWEtSHVEUHpNeXRNUHhNYmdtUXM",
+   "file": "img/text_nb21_r08.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1470,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 8,
+   "seconds": 9.075,
+   "id": "v1_Chc5a0FZYTlxbUtLaUN5dE1QMHEyX3VRdxIXOWtBWWE5cW1LS2lDeXRNUDBxMl91UXc",
+   "file": "img/map_nb2_r08.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1533,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 12
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 8,
+   "seconds": 3.55,
+   "id": "v1_ChdfMEFZYTVhSEtaR0Qxc2dQaE5uRjJRURIXXzBBWWE1YUhLWkdEMXNnUGhObkYyUVE",
+   "file": "img/map_lite_r08.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1503,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 11
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 8,
+   "seconds": 11.216,
+   "id": "v1_ChdBMEVZYTVPeURaMnJ1TVlQcU9HNm9BbxIXQTBFWWE1T3lEWjJydU1ZUHFPRzZvQW8",
+   "file": "img/map_pro_r08.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 155,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1235,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 8,
+   "seconds": 7.36,
+   "id": "v1_ChdEa0VZYV9xaUdyeXN1TVlQdTlTMDRROBIXRGtFWWFfcWlHcnlzdU1ZUHU5UzA0UTg",
+   "file": "img/map_nb3_r08.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 404,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 1
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 8,
+   "seconds": 8.667,
+   "id": "v1_ChZGVUVZYS15Wk11NkZ1TVlQbzVlOENREhZGVUVZYS15Wk11NkZ1TVlQbzVlOENR",
+   "file": "img/map_nb21_r08.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1457,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 12
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 9,
+   "seconds": 3.011,
+   "id": "v1_ChdIa0VZYTREZ0g5Q0Ixc2dQNTgtWDRRTRIXSGtFWWE0RGdIOUNCMXNnUDU4LVg0UU0",
+   "file": "img/text_lite_r09.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1460,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 9,
+   "seconds": 13.545,
+   "id": "v1_ChdJVUVZYTh6SEhkRGJ5dE1QNjhpZ3FRURIXSVVFWWE4ekhIZERieXRNUDY4aWdxUVE",
+   "file": "img/text_pro_r09.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 161,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1240,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 9,
+   "seconds": 7.096,
+   "id": "v1_ChdMMEVZYTdLVEE3cml5dE1QbS1DUGdBbxIXTDBFWWE3S1RBN3JpeXRNUG0tQ1BnQW8",
+   "file": "img/text_nb3_r09.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 430,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 9,
+   "seconds": 8.266,
+   "id": "v1_ChdOa0VZYS1TN0NaMnN1TVlQdUtTcDRBSRIXTmtFWWEtUzdDWjJzdU1ZUHVLU3A0QUk",
+   "file": "img/text_nb21_r09.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1424,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 9,
+   "seconds": 8.754,
+   "id": "v1_ChdQa0VZYTgzNEZ2aXV5dE1QZ01MaHdRbxIXUGtFWWE4MzRGdml1eXRNUGdNTGh3UW8",
+   "file": "img/text_nb2_r09.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1511,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 9,
+   "seconds": 3.705,
+   "id": "v1_ChNSMEVZYTdTTENyLUZ5dE1QN3pNEhNSMEVZYTdTTENyLUZ5dE1QN3pN",
+   "file": "img/map_lite_r09.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1525,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 24
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 9,
+   "seconds": 14.167,
+   "id": "v1_ChdTa0VZYTdXZk40RFdpTE1QaElqbndBTRIXU2tFWWE3V2ZONERXaUxNUGhJam53QU0",
+   "file": "img/map_pro_r09.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 225,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1273,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 9,
+   "seconds": 8.109,
+   "id": "v1_ChdXVUVZYS1pZkFwQ0Exc2dQeFBfZThRdxIXV1VFWWEtaWZBcENBMXNnUHhQX2U4UXc",
+   "file": "img/map_nb3_r09.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 441,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 9,
+   "seconds": 9.037,
+   "id": "v1_ChdZVUVZYTdLV0N1RFN5dE1QNGFfZTBBSRIXWVVFWWE3S1dDdURTeXRNUDRhX2UwQUk",
+   "file": "img/map_nb21_r09.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1477,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 9,
+   "seconds": 8.513,
+   "id": "v1_Chdha0VZYS1xNUN1V3R5dE1QdjRtTDhRcxIXYWtFWWEtcTVDdVd0eXRNUHY0bUw4UXM",
+   "file": "img/map_nb2_r09.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1551,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 16
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 10,
+   "seconds": 12.272,
+   "id": "v1_Chdja0VZYS1YTUxvRFYwX2dQb0xqcnNBRRIXY2tFWWEtWE1Mb0RWMF9nUG9ManJzQUU",
+   "file": "img/text_pro_r10.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 202,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1246,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 10,
+   "seconds": 12.618,
+   "id": "v1_ChZmMEVZYTlVaWxMTEswdy00MGZhUkJREhZmMEVZYTlVaWxMTEswdy00MGZhUkJR",
+   "file": "img/text_nb3_r10.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 854,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 10,
+   "seconds": 7.947,
+   "id": "v1_ChdpMEVZYTdfSEk3LXV5dE1QcHNDNi1ROBIXaTBFWWE3X0hJNy11eXRNUHBzQzYtUTg",
+   "file": "img/text_nb21_r10.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1365,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 10,
+   "seconds": 8.388,
+   "id": "v1_ChdrMEVZYTRlNEhyNnd5dE1QZ1BLbGlBURIXazBFWWE0ZTRIcjZ3eXRNUGdQS2xpQVE",
+   "file": "img/text_nb2_r10.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1515,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 10,
+   "seconds": 3.299,
+   "id": "v1_ChdtMEVZYTlMQU5zNzcwX2dQaHB1YjZBMBIXbTBFWWE5TEFOczc3MF9nUGhwdWI2QTA",
+   "file": "img/text_lite_r10.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1476,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 9
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 10,
+   "seconds": 12.005,
+   "id": "v1_ChduMEVZYTZYd0VmZW81Tm9Qc2UtNWlBNBIXbjBFWWE2WHdFZmVvNU5vUHNlLTVpQTQ",
+   "file": "img/map_pro_r10.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 58,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1254,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 10,
+   "seconds": 6.847,
+   "id": "v1_ChdxMEVZYTZtNkU3eWd5dE1QNXJXZXlBOBIXcTBFWWE2bTZFN3lneXRNUDVyV2V5QTg",
+   "file": "img/map_nb3_r10.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 425,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 10,
+   "seconds": 8.707,
+   "id": "v1_Chdza0VZYTlyWEJNVEcwX2dQdkpIVHNBTRIXc2tFWWE5clhCTVRHMF9nUHZKSFRzQU0",
+   "file": "img/map_nb21_r10.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1441,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 9
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 10,
+   "seconds": 7.936,
+   "id": "v1_Chd1a0VZYS03Qkx2cmYwX2dQcF8tb3lBZxIXdWtFWWEtN0JMdnJmMF9nUHBfLW95QWc",
+   "file": "img/map_nb2_r10.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1562,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 24
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 10,
+   "seconds": 3.425,
+   "id": "v1_Chd3a0VZYS1MNkxOV3B5dE1QbzhINTRBOBIXd2tFWWEtTDZMTldweXRNUG84SDU0QTg",
+   "file": "img/map_lite_r10.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1518,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 22
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "edit",
+   "rep": 2,
+   "seconds": 7.974,
+   "id": "v1_Chc0ajBZYTRUc0w0eWd4ZElQdXJ6cnVBMBIXN2tFWWE3SDVKOEc4eGRJUG1faS1vQTA",
+   "file": "img/edit_nb21_r02.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1304,
+   "blue_share": 0.9997,
+   "turned_blue": true,
+   "pixel_change": 5.37
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "edit",
+   "rep": 2,
+   "seconds": 8.381,
+   "id": "v1_Chc2ejBZYTd6TEp2ZmR5dE1QbHNTenNBbxIXOWtFWWE3X1RJZjZyeXRNUGotYnNzUTg",
+   "file": "img/edit_nb2_r02.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1279,
+   "blue_share": 0.9681,
+   "turned_blue": true,
+   "pixel_change": 4.74
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "edit",
+   "rep": 2,
+   "seconds": 4.003,
+   "id": "v1_Chc5ajBZYTQzZEFmZWp1TVlQbW9PQjJRURIXXzBFWWE4VEVFLWpud2JVUDNlNzVtQXc",
+   "file": "img/edit_lite_r02.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1275,
+   "blue_share": 0.9815,
+   "turned_blue": true,
+   "pixel_change": 7.54
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "edit",
+   "rep": 2,
+   "seconds": 11.888,
+   "id": "v1_ChctRDBZYTd2blBQMkV5dE1QeXVyRG1RcxIXQTBJWWFfZWtBY3JOeXRNUDY1RFgyQTg",
+   "file": "img/edit_pro_r02.jpg",
+   "input_tokens": 1094,
+   "thought_tokens": 220,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1214,
+   "blue_share": 0.9995,
+   "turned_blue": true,
+   "pixel_change": 9.01
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "edit",
+   "rep": 2,
+   "seconds": 7.754,
+   "id": "v1_ChdCVDRZYTkta0tyS2pvX1VQc2FtOHFBOBIXRGtJWWFfUHVONkxJMF9nUG9LS0ZpUUk",
+   "file": "img/edit_nb3_r02.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 245,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.9922,
+   "turned_blue": true,
+   "pixel_change": 8.03
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "edit",
+   "rep": 3,
+   "seconds": 8.163,
+   "id": "v1_ChdpVDRZYV9fOEZPYXZ5dE1Qb2UyVGdRaxIXRmtJWWEtV3RLY0hIaUxNUGw2YjJpUXM",
+   "file": "img/edit_nb2_r03.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1364,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 6.2
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "edit",
+   "rep": 3,
+   "seconds": 4.255,
+   "id": "v1_ChdrajRZYTdyWk1ZS3R5dE1Qal9HNTBROBIXSDBJWWE1MnpBOGV2eXRNUHg3bVcwUW8",
+   "file": "img/edit_lite_r03.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1311,
+   "blue_share": 0.9826,
+   "turned_blue": true,
+   "pixel_change": 7.69
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "edit",
+   "rep": 3,
+   "seconds": 12.588,
+   "id": "v1_ChdsVDRZYTdQLU5fakU1Tm9QeGZ2SDJBbxIXSTBJWWE4VG5Bb2FpdU1ZUDRLSHcwQXc",
+   "file": "img/edit_pro_r03.jpg",
+   "input_tokens": 1094,
+   "thought_tokens": 183,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1207,
+   "blue_share": 0.9974,
+   "turned_blue": true,
+   "pixel_change": 4.9
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "edit",
+   "rep": 3,
+   "seconds": 7.805,
+   "id": "v1_ChdvVDRZYV9UaUM3YlgwX2dQcS1Uby1BcxIXTDBJWWE2XzRKUHp1aUxNUDd0dk4tUVE",
+   "file": "img/edit_nb3_r03.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 225,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.9838,
+   "turned_blue": true,
+   "pixel_change": 7.61
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "edit",
+   "rep": 3,
+   "seconds": 8.598,
+   "id": "v1_ChdwejRZYS1qMkVmbm55dE1QOHFEdXNRYxIXTjBJWWE1YUVHZFdCd2JVUGtjN28yQWc",
+   "file": "img/edit_nb21_r03.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1327,
+   "blue_share": 0.986,
+   "turned_blue": true,
+   "pixel_change": 3.96
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "edit",
+   "rep": 4,
+   "seconds": 3.644,
+   "id": "v1_ChdMRDhZYS02b0xZWFNpTE1QdHFycGtRNBIXUDBJWWE0YTZPNnpoeXRNUDRwQ2w0UWs",
+   "file": "img/edit_lite_r04.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1303,
+   "blue_share": 0.9867,
+   "turned_blue": true,
+   "pixel_change": 5.58
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "edit",
+   "rep": 4,
+   "seconds": 12.213,
+   "id": "v1_ChdMejhZYTdfZ00tX2owX2dQNnMzSzRBZxIXUTBJWWE5ZkNLOExoeXRNUHk3NlMwQXM",
+   "file": "img/edit_pro_r04.jpg",
+   "input_tokens": 1094,
+   "thought_tokens": 166,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1211,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 5.56
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "edit",
+   "rep": 4,
+   "seconds": 7.659,
+   "id": "v1_ChdPajhZYTZTTE9ZYWl1TVlQbmFXUm1BURIUVDBJWWE5V2FPWXJqeXRNUG9QVUs",
+   "file": "img/edit_nb3_r04.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 227,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.9983,
+   "turned_blue": true,
+   "pixel_change": 6.94
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "edit",
+   "rep": 4,
+   "seconds": 9.429,
+   "id": "v1_ChdRVDhZYTdEWUNkN2p5dE1QbVluMXlBaxIXVjBJWWE4YklJNi02d2JVUHRjSFUtQTA",
+   "file": "img/edit_nb21_r04.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1331,
+   "blue_share": 0.9845,
+   "turned_blue": true,
+   "pixel_change": 4.58
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "edit",
+   "rep": 4,
+   "seconds": 11.559,
+   "id": "v1_ChdSejhZYTVMSU9aYUV5dE1Qb3AzUy1BWRIXWUVJWWE5U1BPZHZqMF9nUG9QMnE0UTQ",
+   "file": "img/edit_nb2_r04.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1320,
+   "blue_share": 0.9831,
+   "turned_blue": true,
+   "pixel_change": 4.9
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "edit",
+   "rep": 5,
+   "seconds": 14.674,
+   "id": "v1_ChcwVDhZYThhZE81dmgwX2dQLV9yQWdBWRIXYkVJWWE2YjVJNC1GeXRNUC1aUDg4QU0",
+   "file": "img/edit_pro_r05.jpg",
+   "input_tokens": 1094,
+   "thought_tokens": 185,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1210,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 3.69
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "edit",
+   "rep": 5,
+   "seconds": 7.591,
+   "id": "v1_ChczVDhZYTl1ZkUtS2F3YlVQNmVtVHNBMBIXZTBJWWE3LUREN0tfdU1ZUHR1cnQtUTA",
+   "file": "img/edit_nb3_r05.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 211,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 7.34
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "edit",
+   "rep": 5,
+   "seconds": 9.319,
+   "id": "v1_Chc1RDhZYTkzU0FhaXRpTE1QNWVLb3NBTRIXZ2tJWWFfQ0hNX3FvNU5vUHQ0eldpUTA",
+   "file": "img/edit_nb21_r05.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1316,
+   "blue_share": 0.9926,
+   "turned_blue": true,
+   "pixel_change": 4.51
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "edit",
+   "rep": 5,
+   "seconds": 11.575,
+   "id": "v1_Chc2ajhZYTVQWExNMzl5dE1QdnZYRnNBdxIXakVJWWE1cjlEZmZkeXRNUGxzU3pzQW8",
+   "file": "img/edit_nb2_r05.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1331,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 8.4
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "edit",
+   "rep": 5,
+   "seconds": 4.938,
+   "id": "v1_Chc5VDhZYTUyT0p2VFVpTE1QdW9pS3FBSRIXbDBJWWE4alRPc2FvNU5vUHA0aWRzQUk",
+   "file": "img/edit_lite_r05.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1303,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 6.89
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "text",
+   "rep": 1,
+   "seconds": 8.358,
+   "id": "v1_ChdwRUlZYTV5aU9PQ2tpTE1QajR2ZTJRTRIXcEVJWWE1eWlPT0NraUxNUGo0dmUyUU0",
+   "file": "img/text_nb3_r01.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 423,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "text",
+   "rep": 1,
+   "seconds": 9.113,
+   "id": "v1_ChdyRUlZYTgzeE5keWp5dE1QOHNyazBBdxIXckVJWWE4M3hOZHlqeXRNUDhzcmswQXc",
+   "file": "img/text_nb21_r01.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1410,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "text",
+   "rep": 1,
+   "seconds": 9.027,
+   "id": "v1_Chd0VUlZYTdIYVBKbkF4ZElQb0tIMXNRNBIXdFVJWWE3SGFQSm5BeGRJUG9LSDFzUTQ",
+   "file": "img/text_nb2_r01.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1529,
+   "phrase_counts": {
+    "NANO BANANA": 2,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 9
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "text",
+   "rep": 1,
+   "seconds": 3.447,
+   "id": "v1_Chd2MElZYTlTV0FySzR3YlVQd3Ria29RYxIXdjBJWWE5U1dBcks0d2JVUHd0YmtvUWM",
+   "file": "img/text_lite_r01.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1492,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 8
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "text",
+   "rep": 1,
+   "seconds": 12.35,
+   "id": "v1_Chd3a0lZYTRhQkhaamV5dE1QMFBQUDBROBIXd2tJWWE0YUJIWmpleXRNUDBQUFAwUTg",
+   "file": "img/text_pro_r01.jpg",
+   "input_tokens": 45,
+   "thought_tokens": 191,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1257,
+   "phrase_counts": {
+    "NANO BANANA": 1,
+    "OPEN 9-5": 1
+   },
+   "required": true,
+   "exact": true,
+   "extra_words": 0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "map",
+   "rep": 1,
+   "seconds": 7.205,
+   "id": "v1_Chd6a0lZYTZlWk1yTzl3YlVQNUp6bDRRTRIXemtJWWE2ZVpNck85d2JVUDVKemw0UU0",
+   "file": "img/map_nb3_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 414,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 3
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "map",
+   "rep": 1,
+   "seconds": 8.626,
+   "id": "v1_Chcxa0lZYTltaEFybWl1TVlQZ3JXVGtRRRIXMWtJWWE5bWhBcm1pdU1ZUGdyV1RrUUU",
+   "file": "img/map_nb21_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1518,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 4
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "map",
+   "rep": 1,
+   "seconds": 9.078,
+   "id": "v1_Chcza0lZYTdlWUpfZmR5dE1QbHNTenNBbxIXM2tJWWE3ZVlKX2ZkeXRNUGxzU3pzQW8",
+   "file": "img/map_nb2_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1546,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 17
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "map",
+   "rep": 1,
+   "seconds": 3.866,
+   "id": "v1_Chc1MElZYTZfZkxkN2w1Tm9QN1phaTZBbxIXNTBJWWE2X2ZMZDdsNU5vUDdaYWk2QW8",
+   "file": "img/map_lite_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1533,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 5
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "map",
+   "rep": 1,
+   "seconds": 12.706,
+   "id": "v1_ChQ2MElZYThPVkpOaXN5dE1Qc3ZsWRIUNjBJWWE4T1ZKTmlzeXRNUHN2bFk",
+   "file": "img/map_pro_r01.jpg",
+   "input_tokens": 36,
+   "thought_tokens": 179,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1273,
+   "phrase_counts": {
+    "NORTH BEACH": 1,
+    "LIGHTHOUSE": 1,
+    "FOREST": 1
+   },
+   "required": true,
+   "exact": false,
+   "extra_words": 2
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "simple",
+   "rep": 1,
+   "seconds": 5.632,
+   "id": "v1_ChctRUlZYThiMEU1U3l5dE1QdU5IMmtRVRIXLUVJWWE4YjBFNVN5eXRNUHVOSDJrUVU",
+   "file": "img/simple_nb3_r01.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 219,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "simple",
+   "rep": 1,
+   "seconds": 7.969,
+   "id": "v1_ChdfVUlZYThQM09KdmgwX2dQLV9yQWdBWRIXX1VJWWE4UDNPSnZoMF9nUC1fckFnQVk",
+   "file": "img/simple_nb21_r01.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1331,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "simple",
+   "rep": 1,
+   "seconds": 7.452,
+   "id": "v1_ChdCVU1ZYTlTU09QaXV5dE1QZ01MaHdRbxIXQlVNWWE5U1NPUGl1eXRNUGdNTGh3UW8",
+   "file": "img/simple_nb2_r01.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1509,
+   "blue_share": 0.0
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "simple",
+   "rep": 1,
+   "seconds": 3.261,
+   "id": "v1_ChZEVU1ZYTZYNUZkem53YlVQamF2bE9REhZEVU1ZYTZYNUZkem53YlVQamF2bE9R",
+   "file": "img/simple_lite_r01.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1469,
+   "blue_share": 0.0
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "simple",
+   "rep": 1,
+   "seconds": 11.124,
+   "id": "v1_ChdFRU1ZYThldUpmM2h5dE1QX1lyQnlRNBIXRUVNWWE4ZXVKZjNoeXRNUF9ZckJ5UTQ",
+   "file": "img/simple_pro_r01.jpg",
+   "input_tokens": 19,
+   "thought_tokens": 124,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1196,
+   "blue_share": 0.0
+  },
+  {
+   "model": "nb3",
+   "model_id": "gemini-nano-banana-3",
+   "test": "edit",
+   "rep": 1,
+   "seconds": 8.12,
+   "id": "v1_ChctRUlZYThiMEU1U3l5dE1QdU5IMmtRVRIXTVVNWWE4M3lMT1RjeXRNUG11amx3QTA",
+   "file": "img/edit_nb3_r01.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 263,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1120,
+   "blue_share": 0.9999,
+   "turned_blue": true,
+   "pixel_change": 7.01
+  },
+  {
+   "model": "nb21",
+   "model_id": "gemini-nano-banana-2.1",
+   "test": "edit",
+   "rep": 1,
+   "seconds": 8.415,
+   "id": "v1_ChdfVUlZYThQM09KdmgwX2dQLV9yQWdBWRIXT1VNWWE4cnRINHlneGRJUHVyenJ1QTA",
+   "file": "img/edit_nb21_r01.jpg",
+   "input_tokens": 1189,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1314,
+   "blue_share": 0.9804,
+   "turned_blue": true,
+   "pixel_change": 5.04
+  },
+  {
+   "model": "nb2",
+   "model_id": "gemini-3.1-flash-image",
+   "test": "edit",
+   "rep": 1,
+   "seconds": 8.383,
+   "id": "v1_ChdCVU1ZYTlTU09QaXV5dE1QZ01MaHdRbxIXUVVNWWE0UFpMUGZsNU5vUHB0UzNzQVk",
+   "file": "img/edit_nb2_r01.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1345,
+   "blue_share": 0.9744,
+   "turned_blue": true,
+   "pixel_change": 5.56
+  },
+  {
+   "model": "lite",
+   "model_id": "gemini-3.1-flash-lite-image",
+   "test": "edit",
+   "rep": 1,
+   "seconds": 6.017,
+   "id": "v1_ChZEVU1ZYTZYNUZkem53YlVQamF2bE9REhdTa01ZYTlQTkVvU2Y1Tm9Qdl9qajZBWQ",
+   "file": "img/edit_lite_r01.jpg",
+   "input_tokens": 1125,
+   "thought_tokens": 0,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1299,
+   "blue_share": 1.0,
+   "turned_blue": true,
+   "pixel_change": 6.23
+  },
+  {
+   "model": "pro",
+   "model_id": "gemini-3-pro-image",
+   "test": "edit",
+   "rep": 1,
+   "seconds": 17.59,
+   "id": "v1_ChdFRU1ZYThldUpmM2h5dE1QX1lyQnlRNBIXVkVNWWE3RzlMcGZoeXRNUDBzdkp1UXc",
+   "file": "img/edit_pro_r01.jpg",
+   "input_tokens": 1094,
+   "thought_tokens": 172,
+   "image_tokens": 1120,
+   "text_tokens": 0,
+   "total_output_tokens": 1219,
+   "blue_share": 0.9993,
+   "turned_blue": true,
+   "pixel_change": 5.16
+  }
+ ]
+}

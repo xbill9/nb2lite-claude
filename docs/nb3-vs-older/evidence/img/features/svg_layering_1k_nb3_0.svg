@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&amp;display=swap');</style>
+    <path id="top-arc" d="M 210,500 A 290,290 0 1,1 790,500" />
+    <path id="bottom-arc" d="M 155,500 A 345,345 0 1,0 845,500" />
+  </defs>
+
+  
+  <rect width="1000" height="1000" fill="#1A1D24" />
+
+  
+  <g id="badge-base">
+    <circle cx="500" cy="500" r="420" fill="#F8CE46" />
+    <circle cx="500" cy="500" r="392" fill="none" stroke="#1A1D24" stroke-width="10" />
+    <circle cx="500" cy="500" r="230" fill="none" stroke="#1A1D24" stroke-width="8" />
+  </g>
+
+  
+  <g id="badge-accents" fill="#1A1D24">
+    <circle cx="188" cy="500" r="12" />
+    <circle cx="812" cy="500" r="12" />
+  </g>
+
+  
+  <g id="badge-typography" fill="#1A1D24" font-family="&apos;Montserrat&apos;, sans-serif" font-weight="800" font-size="68" letter-spacing="10" text-rendering="geometricPrecision">
+    <text>
+      <textPath href="#top-arc" startOffset="50%" text-anchor="middle">NANO</textPath>
+    </text>
+    <text>
+      <textPath href="#bottom-arc" startOffset="50%" text-anchor="middle">BANANA</textPath>
+    </text>
+  </g>
+
+  
+  <g id="banana-icon" transform="translate(500, 500) rotate(-15) translate(-500, -500)">
+    
+    <path d="M 425,365              C 435,345 452,338 465,345              C 472,349 472,360 468,370              C 462,388 468,425 492,462              C 520,505 568,535 620,545              C 635,548 648,556 645,568              C 642,580 622,592 595,596              C 520,606 445,568 408,500              C 382,452 388,402 418,372              Z" fill="#1A1D24" />
+    
+    <path d="M 428,358 L 442,332 C 446,325 456,326 460,333 L 466,348 Z" fill="#1A1D24" />
+    
+    <path d="M 442,415 C 448,465 488,522 558,552" fill="none" stroke="#F8CE46" stroke-width="10" stroke-linecap="round" />
+  </g>
+</svg>

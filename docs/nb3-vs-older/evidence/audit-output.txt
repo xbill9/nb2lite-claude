@@ -1,0 +1,126 @@
+{
+ "holm": {
+  "nb3_vs_lite.all_generate_seconds_wilcoxon": {
+   "p": 1.862645149230957e-09,
+   "p_holm": 0.0,
+   "holds_at_0_05": true
+  },
+  "nb3_vs_pro.all_generate_seconds_wilcoxon": {
+   "p": 2.60770320892334e-08,
+   "p_holm": 0.0,
+   "holds_at_0_05": true
+  },
+  "nb3_vs_nb2.all_generate_seconds_wilcoxon": {
+   "p": 0.001340603455901146,
+   "p_holm": 0.013406,
+   "holds_at_0_05": true
+  },
+  "nb3_vs_nb2.text_and_map_exact_mcnemar": {
+   "p": 0.0078125,
+   "p_holm": 0.070312,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_lite.text_and_map_exact_mcnemar": {
+   "p": 0.0078125,
+   "p_holm": 0.070312,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_nb21.all_generate_seconds_wilcoxon": {
+   "p": 0.010598260909318924,
+   "p_holm": 0.074188,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_nb21.edit_pixel_change_wilcoxon": {
+   "p": 0.0625,
+   "p_holm": 0.375,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_nb2.edit_pixel_change_wilcoxon": {
+   "p": 0.125,
+   "p_holm": 0.625,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_lite.edit_pixel_change_wilcoxon": {
+   "p": 0.125,
+   "p_holm": 0.625,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_pro.edit_pixel_change_wilcoxon": {
+   "p": 0.125,
+   "p_holm": 0.625,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_pro.text_and_map_exact_mcnemar": {
+   "p": 0.25,
+   "p_holm": 0.625,
+   "holds_at_0_05": false
+  },
+  "nb3_vs_nb21.text_and_map_exact_mcnemar": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "holds_at_0_05": false
+  }
+ },
+ "cost": {
+  "nb3": {
+   "calls": 35,
+   "usd_total": 1.2878,
+   "usd_per_call_mean": 0.03679,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "image_usd_per_image": [
+    0.0336
+   ],
+   "thought_tokens_mean": 385.6
+  },
+  "nb21": {
+   "calls": 35,
+   "usd_total": 1.1865,
+   "usd_per_call_mean": 0.0339,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "image_usd_per_image": [
+    0.0336
+   ],
+   "thought_tokens_mean": 0.0
+  },
+  "nb2": {
+   "calls": 35,
+   "usd_total": 2.3554,
+   "usd_per_call_mean": 0.0673,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "image_usd_per_image": [
+    0.0672
+   ],
+   "thought_tokens_mean": 0.0
+  },
+  "lite": {
+   "calls": 35,
+   "usd_total": 1.1777,
+   "usd_per_call_mean": 0.03365,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "image_usd_per_image": [
+    0.0336
+   ],
+   "thought_tokens_mean": 0.0
+  },
+  "pro": {
+   "calls": 35,
+   "usd_total": 4.7888,
+   "usd_per_call_mean": 0.13682,
+   "image_tokens_per_image": [
+    1120
+   ],
+   "image_usd_per_image": [
+    0.1344
+   ],
+   "thought_tokens_mean": 170.8
+  }
+ }
+}

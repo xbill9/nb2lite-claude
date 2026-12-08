@@ -1,0 +1,81 @@
+https://aistudio.google.com/docs/image-generation.md, fetched 2026-12-08, verbatim excerpts (lines 16-50, 860-898).
+
+## Model selection  {% id="model-selection" %}
+
+Nano Banana refers to the following models available in the Gemini API:
+
+* **Nano Banana 3**: The [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3)
+  model (`gemini-nano-banana-3`). The latest high-efficiency image generation
+  and editing model. It adds native alpha transparency, layer decomposition,
+  object segmentation, and promptable dense visual perception alongside
+  configurable visual thinking and Google Search grounding across 1K, 2K, 4K,
+  and 8K resolutions.
+
+* **Nano Banana 2.1**: The [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1)
+  model (`gemini-nano-banana-2.1`). An update to Nano Banana 2 for
+  high-efficiency image generation and conversational editing. It remains
+  available with Flash-level speed and cost efficiency, strong visual quality,
+  text rendering, multi-turn consistency, and Google Search grounding across
+  1K, 2K, and 4K resolutions.
+
+* **Nano Banana 2 Lite**: The [Gemini 3.1 Flash Lite Image](/docs/models/gemini-3.1-flash-lite-image)
+  model (`gemini-3.1-flash-lite-image`). The fastest and cheapest Gemini image
+  model, engineered for velocity and scale where speed and cost are primary
+  constraints. Not optimized for multiple reference inputs or multi-turn
+  sequential editing.
+
+* **Nano Banana 2**: The [Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image)
+  model (`gemini-3.1-flash-image`). The previous-generation high-efficiency
+  workhorse model, optimized for speed, 4K generation, and multiple reference
+  image consistency. Use Nano Banana 3 for new projects.
+
+* **Nano Banana Pro**: The [Gemini 3 Pro Image](/docs/models/gemini-3-pro-image) model
+  (`gemini-3-pro-image`). The premium choice for complex visual tasks,
+  utilizing advanced reasoning ("Thinking") to follow complex instructions,
+  maintain brand consistency, and render high-fidelity text.
+
+* **Nano Banana**: The [Gemini 2.5 Flash Image](/docs/models/gemini-2.5-flash-image) model
+[...]
+Nano Banana models provide native image generation and editing. Gemini Nano
+Banana 3, Gemini Nano Banana 2.1, and Gemini 3.1 Flash Image are optimized for
+speed and high-volume use cases, and Gemini 3 Pro Image is optimized for
+professional asset production.
+Designed for multi-turn creation and modification tasks, they combine visual
+reasoning with fine-grained control over output format and composition.
+
+- **Native alpha transparency**: Generate true RGBA PNG assets and edit existing transparent PNGs while preserving the alpha channel on Gemini Nano Banana 3. See [Native alpha transparency](/docs/image-generation#native-alpha-transparency).
+
+- **Layer decomposition**: Split an image into 3 to 6 full-canvas raster PNG layers in one request on Gemini Nano Banana 3, separating the inpainted background from transparent foreground elements. See [Layer decomposition](/docs/image-generation#layer-decomposition).
+
+- **Object segmentation**: Isolate one or more objects onto transparent RGBA PNGs on Gemini Nano Banana 3, with optional visual markup for crowded scenes. See [Object segmentation](/docs/image-generation#object-segmentation).
+
+- **Promptable dense visual perception**: Generate pixel-aligned RGB maps for segmentation, monocular metric depth, and 3D surface normals on Gemini Nano Banana 3, steered with natural language. See [Promptable dense visual perception](/docs/image-generation#promptable-dense-visual-perception).
+
+- **Direct upsampling**: Upscale 1 to 14 images (or images from a prior turn) to 2K, 4K, or 8K on Gemini Nano Banana 3 while preserving composition and aspect ratio. See [Direct upsampling](/docs/image-generation#direct-upsampling).
+
+- **Layered SVG generation**: Generate a self-contained, editable layered SVG (`image/svg+xml`) alongside a flattened PNG preview on Gemini Nano Banana 3. See [Layered SVG generation](/docs/image-generation#svg-layering).
+
+- **Hard mask-based editing**: Constrain edits to white pixels of a binary PNG mask while keeping unmasked pixels preserved on Gemini Nano Banana 3. See [Hard mask-based editing](/docs/image-generation#hard-mask-editing).
+
+- **High-resolution output**: Built-in generation capabilities for 1K, 2K, and 4K visuals across Nano Banana models.
+
+  - **Gemini Nano Banana 3** adds 8K resolution output.
+  - **Gemini 3.1 Flash Image** adds the smaller 512px (0.5K) resolution (not supported on Gemini Nano Banana 3 or Gemini Nano Banana 2.1).
+
+- **Advanced text rendering**: Generate legible, stylized text for infographics, menus, diagrams, and marketing assets.
+
+- **Grounding with Google Search**: Use Google Search as a tool to verify facts and generate imagery based on real-time data (for example, current weather maps, stock charts, or recent events).
+
+  - **Gemini Nano Banana 3, Gemini Nano Banana 2.1, and Gemini 3.1 Flash Image** add Google Image Search grounding alongside Web Search.
+
+- **Thinking mode**: Use a reasoning process ("Thinking") for complex prompts. The model generates interim "thought images" (visible in the backend and not charged) to refine the composition before producing the final output.
+
+- **Up to 14 reference images**: Mix up to 14 reference images to produce the final image.
+
+- **New aspect ratios**: Gemini Nano Banana 3, Gemini Nano Banana 2.1, and Gemini 3.1 Flash Image add 1:4, 4:1, 1:8, and 8:1 [aspect ratios](/docs/image-generation#aspect-ratios-and-image-size).
+
+
+
+https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ (Dec 08, 2026), short quotes:
+"Visual quality and upscaling: Experience richer lighting, finer textures, and improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K."
+"For builders: Try it in Google Antigravity, build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you're a Google AI Pro or Ultra subscriber."
