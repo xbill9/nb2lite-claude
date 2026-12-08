@@ -15,6 +15,7 @@ from server import (
     generate_image,
     get_help,
     mcp,
+    upscale_image,
 )
 
 PNG = (
@@ -51,7 +52,7 @@ def image_interaction(id_="int_123", mime="image/png", data=b"dummy_png_bytes"):
     return interaction
 
 
-class TestNB21Agent(unittest.TestCase):
+class TestNB3Agent(unittest.TestCase):
     def setUp(self):
         self.test_dir = tempfile.TemporaryDirectory()
         self.test_image_path = os.path.join(self.test_dir.name, "test.png")
@@ -172,15 +173,18 @@ class TestNB21Agent(unittest.TestCase):
     @patch("server.genai.Client")
     def test_api_key_precedence(self, client_cls):
         """Plugin-configured key wins; an empty plugin key falls back to GEMINI_API_KEY."""
-        env = {"NB21_GEMINI_API_KEY": "plugin-key", "GEMINI_API_KEY": "env-key"}
+        env = {"NB3_GEMINI_API_KEY": "plugin-key", "GEMINI_API_KEY": "env-key"}
         with patch.dict(os.environ, env), patch.object(server, "client", None):
             server._get_client()
-        client_cls.assert_called_with(api_key="plugin-key")
+        self.assertEqual(client_cls.call_args.kwargs["api_key"], "plugin-key")
+        self.assertEqual(
+            client_cls.call_args.kwargs["http_options"]["api_version"], "v1beta"
+        )
 
-        env["NB21_GEMINI_API_KEY"] = ""
+        env["NB3_GEMINI_API_KEY"] = ""
         with patch.dict(os.environ, env), patch.object(server, "client", None):
             server._get_client()
-        client_cls.assert_called_with(api_key="env-key")
+        self.assertEqual(client_cls.call_args.kwargs["api_key"], "env-key")
 
     def test_tool_schemas(self):
         """Tools advertise enums, annotations and an output schema."""
@@ -192,6 +196,7 @@ class TestNB21Agent(unittest.TestCase):
                 "edit_image",
                 "edit_local_image",
                 "edit_local_image_with_style",
+                "upscale_image",
                 "get_help",
             },
         )
@@ -202,6 +207,13 @@ class TestNB21Agent(unittest.TestCase):
         )
         self.assertEqual(props["thinking_level"]["default"], "minimal")
         self.assertIn("16:9", props["aspect_ratio"]["enum"])
+        self.assertEqual(
+            set(props["background"]["enum"]), {"auto", "opaque", "transparent"}
+        )
+        self.assertEqual(props["background"]["default"], "auto")
+        up = tools["upscale_image"].input_schema["properties"]
+        self.assertEqual(set(up["image_size"]["enum"]), {"2K", "4K", "8K"})
+        self.assertEqual(up["image_size"]["default"], "2K")
         self.assertIn("interaction_id", gen.output_schema["properties"])
         self.assertTrue(gen.annotations.open_world_hint)
         self.assertFalse(gen.annotations.destructive_hint)
@@ -241,13 +253,13 @@ class TestNB21Agent(unittest.TestCase):
         self.assertIn("Unsupported thinking level 'ultra'", text_of(result))
 
     def test_validation_low_thinking_rejected(self):
-        """Nano Banana 2.1 has no 'low' thinking level."""
+        """Nano Banana 3 has no 'low' thinking level."""
         result = run(generate_image(prompt="test", thinking_level="low"))
         self.assertIn("Unsupported thinking level 'low'", text_of(result))
 
     @patch("server._get_client")
     def test_cheapest_defaults_sent(self, get_client):
-        """Every tool's default call uses Nano Banana 2.1 at 1K with minimal thinking."""
+        """Every tool's default call uses Nano Banana 3 at 1K with minimal thinking."""
         client = mock_client(MagicMock(id="int_1", output_image=None))
         get_client.return_value = client
 
@@ -266,10 +278,62 @@ class TestNB21Agent(unittest.TestCase):
         self.assertEqual(len(calls), 4)
         for call in calls:
             kwargs = call.kwargs
-            self.assertEqual(kwargs["model"], "gemini-nano-banana-2.1")
+            self.assertEqual(kwargs["model"], "gemini-nano-banana-3")
             self.assertEqual(kwargs["response_format"]["image_size"], "1K")
+            # "auto" is the API default and is left out of the request
+            self.assertNotIn("background", kwargs["response_format"])
             self.assertEqual(kwargs["generation_config"]["thinking_level"], "minimal")
             self.assertTrue(kwargs["store"])
+
+    @patch("server._get_client")
+    def test_transparent_background_sent(self, get_client):
+        """background='transparent' reaches response_format and the result."""
+        client = mock_client(image_interaction())
+        get_client.return_value = client
+        result = run(generate_image(prompt="a logo", background="transparent"))
+        kwargs = client.aio.interactions.create.call_args.kwargs
+        self.assertEqual(kwargs["response_format"]["background"], "transparent")
+        self.assertEqual(result.structured_content["background"], "transparent")
+        self.assertTrue(result.structured_content["saved_to"].endswith(".png"))
+
+    def test_validation_invalid_background(self):
+        result = run(generate_image(prompt="test", background="checkerboard"))
+        self.assertTrue(result.is_error)
+        self.assertIn("Unsupported background 'checkerboard'", text_of(result))
+
+    @patch("server._get_client")
+    def test_upscale_by_interaction(self, get_client):
+        """Upscale sends no text, no aspect ratio and the upscale task."""
+        client = mock_client(image_interaction("int_up", "image/jpeg", b"big"))
+        get_client.return_value = client
+        result = run(upscale_image(previous_interaction_id="int_1", image_size="4K"))
+        kwargs = client.aio.interactions.create.call_args.kwargs
+        self.assertEqual(kwargs["input"], [])
+        self.assertEqual(kwargs["previous_interaction_id"], "int_1")
+        self.assertEqual(
+            kwargs["response_format"], {"type": "image", "image_size": "4K"}
+        )
+        self.assertEqual(
+            kwargs["generation_config"], {"image_config": {"task": "upscale"}}
+        )
+        self.assertEqual(result.structured_content["image_size"], "4K")
+
+    @patch("server._get_client")
+    def test_upscale_local_file(self, get_client):
+        client = mock_client(image_interaction())
+        get_client.return_value = client
+        run(upscale_image(image_path=self.test_image_path))
+        kwargs = client.aio.interactions.create.call_args.kwargs
+        self.assertEqual(len(kwargs["input"]), 1)
+        self.assertEqual(kwargs["input"][0]["type"], "image")
+        self.assertNotIn("previous_interaction_id", kwargs)
+        self.assertEqual(kwargs["response_format"]["image_size"], "2K")
+
+    def test_upscale_needs_exactly_one_source(self):
+        for args in ({}, {"previous_interaction_id": "x", "image_path": "y"}):
+            result = run(upscale_image(**args))
+            self.assertTrue(result.is_error)
+            self.assertIn("exactly one", text_of(result))
 
 
 if __name__ == "__main__":

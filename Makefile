@@ -1,8 +1,8 @@
 # Configuration - Update these or override via environment variables
-GEMINI_MODEL_NAME ?= gemini-nano-banana-2.1
+GEMINI_MODEL_NAME ?= gemini-nano-banana-3
 
-PLUGIN     := nb21
-SKILLS     := nb21 verify-live
+PLUGIN     := nb3
+SKILLS     := nb3 verify-live
 
 .PHONY: help deps install skill-install run test lint validate check clean
 
@@ -61,7 +61,9 @@ test:
 lint:
 	ruff check .
 	ruff format --check .
-	mypy .
+	mypy --exclude '^docs/' .
+	# Each docs/<paper>/ is a separate set of scripts with the same module names.
+	for d in docs/*/; do mypy "$$d" || exit 1; done
 	@echo "lint OK"
 
 validate:

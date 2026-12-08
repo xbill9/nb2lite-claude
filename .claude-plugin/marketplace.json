@@ -1,15 +1,15 @@
 {
-  "name": "nb21",
-  "description": "An MCP server for Nano Banana 2.1 (gemini-nano-banana-2.1) at its cheapest settings: generate, edit and restyle images from Claude Code through Gemini's stateful Interactions API.",
+  "name": "nb3",
+  "description": "An MCP server for Nano Banana 3 (gemini-nano-banana-3) at its cheapest settings: generate, edit and restyle images from Claude Code through Gemini's stateful Interactions API.",
   "owner": {
     "name": "xbill9",
     "url": "https://github.com/xbill9"
   },
   "plugins": [
     {
-      "name": "nb21",
+      "name": "nb3",
       "source": "./",
-      "description": "Generate and iteratively edit images with Nano Banana 2.1 from Claude Code, at 1K output and minimal thinking by default. Bundles the MCP server, the nb21 usage skill and /verify-live, which proves the real API path end to end."
+      "description": "Generate and iteratively edit images with Nano Banana 3 from Claude Code, at 1K output and minimal thinking by default. Bundles the MCP server, the nb3 usage skill and /verify-live, which proves the real API path end to end."
     }
   ]
 }
