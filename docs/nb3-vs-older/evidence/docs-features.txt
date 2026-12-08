@@ -79,3 +79,60 @@ reasoning with fine-grained control over output format and composition.
 https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ (Dec 08, 2026), short quotes:
 "Visual quality and upscaling: Experience richer lighting, finer textures, and improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K."
 "For builders: Try it in Google Antigravity, build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you're a Google AI Pro or Ultra subscriber."
+
+== https://aistudio.google.com/docs/models/gemini-nano-banana-3.md, Standard pricing tab (free tier column), lines 251-260:
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $1.50 (text/image/video)
+
+
+== https://aistudio.google.com/docs/image-generation.md, Direct upsampling rules and billing, lines 2566-2600:
+#### Direct upsampling rules and billing  {% id="direct-upsampling-rules" %}
+
+* **Image-only input (1 to 14 images, no text prompt):** Pass 1 to 14 images in
+  `input` with no text prompt, or pass `previous_interaction_id` to upscale
+  images from the previous turn. Including user text returns a
+  `400 INVALID_ARGUMENT` error. The upsampler writes its own detail-enrichment
+  prompt or reuses the previous turn's generation prompt in multi-turn
+  sessions.
+* **Omit `aspect_ratio`:** Direct upsampling preserves each input image's aspect
+  ratio. Setting `aspect_ratio` in `response_format` or `image_config` returns a
+  `400 INVALID_ARGUMENT` error.
+* **Input dimension limits:** Each side must be 16 px to 16,384 px, total pixels
+  must be at most `8192x8192` (~67.1 MP), and the aspect ratio must be between
+  `1:8` and `8:1`.
+* **`8K` minimum input size:** `8K` direct upsampling requires at least a
+  `2K`-tier input (more than 2,048 patches of 32x32 px or a long side of at
+  least 4,096 px). A standard square `2K` input is `2048x2048` (about 4 MP).
+  Smaller inputs (such as `1K`) return a `400 INVALID_ARGUMENT` error because
+  there is no `1K` to `8K` upsampler. To reach `8K` from a smaller image,
+  upscale to `2K` first and then upscale the `2K` output to `8K`.
+* **`2K` and `4K` sub-1K passthrough and scaling:** `2K` and `4K` accept inputs
+  smaller than `1K` down to 16 px without pre-enlargement. Requesting `"4K"`
+  applies 4x scaling for inputs up to 2,048 patches of 32x32 px (for example,
+  `512x512` outputs `2048x2048`) and 2x scaling for inputs above 2,048 patches
+  (for example, `2048x2048` outputs `4096x4096`).
+* **Token billing:** Each upsampled input image consumes `1,120` input image
+  tokens. Output billing uses the actual decoded output resolution tier, capped
+  at the requested tier (`1K`: `1,120` tokens, `2K`: `1,680` tokens, `4K`:
+  `3,780` tokens, and `8K`: `11,340` tokens). For example, upscaling a
+  `512x512` image with `"4K"` produces a `2048x2048` image and bills at the
+  `2K` output tier (`1,680` tokens), not `4K`.
+* **Tools, thinking, and timeouts:** Tools (such as Google Search grounding) are
+  not supported during direct upsampling, and `thinking_level` has no effect.
+  Configure a client timeout of 300 seconds or higher for `4K` and `8K`
+  upsampling.
+
+== https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md (sizes):
+19:*   **Optimized for lower resolutions** of 1K (1024x1024px).
+24:*   Supported `image_size` values: `1024px` (1K). *(Note: 2K and 4K are unsupported).*
+
+== https://aistudio.google.com/docs/models/gemini-3-pro-image.md (sizes):
+250:  Equivalent to $0.134 per 1K/2K image{% sup /%}    
+275:tokens and are equivalent to $0.134 per image. Output images up to 4096x4096px

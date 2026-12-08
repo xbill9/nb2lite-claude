@@ -1,7 +1,7 @@
 ---
 title: "Nano Banana 3: What Changed? What's New?"
 published: false
-description: "Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1, and printed only the requested poster text in 8 of 10 runs against 0 of 10 for Nano Banana 2 and 2 Lite. It alone accepted transparent PNGs, upscaling, layered SVG and 8K."
+description: "Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1, and printed only the requested poster text in 8 of 10 runs against 0 of 10 for Nano Banana 2 and 2 Lite. Of the five models tested, only it accepted transparent PNGs, upscaling, layered SVG and 8K."
 tags: gemini, ai, mcp, benchmark
 cover_image: https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/devto-cover.d1bfec2f.jpg
 ---
@@ -12,7 +12,7 @@ On posters it printed exactly the requested text in 8 of 10 runs. Nano Banana 2 
 
 It is also the only model of the five that accepted a transparent background, an upscale, a layered SVG or an 8K image. The other four answered each request with an HTTP 400 that names the feature.
 
-This article provides a step by step comparison of Nano Banana 3 with the four Nano Banana models before it, through the nb3 MCP server: a Python Model Context Protocol server for Claude Code that generates and edits images with Gemini's stateful Interactions API at 1K and minimal thinking, and now cuts out and upscales them.
+This article provides a step by step comparison of Nano Banana 3 with four older Nano Banana models, through the nb3 MCP server: a Python Model Context Protocol server for Claude Code that generates and edits images with Gemini's stateful Interactions API at 1K and minimal thinking, and now cuts out and upscales them.
 
 https://github.com/xbill9/nb2lite-claude
 
@@ -20,10 +20,10 @@ https://github.com/xbill9/nb2lite-claude
 
 #### The Decision Flow
 
-1. **Need a transparent PNG, a layered SVG, an upscale or 8K?** Use **Nano Banana 3**. No other Nano Banana model accepted any of the four.
+1. **Need a transparent PNG, a layered SVG, an upscale or 8K?** Use **Nano Banana 3**. None of the four older models tested accepted any of them.
 2. **Lettering you specified, at the lowest price?** Use **Nano Banana 3**: 8 of 10 posters exact at $0.0336. **Pro** went 10 of 10 at four times the price per image.
 3. **No lettering, and speed matters most?** Use **Nano Banana 2 Lite**: a median 3.44 seconds at $0.0336.
-4. **Already on Nano Banana 2?** Nano Banana 3 costs half as much per 1K image, printed cleaner text and answered faster.
+4. **Already on Nano Banana 2?** Nano Banana 3 costs half as much per 1K image, printed 8 of 10 posters exact against 0 of 10, and answered faster.
 
 ---
 
@@ -41,9 +41,9 @@ https://github.com/xbill9/nb2lite-claude
 | Nano Banana 2 Lite | $0.0336 | $0.03365 🥇 | 3.44 🥇 |
 | Nano Banana Pro | $0.1344 | $0.13682 | 12.31 |
 
-**Speed.** Paired prompt by prompt, the median Nano Banana 3 call took 0.81 times as long as Nano Banana 2's, 0.62 times Pro's and 2.1 times Lite's. All three hold after a Holm correction across the twelve reported tests. Against 2.1 the ratio is 0.89 (p = 0.0106, Holm-corrected 0.074), inside the noise.
+**Speed.** Paired prompt by prompt, the median ratio of Nano Banana 3's time to the other model's was 0.81 against Nano Banana 2, 0.62 against Pro and 2.1 against Lite. All three hold after a Holm correction across the twelve reported tests. Against 2.1 the ratio is 0.89 (p = 0.0106, Holm-corrected 0.074), inside the noise.
 
-**Lettering.** The poster asked for "NANO BANANA" and "OPEN 9-5" and nothing else:
+**Lettering.** The poster prompt named two pieces of text, "NANO BANANA" and "OPEN 9-5". A poster is exact when it carries those once each and no other words:
 
 | Model | Poster exact | Map exact | Extra words, map | Phrases present |
 | :--- | :--- | :--- | :--- | :--- |
@@ -53,13 +53,13 @@ https://github.com/xbill9/nb2lite-claude
 | Nano Banana 2 Lite | 0 of 10 | 0 of 10 | 14 | 19 of 20 |
 | Nano Banana Pro | 10 of 10 🥇 | 1 of 10 | 4 | 20 of 20 |
 
-Nano Banana 2 and 2 Lite added lines such as "FRESH LOCAL PRODUCE" and "LOCALLY GROWN ORGANIC PRODUCE"; one Lite poster spelled the title "BANANNA", and one Nano Banana 2 map split "LIGHT HOUSE". On the same 20 prompts, Nano Banana 3 was exact where Nano Banana 2 was not 8 times, and the reverse 0 times (p = 0.0078); the same split holds against Lite. Holm puts both at p = 0.070. Against 2.1 the split is 3 to 2, and against Pro 0 to 3.
+Nano Banana 2 and 2 Lite added lines such as "FRESH LOCAL PRODUCE" and "LOCALLY GROWN"; one Lite poster spelled the title "BANANNA", and one Nano Banana 2 map split "LIGHT HOUSE". On the same 20 prompts, Nano Banana 3 was exact where Nano Banana 2 was not 8 times, and the reverse 0 times (p = 0.0078); the same split holds against Lite. Holm puts both at p = 0.070. Against 2.1 the split is 3 to 2, and against Pro 0 to 3.
 
 ![Round 1 of the benchmark: the poster (top) and the treasure map (bottom) from Nano Banana 3, 2.1, 2, 2 Lite and Pro. Nano Banana 2 and 2 Lite add slogans to the poster; every model adds titles or labels to the map.](https://raw.githubusercontent.com/xbill9/nb2lite-claude/main/docs/nb3-vs-older/posters-maps.5e95a0e6.jpg)
 
-**Maps still collect extra words.** Every model added an island name, "TREASURE" or "OCEAN" to most maps. Nano Banana 3 added a median 3 words, 2.1 and Pro 4, Nano Banana 2 and Lite 14.
+**Maps still collect extra words.** Every model added words to at least 9 of its 10 maps, such as "TREASURE ISLAND", "X MARKS THE SPOT" or "1 MILE". Nano Banana 3 added a median 3 words, 2.1 and Pro 4, Nano Banana 2 and Lite 14.
 
-**Edits held on all five.** Each model turned a yellow banana blue in 5 of 5 stateful edits. The change to the rest of the picture differed between models by no more than the noise (smallest p = 0.0625 before correction).
+**Edits held on all five.** Each model turned a yellow banana blue in 5 of 5 stateful edits. How much Nano Banana 3's edit changed the rest of the picture differed from each other model's by no more than the noise (smallest p = 0.0625 before correction).
 
 **Four features, one model.** `features.py` sent the same four requests to each model:
 
@@ -74,7 +74,7 @@ Nano Banana 2 and 2 Lite added lines such as "FRESH LOCAL PRODUCE" and "LOCALLY 
 
 **What to do with it.**
 
-- 🟢 Nano Banana 3 for new work at 1K: 2.1's price per image, cleaner poster text than 2 and Lite, and the only cut-outs and upscales.
+- 🟢 Nano Banana 3 for new work at 1K: 2.1's price per image, 8 of 10 posters exact against 0 of 10 for 2 and Lite, and the only cut-outs and upscales of the five.
 - 🟢 Lite where nothing is lettered and the wait matters: 3.44 seconds.
 - ⚠️ Pro for lettering that must be exact: 10 of 10 posters, at $0.1344 an image and 12.31 seconds.
 - ❌ Nano Banana 2 at 1K: twice 3's price, slower, and 0 of 10 posters exact.
@@ -161,7 +161,7 @@ plugin-run/gen_1796753089_d4470616.png (1024, 1024) RGBA (0, 255) fully transpar
 
 #### 🔎 Tip: Transparency and Upscaling Need v1beta
 
-The Gemini API's v1 endpoint refuses both fields before it reaches the model: `The field 'background' at 'response_format' is only available in v1beta.` The nb3 server builds its client with `http_options={"api_version": "v1beta"}`, so every tool, old and new, goes through v1beta.
+The Gemini API's v1 endpoint refuses both fields with HTTP 400: `The field 'background' at 'response_format' is only available in v1beta.` The nb3 server builds its client with `http_options={"api_version": "v1beta"}`, so every tool, old and new, goes through v1beta.
 
 ---
 
@@ -252,7 +252,7 @@ python3 audit_stats.py
 
 #### 🔎 Tip: Ten Posters Find Only Large Gaps
 
-Ten runs separate 8 of 10 from 0 of 10. They cannot separate 8 of 10 from 6 of 10 or 10 of 10, which is why Nano Banana 3, 2.1 and Pro sit together on lettering here.
+Before correction, ten paired runs tell 8 of 10 from 0 of 10 apart (p = 0.0078); after Holm across the twelve tests that gap sits at p = 0.070. At a rate near 60 percent, two models measured ten times each can differ by 61.38 points before the gap is bigger than the run-to-run noise, so 8 of 10 cannot be told from 6 of 10 or 10 of 10. Nano Banana 3, 2.1 and Pro sit together on lettering here.
 
 ---
 
@@ -273,22 +273,22 @@ Nano Banana 2 (`gemini-3.1-flash-image`) bills $0.0672 per 1K image, took a medi
 
 #### So, Which One?
 
-Default to Nano Banana 3. It costs what 2.1 costs per image, lettered posters as cleanly as 2.1 and Pro within ten runs, and it is the only Nano Banana that makes transparent PNGs, layered SVGs, upscales and 8K. Pick Lite for unlettered drafts where three seconds matter, and Pro when every word must be right and four times the price is acceptable. Nano Banana 2 has no case left at 1K.
+Default to Nano Banana 3. It costs what 2.1 costs per image, its poster lettering could not be told apart from 2.1's or Pro's in ten runs, and it was the only one of the five that made transparent PNGs, layered SVGs, upscales and 8K. Pick Lite for unlettered drafts where three seconds matter, and Pro when poster text must be exact and four times the price is acceptable. At 1K, Nano Banana 2 cost twice as much as Nano Banana 3 and ran slower.
 
 ---
 
 #### Summary
 
-The goal of this article was to place Nano Banana 3 among the four Nano Banana models before it, for an MCP image server running at 1K and the lowest thinking level. The key to the solution was sending all five models the same prompts and feature requests and grading the results in code. The results were:
+The goal of this article was to place Nano Banana 3 among four older Nano Banana models, for an MCP image server running at 1K and the lowest thinking level. The key to the solution was sending all five models the same prompts and feature requests and grading the results in code. The results were:
 
 - 🟢 Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1 and Lite, half of Nano Banana 2 and a quarter of Pro.
 - 🟢 Only Nano Banana 3 accepted transparent backgrounds, upscaling, layered SVG and 8K; the other four returned HTTP 400 for each.
-- 🟢 Nano Banana 3 printed exactly the requested poster text in 8 of 10 runs; Nano Banana 2 and Lite in 0 of 10 (p = 0.0078, Holm-corrected 0.070).
+- ⚠️ Nano Banana 3 printed exactly the requested poster text in 8 of 10 runs; Nano Banana 2 and Lite in 0 of 10. Over the 20 paired posters and maps, p = 0.0078, Holm-corrected 0.070.
 - 🟢 Nano Banana 3 was faster than Nano Banana 2 and Pro, and Lite faster still, all after Holm correction.
 - ⚠️ Nano Banana 3 thinks at `minimal`: a median 404 thinking tokens, a mean call of $0.03679 against 2.1's $0.0339.
 - ❌ Maps from every model carried extra words: at best 1 of 10 exact.
 
-Scope: one session on 2026-12-08 from one Linux machine, the Gemini API's standard tier through the Interactions API on v1beta, google-genai 3.8.0, 1K at 1:1, one call at a time. Nano Banana 3, 2.1, 2 and Lite ran at `minimal` thinking and Pro at `low`. Each model ran 35 calls; the first round's poster, map and banana and its five edits ran minutes after the rest. Times include the network and move with Google's load. Text was read by `gemini-3.5-flash` and graded in code; the reader can correct a misspelling, so spelling is only partly checked. Twelve paired tests were corrected together with Holm. Costs bill image, text and thinking tokens at Google's listed standard prices. Each feature request ran once per model.
+Scope: one session on 2026-12-08 from one Linux machine, the Gemini API's standard tier through the Interactions API on v1beta, google-genai 3.8.0, 1K at 1:1, one call at a time. Nano Banana 3, 2.1, 2 and Lite ran at `minimal` thinking and Pro at `low`. Each model ran 35 calls; the first round's poster, map and banana and its five edits ran minutes after the rest. Times include the network and move with Google's load. Text was read by `gemini-3.5-flash` and graded in code; the reader can correct a misspelling, so spelling is only partly checked. Twelve paired tests were corrected together with Holm. Costs bill image, text and thinking tokens at Google's listed standard prices. Each feature request ran once per model. The original Nano Banana, `gemini-2.5-flash-image`, was not run.
 
 The strategy for choosing a Gemini image model for an MCP server was validated with an incremental step by step approach.
 

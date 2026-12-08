@@ -16,3 +16,9 @@ nb3_vs_lite pooled exact: 8 vs 0, p = 0.0078, Holm p = 0.070
 nb3_vs_lite latency: ratio 2.1, p = 0.0000, Holm p = 0.000
 nb3_vs_pro pooled exact: 0 vs 3, p = 0.2500, Holm p = 0.625
 nb3_vs_pro latency: ratio 0.62, p = 0.0000, Holm p = 0.000
+nb3 maps with extra words: 10 of 10
+nb21 maps with extra words: 9 of 10
+nb2 maps with extra words: 10 of 10
+lite maps with extra words: 10 of 10
+pro maps with extra words: 9 of 10
+audit records: 14, not verified: []

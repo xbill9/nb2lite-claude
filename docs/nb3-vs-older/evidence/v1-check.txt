@@ -1,0 +1,3 @@
+v1 API, gemini-nano-banana-3, 2026-12-08T13:25:47-0500
+background_transparent: BadRequestError: Error code: 400 - {'error': {'message': "The field 'background' at 'response_format' is only available in v1beta. Change your version to v1beta to use this (https://ai.google.dev/gemini-api/docs/api-versions).", 'code': 'invalid_request'}}
+image_config_upscale: BadRequestError: Error code: 400 - {'error': {'message': "The field 'image_config' at 'generation_config' is only available in v1beta. Change your version to v1beta to use this (https://ai.google.dev/gemini-api/docs/api-versions).", 'code': 'invalid_request'}}

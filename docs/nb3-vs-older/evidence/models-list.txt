@@ -1,0 +1,7 @@
+models.list(), image models, 2026-12-08T13:26:38-0500
+models/gemini-2.5-flash-image | Nano Banana | Gemini 2.5 Flash Preview Image
+models/gemini-3-pro-image | Nano Banana Pro | Gemini 3 Pro Image
+models/gemini-3.1-flash-image | Nano Banana 2 | Gemini 3.1 Flash Image.
+models/gemini-3.1-flash-lite-image | Nano Banana 2 Lite | Gemini 3.1 Flash Lite Image.
+models/gemini-nano-banana-2.1 | Nano Banana 2.1 | Gemini Nano Banana 2.1.
+models/gemini-nano-banana-3 | Nano Banana 3 | Gemini Nano Banana 3.
