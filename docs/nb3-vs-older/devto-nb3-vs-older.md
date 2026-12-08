@@ -1,5 +1,5 @@
 ---
-title: "Nano Banana 3 Against Four Older Nano Banana Models: 2.1's Price, Better Lettering, and Four New Features"
+title: "Nano Banana 3: What Changed? What's New?"
 published: false
 description: "Nano Banana 3 bills $0.0336 per 1K image, the same as 2.1, and printed only the requested poster text in 8 of 10 runs against 0 of 10 for Nano Banana 2 and 2 Lite. It alone accepted transparent PNGs, upscaling, layered SVG and 8K."
 tags: gemini, ai, mcp, benchmark
